@@ -1,0 +1,26 @@
+# Private family trees, attachments, backups and deleted workspaces
+/data/*
+!/data/.gitkeep
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend dependencies and generated bundles
+node_modules/
+web/dist/
+
+# Portable executables and packaging output (may also contain private data)
+server/build/
+server/dist/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
