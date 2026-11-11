@@ -46,6 +46,15 @@ export function setColor(key, value) {
 export function applyPalette(key) {
   if (Object.hasOwn(palettes, key)) { customColors.clear(); Object.assign(colors, palettes[key].colors) }
 }
+export function captureAppearance() {
+  return { colors: { ...colors }, customColors: [...customColors], colorBlindMode: colorBlindMode.value }
+}
+export function restoreAppearance(snapshot) {
+  customColors.clear()
+  for (const key of snapshot.customColors) customColors.add(key)
+  Object.assign(colors, snapshot.colors)
+  colorBlindMode.value = snapshot.colorBlindMode
+}
 
 export const displayColors = computed(() => Object.fromEntries(Object.entries(colors).map(([key, value]) => [key, customColors.has(key) ? value : adaptThemeColor(value)])))
 watch(displayColors, () => {

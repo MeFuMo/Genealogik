@@ -191,5 +191,7 @@
   "Según el sistema": "System default",
   "Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.": "Includes the canvas, cards and minimap. Custom colors are preserved.",
   "Elige Claro, Oscuro o Según el sistema": "Choose Light, Dark or System default",
-  "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.": "to also change the canvas, cards and minimap. Your choice is remembered in this browser."
+  "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.": "to also change the canvas, cards and minimap. Your choice is remembered in this browser.",
+  "Cancelar": "Cancel",
+  "Aceptar": "Accept"
 }

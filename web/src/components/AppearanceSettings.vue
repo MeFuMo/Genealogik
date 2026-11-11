@@ -1,14 +1,39 @@
 <script setup>
 import { ref } from 'vue'
 import { t } from '../i18n'
-import { displayColors, colorFields, palettes, setColor, applyPalette, colorBlindMode } from '../appearance'
+import { displayColors, colorFields, palettes, setColor, applyPalette, colorBlindMode, captureAppearance, restoreAppearance } from '../appearance'
 import { theme, setTheme } from '../theme'
 import { useGenealogy } from '../stores/genealogy'
 import { downloadDataBackup } from '../api'
 
 const dialog = ref(null)
 const open = ref(false)
-function show() { dialog.value.showModal(); open.value = true }
+let snapshot = null
+const preferenceKeys = ['genealogik.colors', 'genealogik.customColors', 'genealogik.colorBlindMode', 'genealogik.theme']
+function show() {
+  const storage = {}
+  try { for (const key of preferenceKeys) storage[key] = localStorage.getItem(key) } catch { /* Opcional. */ }
+  snapshot = { appearance: captureAppearance(), theme: theme.value, comparison: store.captureComparisonColors(), storage }
+  dialog.value.showModal()
+  open.value = true
+}
+function finish(accept) {
+  if (!accept && snapshot) {
+    restoreAppearance(snapshot.appearance)
+    setTheme(snapshot.theme)
+    store.restoreComparisonColors(snapshot.comparison)
+    try {
+      for (const [key, value] of Object.entries(snapshot.storage)) {
+        if (value === null) localStorage.removeItem(key)
+        else localStorage.setItem(key, value)
+      }
+    } catch { /* Opcional. */ }
+  }
+  snapshot = null
+  open.value = false
+  dialog.value.close()
+}
+function onClose() { if (!dialog.value.open && snapshot) finish(false) }
 const store = useGenealogy()
 const exporting = ref(false)
 const exportError = ref('')
@@ -37,10 +62,10 @@ async function exportData() {
 
 <template>
   <button class="appearance-open toggle-control" :aria-expanded="open" @click="show">{{ t('Preferencias') }}</button>
-  <dialog ref="dialog" class="appearance-dialog" :aria-label="t('Preferencias')" @close="open = false" @cancel="open = false">
+  <dialog ref="dialog" class="appearance-dialog" :aria-label="t('Preferencias')" @close="onClose" @cancel.prevent="finish(false)">
     <header>
       <h2>{{ t('Preferencias') }}</h2>
-      <button :aria-label="t('Cerrar')" @click="dialog.close()">✕</button>
+      <button :aria-label="t('Cerrar')" @click="finish(false)">✕</button>
     </header>
     <h3>{{ t('Tema') }}</h3>
     <label>{{ t('Aspecto de la aplicación') }}
@@ -74,11 +99,16 @@ async function exportData() {
       </label>
     </div>
     <p class="preference-note">{{ t('Preferencias de este navegador; no cambian los datos del árbol.') }}</p>
+    <section class="backup-section">
     <h3>{{ t('Copia de seguridad') }}</h3>
     <p>{{ t('Exporta toda la carpeta data: árboles, fotos, documentos y papelera.') }}</p>
     <button class="export-data" :disabled="exporting" @click="exportData">{{ exporting ? t('Preparando ZIP…') : t('Exportar data en ZIP') }}</button>
     <p v-if="exportError" role="alert">{{ t('No se pudo exportar la copia.') }} {{ exportError }}</p>
-    <button class="done" @click="dialog.close()">{{ t('Listo') }}</button>
+    </section>
+    <footer>
+      <button class="cancel" @click="finish(false)">{{ t('Cancelar') }}</button>
+      <button class="done" @click="finish(true)">{{ t('Aceptar') }}</button>
+    </footer>
   </dialog>
 </template>
 
@@ -95,5 +125,8 @@ p { font-size: 13px; line-height: 1.5; }
 label { display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: 13px; }
 input[type='color'] { width: 54px; height: 32px; padding: 2px; border: 1px solid var(--ink-soft); background: var(--input); cursor: pointer; }
 .preference-note { color: var(--ink-secondary); }
-.done { margin-top: 4px; }
+.backup-section { margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.backup-section h3 { margin-top: 0; }
+footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 20px; }
+.done { background: var(--active-bg); color: var(--active-ink); }
 </style>

@@ -36,6 +36,13 @@ export function useLineageComparison({ nodes, edges, current }) {
     const entry = entries.value.find(c => c.personId === id)
     if (entry) { entry.color = value; entry.customColor = true }
   }
+  function captureComparisonColors() { return entries.value.map(entry => ({ ...entry })) }
+  function restoreComparisonColors(snapshot) {
+    for (const entry of entries.value) {
+      const previous = snapshot.find(item => item.personId === entry.personId)
+      if (previous) { entry.color = previous.color; entry.customColor = previous.customColor }
+    }
+  }
   const memberships = computed(() => {
     const nodeMap = new Map(), edgeMap = new Map()
     for (const entry of comparisons.value) {
@@ -69,5 +76,5 @@ export function useLineageComparison({ nodes, edges, current }) {
       'lineage-path': edgeMembership.value.has(edge.id),
     })
   }, { immediate: true })
-  return { comparisons, nodeMembership, edgeMembership, toggleComparison, removeComparison, clearComparisons, setComparisonColor }
+  return { comparisons, nodeMembership, edgeMembership, toggleComparison, removeComparison, clearComparisons, setComparisonColor, captureComparisonColors, restoreComparisonColors }
 }
