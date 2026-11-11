@@ -110,10 +110,109 @@ export const useGenealogy = defineStore('genealogy', () => {
 
   const wsName = () => workspaces.value.find((w) => w.slug === current.value)?.name || ''
 
+  // Historial del contenido persistente: selección, zoom y estilos no crean pasos.
+  const past = ref([])
+  const future = ref([])
+  const pendingHistory = ref(false)
+  const restoringHistory = ref(false)
+  const historyDepth = ref(0)
+  let historyCurrent = ''
+  let historyTimer = null
+  const canUndo = computed(() => !switching.value && !restoringHistory.value && !historyDepth.value &&
+    (past.value.length > 0 || pendingHistory.value))
+  const canRedo = computed(() => !switching.value && !restoringHistory.value && !historyDepth.value &&
+    !pendingHistory.value && future.value.length > 0)
+
+  function resetHistory() {
+    clearTimeout(historyTimer)
+    past.value = []
+    future.value = []
+    pendingHistory.value = false
+    historyCurrent = JSON.stringify(snapshot())
+  }
+
+  function commitHistory() {
+    clearTimeout(historyTimer)
+    if (!current.value || loading || restoringHistory.value || historyDepth.value) return
+    const state = JSON.stringify(snapshot())
+    if (historyCurrent && state !== historyCurrent) {
+      past.value.push(historyCurrent)
+      if (past.value.length > 100) past.value.shift()
+      future.value = []
+    }
+    historyCurrent = state
+    pendingHistory.value = false
+  }
+
+  function beginHistoryChange() {
+    if (!historyDepth.value) commitHistory()
+    historyDepth.value++
+  }
+
+  function endHistoryChange() {
+    historyDepth.value = Math.max(0, historyDepth.value - 1)
+    if (!historyDepth.value) commitHistory()
+  }
+
+  async function restoreHistory(state) {
+    restoringHistory.value = true
+    clearTimeout(timer)
+    revision++
+    dirty.value = true
+    try {
+      const graph = JSON.parse(state)
+      // Vue Flow debe medir los nodos restaurados antes de reponer sus cables.
+      edges.value = []
+      nodes.value = graph.nodes
+      await nextTick()
+      await frames(2)
+      edges.value = graph.edges
+      refreshAllStyles()
+      if (!personById(drawerPersonId.value)) drawerPersonId.value = null
+      lightbox.value = null
+      historyCurrent = state
+      pendingHistory.value = false
+    } finally {
+      restoringHistory.value = false
+      markDirty()
+    }
+  }
+
+  async function undo() {
+    if (!canUndo.value) return
+    commitHistory()
+    const state = past.value.pop()
+    if (!state) return
+    future.value.push(historyCurrent)
+    await restoreHistory(state)
+  }
+
+  async function redo() {
+    if (!canRedo.value) return
+    const state = future.value.pop()
+    past.value.push(historyCurrent)
+    await restoreHistory(state)
+  }
+
   let timer = null
   let revision = 0
   let loading = false
   let inFlight = null
+
+  function markDirty() {
+    revision++
+    dirty.value = true
+    clearTimeout(timer)
+    timer = setTimeout(() => save().catch(() => {}), 700)
+  }
+
+  watch(() => JSON.stringify(snapshot()), (state) => {
+    if (!current.value || loading || restoringHistory.value || historyDepth.value) return
+    pendingHistory.value = state !== historyCurrent
+    if (pendingHistory.value) future.value = []
+    clearTimeout(historyTimer)
+    historyTimer = setTimeout(commitHistory, 500)
+  }, { flush: 'sync' })
 
   async function save() {
     clearTimeout(timer)
@@ -148,11 +247,8 @@ export const useGenealogy = defineStore('genealogy', () => {
   watch(
     [nodes, edges],
     () => {
-      if (!current.value || loading) return
-      revision++
-      dirty.value = true
-      clearTimeout(timer)
-      timer = setTimeout(() => save().catch(() => {}), 700)
+      if (!current.value || loading || restoringHistory.value) return
+      markDirty()
     },
     { deep: true, flush: 'sync' },
   )
@@ -172,7 +268,7 @@ export const useGenealogy = defineStore('genealogy', () => {
   }
 
   async function load(slug) {
-    if (switching.value) return
+    if (switching.value || restoringHistory.value || historyDepth.value) return
     switching.value = true
     try {
     await flush()
@@ -196,6 +292,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     savedAt.value = Date.now()
     dirty.value = false
     lastSaveError.value = null
+    resetHistory()
     } finally {
       loading = false
       switching.value = false
@@ -242,12 +339,14 @@ export const useGenealogy = defineStore('genealogy', () => {
       lightbox.value = null
       nodes.value = []
       edges.value = []
+      resetHistory()
       if (workspaces.value.length) await load(workspaces.value[0].slug)
     }
   }
 
   // ---------- mutaciones de grafo ----------
   function addPerson(pos) {
+    commitHistory()
     const n = {
       id: 'p_' + uid(),
       type: 'person',
@@ -263,6 +362,8 @@ export const useGenealogy = defineStore('genealogy', () => {
     const a = nodeById(aId)
     const b = nodeById(bId)
     if (!a || !b) return
+    beginHistoryChange()
+    try {
     const u = {
       id: 'u_' + uid(),
       type: 'union',
@@ -279,12 +380,15 @@ export const useGenealogy = defineStore('genealogy', () => {
     await frames(2)
     edges.value.push(styleSpouseEdge(spouseEdge(aId, u.id, 'r', 'sl')))
     edges.value.push(styleSpouseEdge(spouseEdge(u.id, bId, 's2', 'l')))
+    } finally { endHistoryChange() }
   }
 
   /** Unión monoparental: se crea donde se suelta el cable lateral sobre el vacío. */
   async function createSoloUnion(personId, pos, side = 'r') {
     const p = nodeById(personId)
     if (!p || p.type !== 'person') return
+    beginHistoryChange()
+    try {
     const u = {
       id: 'u_' + uid(),
       type: 'union',
@@ -300,6 +404,7 @@ export const useGenealogy = defineStore('genealogy', () => {
         : styleSpouseEdge(spouseEdge(personId, u.id, 'r', 'sl')),
     )
     return u.id
+    } finally { endHistoryChange() }
   }
 
   function spouseEdge(source, target, sourceHandle, targetHandle) {
@@ -308,6 +413,7 @@ export const useGenealogy = defineStore('genealogy', () => {
 
   /** Cuelga una persona extra de una unión existente (drag directo sobre el ⭕). */
   function attachSpouse(personId, unionId, unionHandle) {
+    commitHistory()
     if (!['sl', 's2'].includes(unionHandle)) return
     const dup = edges.value.some((e) => e.source === personId && e.target === unionId && e.targetHandle === unionHandle)
     if (dup) return
@@ -315,10 +421,12 @@ export const useGenealogy = defineStore('genealogy', () => {
   }
 
   function addChild(uId, pId) {
+    commitHistory()
     edges.value.push(refreshEdgeStyle({ ...spouseEdge(uId, pId, 'kids', 't'), data: { kind: 'bio' } }))
   }
 
   function updateUnionKind(uId, kind) {
+    commitHistory()
     const u = nodeById(uId)
     if (!u) return
     u.data.kind = kind
@@ -337,6 +445,7 @@ export const useGenealogy = defineStore('genealogy', () => {
   }
 
   function removeItems(nodeIds, edgeIds) {
+    commitHistory()
     const killNodes = new Set(nodeIds)
     const killEdges = new Set(edgeIds)
     edges.value = edges.value.filter((e) => !killEdges.has(e.id) && !killNodes.has(e.source) && !killNodes.has(e.target))
@@ -364,7 +473,11 @@ export const useGenealogy = defineStore('genealogy', () => {
           alert("El archivo se subió al árbol anterior, pero no se vinculó. Vuelve a abrirlo para añadirlo.")
           return
         }
-        person.data[slot].push(path)
+        const activePerson = personById(personId)
+        if (activePerson) {
+          commitHistory()
+          activePerson.data[slot].push(path)
+        }
       } catch (err) {
         alert(t('No se pudo subir {name}: {error}', { name: file.name, error: err.message }))
       }
@@ -374,12 +487,9 @@ export const useGenealogy = defineStore('genealogy', () => {
   async function removeMedia(personId, path, slot) {
     const person = personById(personId)
     if (!person) return
-    try {
-      await api.deleteMedia(current.value, path)
-      person.data[slot] = person.data[slot].filter((p) => p !== path)
-    } catch (err) {
-      alert(t("No se pudo quitar el archivo: ") + err.message)
-    }
+    commitHistory()
+    // Quitar el vínculo conserva el archivo para poder restaurarlo con Deshacer.
+    person.data[slot] = person.data[slot].filter((p) => p !== path)
   }
 
   // ---------- UI ----------
@@ -402,6 +512,13 @@ export const useGenealogy = defineStore('genealogy', () => {
     saveError,
     dirty,
     switching,
+    canUndo,
+    canRedo,
+    restoringHistory,
+    undo,
+    redo,
+    beginHistoryChange,
+    endHistoryChange,
     drawerPersonId,
     lightbox,
     nodeById,

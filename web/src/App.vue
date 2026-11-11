@@ -15,7 +15,7 @@ onMounted(() => store.init().catch((e) => alert(t("No se pudo conectar con el se
 <template>
   <div class="app">
     <WorkspaceBar />
-    <main class="main">
+    <main class="main" :inert="store.restoringHistory || undefined">
       <CanvasFlow />
       <EditorDrawer />
       <LightboxGallery />

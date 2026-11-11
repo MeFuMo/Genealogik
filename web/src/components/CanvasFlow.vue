@@ -94,6 +94,17 @@ function onCanvasDblClick(ev) {
 function onDeleteKey(e) {
   const el = document.activeElement
   if (el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable)) return
+  if ((e.ctrlKey || e.metaKey) && !e.altKey) {
+    const key = e.key.toLowerCase()
+    if (key === 'z' || key === 'y') {
+      e.preventDefault()
+      if (!e.repeat) {
+        if (key === 'y' || e.shiftKey) store.redo()
+        else store.undo()
+      }
+      return
+    }
+  }
   if (e.key !== 'Delete' && e.key !== 'Backspace') return
   const nIds = getSelectedNodes.value.map((n) => n.id)
   const eIds = getSelectedEdges.value.map((n) => n.id)
@@ -126,6 +137,10 @@ function minimapColor(n) {
       @connect="onConnect"
       @connect-start="onConnectStart"
       @connect-end="onConnectEnd"
+      @node-drag-start="store.beginHistoryChange"
+      @node-drag-stop="store.endHistoryChange"
+      @selection-drag-start="store.beginHistoryChange"
+      @selection-drag-stop="store.endHistoryChange"
     >
       <Background pattern-color="#cfc4ad" :gap="24" />
       <MiniMap pannable zoomable :node-color="minimapColor" />

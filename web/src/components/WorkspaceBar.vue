@@ -47,7 +47,7 @@ async function remove() {
 </script>
 
 <template>
-  <nav class="bar">
+  <nav class="bar" :inert="store.restoringHistory || undefined">
     <span class="logo">🌳 Genealogik</span>
     <select :value="locale" :aria-label="t('Idioma')" @change="setLocale($event.target.value)">
       <option value="es">Castellano</option>
@@ -55,6 +55,8 @@ async function remove() {
     </select>
 
     <template v-if="store.current">
+      <button class="ghost" :disabled="!store.canUndo" :title="t('Deshacer') + ' (Ctrl+Z)'" @click="store.undo">↶ {{ t('Deshacer') }}</button>
+      <button class="ghost" :disabled="!store.canRedo" :title="t('Rehacer') + ' (Ctrl+Y / Ctrl+Shift+Z)'" @click="store.redo">↷ {{ t('Rehacer') }}</button>
       <select :value="store.current" :disabled="store.switching" @change="changeWorkspace">
         <option v-for="w in store.workspaces" :key="w.slug" :value="w.slug">{{ w.name }}</option>
       </select>
