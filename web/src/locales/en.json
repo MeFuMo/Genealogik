@@ -141,5 +141,13 @@
   "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Click and drag the canvas or the minimap below",
   "Botón ▾ en una tarjeta": "The ▾ button on a card",
   "expande miniaturas, documentos y notas.": "expands thumbnails, documents and notes.",
-  "Descendencia": "Descent"
+  "Descendencia": "Descent",
+  "El botón del candado en los controles de abajo a la izquierda cambia entre los modos": "The padlock button in the bottom-left controls switches between",
+  "Consulta": "View",
+  "Edición": "Edit",
+  "y": "and",
+  "Se permite editar y añadir toda la información y posicionar tarjetas": "Allows editing and adding all information and positioning cards",
+  "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Prevents editing cards, relationships and canvas information",
+  "para añadir datos.": "to add details.",
+  "para eliminar lo que tengas seleccionado.": "to delete the selected items."
 }

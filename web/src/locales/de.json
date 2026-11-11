@@ -141,5 +141,13 @@
   "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Klicke und ziehe auf der Arbeitsfläche oder der Minikarte unten",
   "Botón ▾ en una tarjeta": "Die Schaltfläche ▾ auf einer Karte",
   "expande miniaturas, documentos y notas.": "blendet Vorschaubilder, Dokumente und Notizen ein.",
-  "Descendencia": "Abstammung"
+  "Descendencia": "Abstammung",
+  "El botón del candado en los controles de abajo a la izquierda cambia entre los modos": "Die Schaltfläche mit dem Schloss in den Bedienelementen unten links wechselt zwischen den Modi",
+  "Consulta": "Ansicht",
+  "Edición": "Bearbeitung",
+  "y": "und",
+  "Se permite editar y añadir toda la información y posicionar tarjetas": "Erlaubt das Bearbeiten und Hinzufügen aller Informationen sowie das Positionieren von Karten",
+  "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Sperrt die Bearbeitung von Karten, Beziehungen und Informationen auf der Arbeitsfläche",
+  "para añadir datos.": "um Daten hinzuzufügen.",
+  "para eliminar lo que tengas seleccionado.": "um die ausgewählten Elemente zu löschen."
 }

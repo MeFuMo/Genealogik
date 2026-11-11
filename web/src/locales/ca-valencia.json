@@ -141,5 +141,13 @@
   "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Fes clic i arrossega en el llenç o en el minimapa inferior",
   "Botón ▾ en una tarjeta": "El botó ▾ en una targeta",
   "expande miniaturas, documentos y notas.": "desplega miniatures, documents i notes.",
-  "Descendencia": "Descendència"
+  "Descendencia": "Descendència",
+  "El botón del candado en los controles de abajo a la izquierda cambia entre los modos": "El botó del cadenat en els controls de baix a l’esquerra canvia entre els modes",
+  "Consulta": "Consulta",
+  "Edición": "Edició",
+  "y": "i",
+  "Se permite editar y añadir toda la información y posicionar tarjetas": "Es permet editar i afegir tota la informació i posicionar targetes",
+  "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Es bloqueja l’edició de targetes i relacions, i la informació del llenç",
+  "para añadir datos.": "per a afegir dades.",
+  "para eliminar lo que tengas seleccionado.": "per a eliminar el que tingues seleccionat."
 }

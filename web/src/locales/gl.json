@@ -141,5 +141,13 @@
   "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Fai clic e arrastra no lenzo ou no minimapa inferior",
   "Botón ▾ en una tarjeta": "O botón ▾ nunha tarxeta",
   "expande miniaturas, documentos y notas.": "expande miniaturas, documentos e notas.",
-  "Descendencia": "Descendencia"
+  "Descendencia": "Descendencia",
+  "El botón del candado en los controles de abajo a la izquierda cambia entre los modos": "O botón do cadeado nos controis de abaixo á esquerda cambia entre os modos",
+  "Consulta": "Consulta",
+  "Edición": "Edición",
+  "y": "e",
+  "Se permite editar y añadir toda la información y posicionar tarjetas": "Permite editar e engadir toda a información e posicionar tarxetas",
+  "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Bloquea a edición de tarxetas e relacións e a información do lenzo",
+  "para añadir datos.": "para engadir datos.",
+  "para eliminar lo que tengas seleccionado.": "para eliminar o que teñas seleccionado."
 }

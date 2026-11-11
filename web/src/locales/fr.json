@@ -141,5 +141,13 @@
   "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Cliquez et faites glisser le canevas ou la minicarte en bas",
   "Botón ▾ en una tarjeta": "Le bouton ▾ sur une fiche",
   "expande miniaturas, documentos y notas.": "affiche les miniatures, documents et notes.",
-  "Descendencia": "Descendance"
+  "Descendencia": "Descendance",
+  "El botón del candado en los controles de abajo a la izquierda cambia entre los modos": "Le bouton du cadenas dans les commandes en bas à gauche permet de basculer entre les modes",
+  "Consulta": "Consultation",
+  "Edición": "Édition",
+  "y": "et",
+  "Se permite editar y añadir toda la información y posicionar tarjetas": "Permet de modifier et d’ajouter toutes les informations et de positionner les fiches",
+  "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Bloque la modification des fiches, des relations et des informations du canevas",
+  "para añadir datos.": "pour ajouter des données.",
+  "para eliminar lo que tengas seleccionado.": "pour supprimer les éléments sélectionnés."
 }

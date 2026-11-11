@@ -141,5 +141,13 @@
   "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Egin klik eta arrastatu oihalean edo beheko minimapan",
   "Botón ▾ en una tarjeta": "Txartel bateko ▾ botoiak",
   "expande miniaturas, documentos y notas.": "koadro txikiak, dokumentuak eta oharrak zabaltzen ditu.",
-  "Descendencia": "Ondorengotza"
+  "Descendencia": "Ondorengotza",
+  "El botón del candado en los controles de abajo a la izquierda cambia entre los modos": "Beheko ezkerreko kontroletako giltzarrapoaren botoiak modu hauen artean aldatzeko balio du:",
+  "Consulta": "Kontsulta",
+  "Edición": "Edizioa",
+  "y": "eta",
+  "Se permite editar y añadir toda la información y posicionar tarjetas": "Informazio guztia editatu eta gehitu eta txartelak kokatu daitezke",
+  "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Txartelak, harremanak eta oihaleko informazioa editatzea blokeatzen da",
+  "para añadir datos.": "datuak gehitzeko.",
+  "para eliminar lo que tengas seleccionado.": "hautatutako elementuak ezabatzeko."
 }

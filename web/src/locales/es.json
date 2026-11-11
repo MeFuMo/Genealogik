@@ -141,5 +141,13 @@
   "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Haz clic y arrastra en el lienzo o en el minimapa inferior",
   "Botón ▾ en una tarjeta": "Botón ▾ en una tarjeta",
   "expande miniaturas, documentos y notas.": "expande miniaturas, documentos y notas.",
-  "Descendencia": "Descendencia"
+  "Descendencia": "Descendencia",
+  "El botón del candado en los controles de abajo a la izquierda cambia entre los modos": "El botón del candado en los controles de abajo a la izquierda cambia entre los modos",
+  "Consulta": "Consulta",
+  "Edición": "Edición",
+  "y": "y",
+  "Se permite editar y añadir toda la información y posicionar tarjetas": "Se permite editar y añadir toda la información y posicionar tarjetas",
+  "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo",
+  "para añadir datos.": "para añadir datos.",
+  "para eliminar lo que tengas seleccionado.": "para eliminar lo que tengas seleccionado."
 }
