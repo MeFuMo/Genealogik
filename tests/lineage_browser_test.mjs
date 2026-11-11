@@ -1,9 +1,9 @@
 /** Chrome headless + árbol ficticio en memoria. No usa el servidor ni data/. */
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { createServer } from 'node:http'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, readdirSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { resolve, join, relative, isAbsolute } from 'node:path'
 import { createServer as createViteServer } from '../web/node_modules/vite/dist/node/index.js'
 
@@ -25,12 +25,28 @@ const graph = { version: 1, name: 'Fixture', nodes: [
   edge('parents', 'root', 'kids', 't'), edge('parents', 'sibling', 'kids', 't'),
   edge('root', 'family', 'r', 'sl'), edge('family', 'child', 'kids', 't')] }
 let writes = 0
+let exportOptions = null
 const vite = process.argv.includes('--source') ? await createViteServer({
   root: fileURLToPath(new URL('../web/', import.meta.url)),
   optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true },
 }) : null
 const server = createServer((req, res) => {
   if (req.url.startsWith('/api/')) {
+    if (req.url.endsWith('/export-html')) {
+      let body = ''
+      req.on('data', chunk => { body += chunk })
+      req.on('end', () => {
+        exportOptions = JSON.parse(body)
+        const result = spawnSync(fileURLToPath(new URL('../.venv/Scripts/python.exe', import.meta.url)), ['-X', 'utf8', '-c',
+          'import json,sys; from server.html_export import create_export; g,o=json.load(sys.stdin); f,n,m=create_export(g,"fixture","tests",**o); sys.stdout.buffer.write(f.read()); f.close()'],
+          { input: JSON.stringify([graph, exportOptions]), cwd: fileURLToPath(new URL('../', import.meta.url)), windowsHide: true })
+        if (result.status !== 0) { res.writeHead(500); res.end(result.stderr); return }
+        res.setHeader('Content-Type', 'text/html')
+        res.setHeader('Content-Disposition', 'attachment; filename="fixture.html"')
+        res.end(result.stdout)
+      })
+      return
+    }
     if (req.url === '/api/backup') {
       res.setHeader('Content-Type', 'application/zip')
       res.end(Buffer.from('504b0506000000000000000000000000000000000000', 'hex'))
@@ -279,6 +295,37 @@ try {
     await until(() => evaluate(`!document.querySelector('.union-toolbar select')`))
   }
   assert.deepEqual(await evaluate('window.__errors'), [])
+  if (vite) {
+    await evaluate(`[...document.querySelectorAll('.bar button')].find(b=>b.textContent==='Exportar HTML').click()`)
+    await until(() => evaluate(`!!document.querySelector('dialog[open] form')`))
+    await evaluate(`{const s=document.querySelector('dialog[open] select');s.value='ancestors';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
+    await sleep(50)
+    await evaluate(`{const s=document.querySelectorAll('dialog[open] select')[1];s.value='root';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
+    await evaluate(`document.querySelector('dialog[open] button[type=submit]').click()`)
+    await until(() => readdirSync(downloads).includes('fixture.html'))
+    assert.equal(exportOptions.scope, 'ancestors')
+    assert.equal(exportOptions.root, 'root')
+    assert.equal(exportOptions.include_media, false)
+    assert.deepEqual(await evaluate('window.__errors'), [])
+    // The downloaded artifact runs directly from disk, with no server or frontend imports.
+    await send('Page.navigate', { url: pathToFileURL(join(downloads, 'fixture.html')).href })
+    await until(() => evaluate(`document.querySelectorAll('#nodes .person').length===3`))
+    assert.equal(await evaluate(`document.querySelectorAll('#nodes .union').length`), 1)
+    assert.equal(await evaluate(`JSON.parse(document.querySelector('#graph-data').textContent).nodes.some(n=>n.id==='sibling')`), false)
+    await evaluate(`{const s=document.querySelector('#search');s.value='labrador';s.dispatchEvent(new Event('input'))}`)
+    assert.equal(await evaluate(`document.querySelectorAll('#matches button').length`), 1)
+    await evaluate(`document.querySelector('#matches button').click()`)
+    assert.ok((await evaluate(`document.querySelector('#info').textContent`)).includes('Fixture note'))
+    const viewBefore = await evaluate(`document.querySelector('#canvas').getAttribute('viewBox')`)
+    await evaluate(`document.querySelector('#zoom-in').click()`)
+    assert.notEqual(await evaluate(`document.querySelector('#canvas').getAttribute('viewBox')`), viewBefore)
+    await evaluate(`document.querySelector('#theme').click()`)
+    assert.equal(await evaluate(`document.documentElement.classList.contains('dark')`), true)
+    await evaluate(`document.querySelector('#info .relative').click()`)
+    assert.equal(await evaluate(`document.querySelector('#info h2').textContent`), 'father')
+    assert.deepEqual(await evaluate('window.__errors'), [])
+    console.log('Chrome: HTML export dialog, branch download and offline viewer search, details, relatives, zoom and dark theme: OK')
+  }
   console.log('Chrome: per-card comparisons, shared color stripes, optional badges, preferences and no graph writes: OK')
   console.log('Chrome: left-button background pan, grabbing cursor and Shift-drag selection: OK')
 } finally {

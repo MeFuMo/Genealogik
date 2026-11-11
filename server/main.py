@@ -4,6 +4,7 @@ import logging
 import sys
 import threading
 import webbrowser
+from typing import Literal
 from pathlib import Path
 
 from fastapi import FastAPI, Form, HTTPException, UploadFile
@@ -13,9 +14,9 @@ from starlette.background import BackgroundTask
 from pydantic import BaseModel
 
 try:
-    from . import storage  # como paquete: python -m server.main
+    from . import storage, html_export  # como paquete: python -m server.main
 except ImportError:
-    import storage  # directo o congelado: python server/main.py / exe
+    import storage, html_export  # directo o congelado: python server/main.py / exe
 
 app = FastAPI(title='Genealogik')
 
@@ -30,6 +31,36 @@ async def storage_error(request, exc):
 
 class WorkspaceIn(BaseModel):
     name: str
+
+
+class HtmlExportIn(BaseModel):
+    scope: Literal['all', 'ancestors', 'descendants', 'both'] = 'all'
+    root: str | None = None
+    include_notes: bool = True
+    include_media: bool = False
+    labels: dict[str, str] = {}
+
+
+@app.post('/api/workspaces/{slug}/export-html')
+def api_export_html(slug: str, body: HtmlExportIn):
+    try:
+        graph = storage.load_graph(slug)
+        archive, filename, content_type = html_export.create_export(
+            graph, slug, storage.DATA_DIR, **body.model_dump())
+    except FileNotFoundError:
+        raise HTTPException(404, 'workspace no encontrado')
+    except ValueError as error:
+        raise HTTPException(400, str(error))
+
+    def chunks():
+        try:
+            while chunk := archive.read(1024 * 1024):
+                yield chunk
+        finally:
+            archive.close()
+    return StreamingResponse(chunks(), media_type=content_type,
+        headers={'Content-Disposition': f'attachment; filename="{filename}"'},
+        background=BackgroundTask(archive.close))
 
 
 @app.get('/api/backup')

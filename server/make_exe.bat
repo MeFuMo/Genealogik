@@ -3,6 +3,7 @@ REM Empaqueta Genealogik.exe portable. Requiere antes: cd web ^&^& npm run build
 cd /d "%~dp0"
 ..\.venv\Scripts\pyinstaller.exe --noconfirm --onefile --name Genealogik ^
   --add-data "..\web\dist;web_dist" ^
+  --add-data "export_assets;export_assets" ^
   --hidden-import uvicorn.logging ^
   --hidden-import uvicorn.loops ^
   --hidden-import uvicorn.loops.auto ^
