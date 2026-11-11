@@ -18,9 +18,16 @@ server/build/
 server/dist/
 
 # Local configuration and credentials
+.agents/
+.codex/
 .env
 .env.*
 !.env.example
 *.log
 .DS_Store
 Thumbs.db
+
+# Internal instructions, development notes and plans; only the public READMEs belong in Git
+*.[mM][dD]
+!/README.md
+!/README.es.md
