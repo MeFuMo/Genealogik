@@ -1,0 +1,87 @@
+:root {
+  --paper: #f5f0e1;
+  --card: #fffdf6;
+  --ink: #292524;
+  --ink-soft: #78716c;
+  --line: #d8cdb4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.vue-flow__pane {
+  cursor: default;
+}
+
+/* Nodos Vue Flow: contenedor transparente, la tarjeta pinta lo suyo */
+.vue-flow__node-person,
+.vue-flow__node-union {
+  width: auto;
+  border-radius: inherit;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+.vue-flow__edge-path {
+  stroke-linecap: round;
+}
+
+/* --- selección (clara, en tonos papel) — la clase .selected cae en el wrapper interno de Vue Flow --- */
+.vue-flow__node.selected .pcard {
+  outline: 2px solid #8a7f6d;
+  box-shadow: 0 0 0 4px rgba(138, 127, 109, 0.25);
+}
+.vue-flow__node.selected .unode {
+  box-shadow: 0 0 0 4px rgba(138, 127, 109, 0.45), 0 2px 5px rgba(60, 45, 20, 0.18);
+}
+.vue-flow__edge.selected .vue-flow__edge-path {
+  stroke: #8a7f6d !important;
+  stroke-width: 3.5px !important;
+}
+.vue-flow__selection {
+  background: rgba(138, 127, 109, 0.08);
+  border: 1px dashed #8a7f6d;
+}
+
+.vue-flow__minimap {
+  background-color: #efe8d4 !important;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.vue-flow__controls {
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(60, 45, 20, 0.12) !important;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc4ad;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,51 @@
+import { t, messages } from './i18n'
+
+class ApiError extends Error {
+  constructor(key) { super(); this.key = key }
+  get message() { return t(this.key) }
+}
+
+function request(...args) {
+  return fetch(...args).catch(() => { throw new ApiError('No se pudo conectar con el servidor: ') })
+}
+
+async function j(res) {
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    const detail = body?.detail
+    const message = typeof detail === 'string' && Object.hasOwn(messages.es, detail) ? detail :
+      res.status === 404 ? 'El árbol o archivo ya no existe.' :
+      res.status === 422 ? 'Los datos enviados no son válidos.' :
+      'El servidor no pudo completar la operación.'
+    throw new ApiError(message)
+  }
+  return res.json()
+}
+
+const post = (url, body) =>
+  request(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  }).then(j)
+
+export const getWorkspaces = () => request('/api/workspaces').then(j)
+export const createWorkspace = (name) => post('/api/workspaces', { name })
+export const deleteWorkspace = (slug) => request(`/api/workspaces/${slug}`, { method: 'DELETE' }).then(j)
+export const getGraph = (slug) => request(`/api/workspaces/${slug}/graph`).then(j)
+export const putGraph = (slug, graph) =>
+  request(`/api/workspaces/${slug}/graph`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(graph),
+  }).then(j)
+
+export function uploadMedia(slug, file, folder = '') {
+  const form = new FormData()
+  form.append('file', file)
+  if (folder) form.append('folder', folder)
+  return request(`/api/workspaces/${slug}/media`, { method: 'POST', body: form }).then(j)
+}
+
+export const deleteMedia = (slug, path) =>
+  request(`/api/workspaces/${slug}/media?path=${encodeURIComponent(path)}`, { method: 'DELETE' }).then(j)
