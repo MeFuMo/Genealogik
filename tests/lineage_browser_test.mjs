@@ -115,8 +115,41 @@ try {
   await send('Page.reload')
   await until(() => evaluate(`document.querySelectorAll('.vue-flow__node').length === 7`))
   assert.equal(await evaluate(`getComputedStyle(document.documentElement).getPropertyValue('--color-highlight').trim()`), '#8b0000')
+  await sleep(1000)
+  const beforePanWrites = writes
+  const background = await evaluate(`(() => {
+    for(let y=150;y<750;y+=60) for(let x=80;x<1250;x+=80)
+      if(document.elementFromPoint(x,y)?.classList.contains('vue-flow__pane')) return {x,y};
+    return null;
+  })()`)
+  assert.ok(background, 'Finds empty canvas space')
+  const rootRect = () => evaluate(`(() => {const r=document.querySelector('.vue-flow__node[data-id="root"]').getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}})()`)
+  const beforePan = await rootRect()
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...background, button: 'left', buttons: 1, clickCount: 1 })
+  for (let step = 1; step <= 5; step++) await send('Input.dispatchMouseEvent', {
+    type: 'mouseMoved', x: background.x + 14 * step, y: background.y + 9 * step, button: 'left', buttons: 1,
+  })
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__pane')).cursor`), 'grabbing')
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: background.x + 70, y: background.y + 45, button: 'left', buttons: 0, clickCount: 1 })
+  const afterPan = await rootRect()
+  assert.ok(Math.abs(afterPan.x - beforePan.x - 70) < 2, 'Left drag pans horizontally')
+  assert.ok(Math.abs(afterPan.y - beforePan.y - 45) < 2, 'Left drag pans vertically')
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__pane')).cursor`), 'grab')
+  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Shift', code: 'ShiftLeft', windowsVirtualKeyCode: 16, modifiers: 8 })
+  const start = { x: afterPan.x - 10, y: afterPan.y - 10 }
+  const end = { x: afterPan.right + 10, y: afterPan.bottom + 10 }
+  await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...start, button: 'left', buttons: 1, clickCount: 1, modifiers: 8 })
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...end, button: 'left', buttons: 1, modifiers: 8 })
+  await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...end, button: 'left', buttons: 0, clickCount: 1, modifiers: 8 })
+  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Shift', code: 'ShiftLeft', windowsVirtualKeyCode: 16 })
+  assert.equal(await evaluate(`document.querySelector('.vue-flow__node[data-id="root"]').classList.contains('selected')`), true, 'Shift drag selects a person')
+  const afterSelection = await rootRect()
+  assert.ok(Math.abs(afterSelection.x - afterPan.x) < 2, 'Shift selection does not pan')
+  await sleep(900)
+  assert.equal(writes, beforePanWrites, 'Panning and rectangle selection do not change tree data')
   assert.deepEqual(await evaluate('window.__errors'), [])
   console.log('Chrome: two independent buttons, all toggle combinations, person changes, dimming, no writes and no JS errors: OK')
+  console.log('Chrome: left-button background pan, grabbing cursor and Shift-drag selection: OK')
 } finally {
   ws?.close()
   chrome.kill()

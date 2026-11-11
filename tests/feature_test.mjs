@@ -234,11 +234,13 @@ const bx1 = Math.min(...xs) - 40, by1 = Math.min(...ys) - 60
 const bx2 = top2[1].x + top2[1].w * 0.55
 const by2 = Math.max(...top2.map((r) => r.y)) + 20
 console.log('  banda recorta:', Math.round(bx1), Math.round(by1), '→', Math.round(bx2), Math.round(by2))
-await mouse(bx1, by1, 'mousePressed')
-await mouse((bx1 + bx2) / 2, (by1 + by2) / 2, 'mouseMoved')
-await mouse((bx1 + bx2) / 2, (by1 + by2) / 2, 'mouseMoved')
-await mouse(bx2, by2, 'mouseMoved')
-await mouse(bx2, by2, 'mouseReleased')
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Shift', code: 'ShiftLeft', windowsVirtualKeyCode: 16, modifiers: 8 })
+await mouse(bx1, by1, 'mousePressed', { modifiers: 8 })
+await mouse((bx1 + bx2) / 2, (by1 + by2) / 2, 'mouseMoved', { modifiers: 8 })
+await mouse((bx1 + bx2) / 2, (by1 + by2) / 2, 'mouseMoved', { modifiers: 8 })
+await mouse(bx2, by2, 'mouseMoved', { modifiers: 8 })
+await mouse(bx2, by2, 'mouseReleased', { modifiers: 8 })
+await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Shift', code: 'ShiftLeft', windowsVirtualKeyCode: 16 })
 await sleep(400)
 console.log(await evalJs(`JSON.stringify({ seleccionados: S.nodes.filter(n => n.selected).length })`))
 // Supr borra todo lo marcado

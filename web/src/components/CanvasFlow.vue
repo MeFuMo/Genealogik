@@ -139,9 +139,10 @@ function minimapColor(n) {
       :is-valid-connection="linkAllowed"
       :default-edge-options="{ type: 'default' }"
       :zoom-on-double-click="false"
-      :selection-key-code="true"
+      selection-key-code="Shift"
       selection-mode="partial"
-      :pan-on-drag="[1]"
+      :pan-on-drag="[0, 1]"
+      :aria-label="t('Arrastra el fondo para desplazarte. Mayús + arrastrar para seleccionar.')"
       fit-view-on-init
       @connect="onConnect"
       @connect-start="onConnectStart"
@@ -195,7 +196,7 @@ function minimapColor(n) {
 
     <!-- Pista de uso: se oculta para siempre tras crear la primera persona -->
     <div v-if="store.current && !store.nodes.length" class="hint-chip">
-      {{ t("Doble clic → nueva persona · une dos cajas arrastrando entre puntos laterales · monoparental: suelta el cable lateral en el vacío · arrastra en el vacío para marcar varias · Ctrl+clic suma · Supr borra") }}
+      {{ t("Doble clic → nueva persona · arrastra el fondo para desplazarte · Mayús + arrastrar para seleccionar · Ctrl+clic suma · Supr borra") }}
     </div>
 
     <!-- Estado vacío: sin workspace -->

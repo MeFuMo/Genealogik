@@ -78,7 +78,6 @@
   "fichero demasiado grande (>100MB)": "File too large (>100MB)",
   "grafo inválido: nodes y edges deben ser listas": "Invalid graph: nodes and edges must be lists",
   "nodes y edges deben ser listas": "Nodes and edges must be lists",
-  "Doble clic → nueva persona · une dos cajas arrastrando entre puntos laterales · monoparental: suelta el cable lateral en el vacío · arrastra en el vacío para marcar varias · Ctrl+clic suma · Supr borra": "Double-click → new person · drag between side connectors to link people · single parent: drop a side connection on empty space · drag empty space to select · Ctrl+click adds · Delete removes",
   "Deshacer": "Undo",
   "Rehacer": "Redo",
   "Ascendientes": "Ancestors",
@@ -97,5 +96,7 @@
   "Original con resaltado intenso": "Original with strong highlighting",
   "Azul y naranja": "Blue and orange",
   "Morado y verde azulado": "Purple and teal",
-  "Monocromo de alto contraste": "High-contrast monochrome"
+  "Monocromo de alto contraste": "High-contrast monochrome",
+  "Doble clic → nueva persona · arrastra el fondo para desplazarte · Mayús + arrastrar para seleccionar · Ctrl+clic suma · Supr borra": "Double-click → new person · drag the background to pan · Shift + drag to select · Ctrl+click adds · Delete removes",
+  "Arrastra el fondo para desplazarte. Mayús + arrastrar para seleccionar.": "Drag the background to pan. Shift + drag to select."
 }

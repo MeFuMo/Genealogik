@@ -25,8 +25,10 @@ body {
 }
 
 .vue-flow__pane {
-  cursor: default;
+  cursor: grab;
 }
+.vue-flow__pane.dragging { cursor: grabbing; }
+.vue-flow__pane.selection { cursor: crosshair; }
 
 /* Nodos Vue Flow: contenedor transparente, la tarjeta pinta lo suyo */
 .vue-flow__node-person,

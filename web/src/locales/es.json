@@ -78,7 +78,6 @@
   "fichero demasiado grande (>100MB)": "fichero demasiado grande (>100MB)",
   "grafo inválido: nodes y edges deben ser listas": "grafo inválido: nodes y edges deben ser listas",
   "nodes y edges deben ser listas": "nodes y edges deben ser listas",
-  "Doble clic → nueva persona · une dos cajas arrastrando entre puntos laterales · monoparental: suelta el cable lateral en el vacío · arrastra en el vacío para marcar varias · Ctrl+clic suma · Supr borra": "Doble clic → nueva persona · une dos cajas arrastrando entre puntos laterales · monoparental: suelta el cable lateral en el vacío · arrastra en el vacío para marcar varias · Ctrl+clic suma · Supr borra",
   "Deshacer": "Deshacer",
   "Rehacer": "Rehacer",
   "Ascendientes": "Ascendientes",
@@ -97,5 +96,7 @@
   "Original con resaltado intenso": "Original con resaltado intenso",
   "Azul y naranja": "Azul y naranja",
   "Morado y verde azulado": "Morado y verde azulado",
-  "Monocromo de alto contraste": "Monocromo de alto contraste"
+  "Monocromo de alto contraste": "Monocromo de alto contraste",
+  "Doble clic → nueva persona · arrastra el fondo para desplazarte · Mayús + arrastrar para seleccionar · Ctrl+clic suma · Supr borra": "Doble clic → nueva persona · arrastra el fondo para desplazarte · Mayús + arrastrar para seleccionar · Ctrl+clic suma · Supr borra",
+  "Arrastra el fondo para desplazarte. Mayús + arrastrar para seleccionar.": "Arrastra el fondo para desplazarte. Mayús + arrastrar para seleccionar."
 }
