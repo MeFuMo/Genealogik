@@ -133,6 +133,15 @@ export function useGraphActions({ nodes, edges, drawerPersonId, history, styles,
     nodes.value = nodes.value.filter((n) => n.type !== 'union' || connected.has(n.id))
   }
 
+  function updateDescentKind(id, kind) {
+    if (!canEdit() || !['bio', 'adopt', 'uncertain'].includes(kind)) return
+    const edge = edges.value.find(e => e.id === id && e.sourceHandle === 'kids')
+    if (!edge) return
+    history.commit()
+    edge.data = { ...edge.data, kind }
+    styles.descent(edge)
+  }
+
   return { addPerson, connectSpouses, createSoloUnion, attachSpouse, addChild,
-    updateUnionKind, setUnionDate, setDivorceDate, removeItems }
+    updateUnionKind, updateDescentKind, setUnionDate, setDivorceDate, removeItems }
 }

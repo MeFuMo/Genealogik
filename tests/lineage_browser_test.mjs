@@ -209,6 +209,15 @@ try {
   assert.ok(Math.abs(afterSelection.x - afterPan.x) < 2, 'Shift selection does not pan')
   await sleep(900)
   assert.equal(writes, beforePanWrites, 'Panning and rectangle selection do not change tree data')
+  if (vite) {
+    await evaluate(`document.querySelector('.vue-flow__edge[data-id="family-child"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`)
+    await until(() => evaluate(`!!document.querySelector('.union-toolbar select')`))
+    await evaluate(`const select=document.querySelector('.union-toolbar select');select.value='adopt';select.dispatchEvent(new Event('change',{bubbles:true}))`)
+    assert.equal(await evaluate(`document.querySelector('.union-toolbar select').value`), 'adopt')
+    assert.notEqual(await evaluate(`document.querySelector('.vue-flow__edge[data-id="family-child"] .vue-flow__edge-path').style.strokeDasharray`), '')
+    await evaluate(`document.querySelector('.workspace-mode button').click()`)
+    await until(() => evaluate(`!document.querySelector('.union-toolbar select')`))
+  }
   assert.deepEqual(await evaluate('window.__errors'), [])
   console.log('Chrome: two independent buttons, all toggle combinations, person changes, dimming, no writes and no JS errors: OK')
   console.log('Chrome: left-button background pan, grabbing cursor and Shift-drag selection: OK')

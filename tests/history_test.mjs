@@ -37,6 +37,8 @@ assert.equal(store.edges.length, 2, 'Redo restores both spouse connections')
 const union = store.nodes.find(n => n.type === 'union').id
 const child = store.addPerson({ x: 300, y: 400 })
 store.addChild(union, child)
+store.updateDescentKind(store.edges.find(edge => edge.target === child).id, 'adopt')
+assert.equal(store.edges.find(edge => edge.target === child).data.kind, 'adopt')
 store.removeItems([a, b, child], [])
 assert.equal(store.nodes.length, 0)
 await store.undo()

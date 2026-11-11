@@ -147,7 +147,7 @@ export const useGenealogy = defineStore('genealogy', () => {
   })
 
   const { addPerson, connectSpouses, createSoloUnion, attachSpouse, addChild,
-    updateUnionKind, setUnionDate, setDivorceDate, removeItems } = useGraphActions({
+    updateUnionKind, updateDescentKind, setUnionDate, setDivorceDate, removeItems } = useGraphActions({
     nodes, edges, drawerPersonId, freshPerson, frames, cardWidth: CARD_W,
     history: { commit: commitHistory, begin: beginHistoryChange, end: endHistoryChange },
     styles: { spouse: styleSpouseEdge, descent: refreshEdgeStyle, refresh: refreshAllStyles },
@@ -193,6 +193,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     addChild,
     createSoloUnion,
     updateUnionKind,
+    updateDescentKind,
     setUnionDate,
     setDivorceDate,
     removeItems,

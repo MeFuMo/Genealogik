@@ -11,7 +11,7 @@ import CanvasControls from './CanvasControls.vue'
 import '@vue-flow/minimap/dist/style.css'
 import '@vue-flow/controls/dist/style.css'
 import { useGenealogy } from '../stores/genealogy'
-import { UNION_KINDS } from '../constants'
+import { UNION_KINDS, DESCENT_KINDS } from '../constants'
 import PersonNode from './PersonNode.vue'
 import UnionNode from './UnionNode.vue'
 import FechaParcial from './FechaParcial.vue'
@@ -50,6 +50,10 @@ async function startWorkspace() {
 const selectedUnion = computed(() => {
   const sel = getSelectedNodes.value.filter((n) => n.type === 'union')
   return sel.length === 1 ? sel[0] : null
+})
+const selectedDescent = computed(() => {
+  const selected = getSelectedEdges.value.filter(edge => edge.sourceHandle === 'kids')
+  return selected.length === 1 ? selected[0] : null
 })
 
 function onNodeClick({ node }) {
@@ -216,6 +220,13 @@ function minimapColor(n) {
         />
       </label>
       <button class="ut-del" @click="store.removeItems([selectedUnion.id], [])">{{ t("Eliminar unión") }}</button>
+    </div>
+    <div v-else-if="store.editing && selectedDescent" class="union-toolbar">
+      <label class="ut-date">{{ t('Descendencia') }}
+        <select :value="selectedDescent.data?.kind || 'bio'" @change="store.updateDescentKind(selectedDescent.id, $event.target.value)">
+          <option v-for="(kind, key) in DESCENT_KINDS" :key="key" :value="key">{{ kind.label }}</option>
+        </select>
+      </label>
     </div>
 
     <!-- Estado vacío: sin workspace -->
