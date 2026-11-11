@@ -89,7 +89,7 @@ try {
     await select('root')
     assert.equal(await evaluate(`!!document.querySelector('.drawer')`), true, 'Clicking a person opens its editor in edit mode')
     await evaluate(`document.querySelector('.vue-flow__controls-interactive').click()`)
-    await until(() => evaluate(`document.querySelector('.vue-flow__controls-interactive').getAttribute('aria-pressed') === 'true'`))
+    await until(() => evaluate(`document.querySelector('.vue-flow__controls-interactive').getAttribute('aria-pressed') === 'false'`))
     assert.equal(await evaluate(`document.querySelector('.vue-flow__node[data-id="root"]').classList.contains('draggable')`), false)
     assert.equal(await evaluate(`document.querySelector('.vue-flow__controls-interactive').title`), 'Cambiar a modo edición')
     assert.equal(await evaluate(`document.querySelector('.workspace-mode strong').textContent`), 'Modo consulta')

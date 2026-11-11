@@ -18,7 +18,7 @@ const lockLabel = computed(() => interactive.value ? t('Cambiar a modo consulta'
     <ControlButton class="vue-flow__controls-fitview" :title="t('Ajustar vista')" :aria-label="t('Ajustar vista')" @click="fitView()">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
     </ControlButton>
-    <ControlButton class="vue-flow__controls-interactive" :disabled="store.restoringHistory || !!store.graphBusy" :title="lockLabel" :aria-label="lockLabel" :aria-pressed="!interactive" @click="store.editing = !store.editing">
+    <ControlButton class="vue-flow__controls-interactive toggle-control" :disabled="store.restoringHistory || !!store.graphBusy" :title="lockLabel" :aria-label="t('Modo edición')" :aria-pressed="interactive" @click="store.editing = !store.editing">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
         <path :d="interactive ? 'M8 10V7a4 4 0 0 1 8 0' : 'M8 10V7a4 4 0 0 1 8 0v3'" fill="none" stroke="currentColor" stroke-width="2" />

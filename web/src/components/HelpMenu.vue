@@ -29,7 +29,7 @@ function close() {
 
 <template>
   <details ref="menu" class="help-menu" @keydown.esc.stop.prevent="close">
-    <summary :aria-label="t('Ayuda')" :title="t('Ayuda')">?</summary>
+    <summary class="toggle-control" :aria-label="t('Ayuda')" :title="t('Ayuda')">?</summary>
     <section class="help-panel" :aria-label="t('Cómo se usa Genealogik')">
       <h2>{{ t('Cómo se usa Genealogik') }}</h2>
       <p>{{ t('El botón del candado en los controles de abajo a la izquierda cambia entre los modos') }} <strong>{{ t('Consulta') }}</strong> {{ t('y') }} <strong>{{ t('Edición') }}</strong>.</p>
@@ -50,7 +50,6 @@ function close() {
 summary { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #78716c; border-radius: 50%; background: #fffdf6; color: #292524; font-weight: bold; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary:focus-visible { outline: 3px solid #005fcc; outline-offset: 3px; }
-.help-menu[open] summary { background: #292524; color: white; }
 .help-panel { position: fixed; top: 60px; left: 16px; z-index: 50; width: 490px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 80px); overflow: auto; padding: 18px 20px; border: 1px solid #c9bda2; border-radius: 10px; background: #fffdf6; color: #292524; box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
 h2 { margin: 0 0 12px; font-size: 16px; }
 h3 { margin: 18px 0 10px; font-size: 14px; }

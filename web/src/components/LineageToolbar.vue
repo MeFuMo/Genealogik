@@ -9,10 +9,10 @@ const showDescendants = defineModel('descendants', { type: Boolean, default: fal
 <template>
     <div class="lineage-toolbar" :aria-label="t('Resaltar parentesco')" role="group">
       <span>{{ t('Resaltar parentesco') }}</span>
-      <button :disabled="!selectedPerson" :aria-pressed="showAncestors" @click="showAncestors = !showAncestors">
+      <button class="toggle-control" :disabled="!selectedPerson" :aria-pressed="showAncestors" @click="showAncestors = !showAncestors">
         {{ t('Ascendientes') }}
       </button>
-      <button :disabled="!selectedPerson" :aria-pressed="showDescendants" @click="showDescendants = !showDescendants">
+      <button class="toggle-control" :disabled="!selectedPerson" :aria-pressed="showDescendants" @click="showDescendants = !showDescendants">
         {{ t('Descendientes') }}
       </button>
       <span v-if="!selectedPerson" class="lineage-hint">{{ t('Selecciona una persona') }}</span>
@@ -48,7 +48,6 @@ const showDescendants = defineModel('descendants', { type: Boolean, default: fal
   padding: 5px 8px;
   cursor: pointer;
 }
-.lineage-toolbar button[aria-pressed='true'] { background: #292524; color: white; outline: 2px solid var(--color-highlight, #005fcc); }
 .lineage-toolbar button:disabled { opacity: .5; cursor: default; }
 .lineage-hint { color: #78716c; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

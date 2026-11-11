@@ -30,6 +30,16 @@ body {
 .vue-flow__pane.dragging { cursor: grabbing; }
 .vue-flow__pane.selection { cursor: crosshair; }
 
+/* Los interruptores destacan únicamente cuando su función está activada. */
+.toggle-control[aria-pressed='true'],
+.toggle-control[aria-expanded='true'],
+details[open] > .toggle-control {
+  background: #292524 !important;
+  color: #fff !important;
+  border-color: var(--color-highlight, #005fcc) !important;
+  box-shadow: inset 0 0 0 2px var(--color-highlight, #005fcc);
+}
+
 /* Nodos Vue Flow: contenedor transparente, la tarjeta pinta lo suyo */
 .vue-flow__node-person,
 .vue-flow__node-union {

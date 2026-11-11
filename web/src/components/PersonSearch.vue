@@ -18,7 +18,7 @@ watch(() => props.workspace, () => { open.value = false; query.value = '' })
 
 <template>
   <div class="person-search" @keydown.esc.stop.prevent="close">
-    <button ref="trigger" class="search-open" :aria-expanded="open" @click="open ? close() : show()">⌕ {{ t('Buscar personas') }}</button>
+    <button ref="trigger" class="search-open toggle-control" :aria-expanded="open" @click="open ? close() : show()">⌕ {{ t('Buscar personas') }}</button>
     <section v-if="open" class="search-panel" :aria-label="t('Buscar en este árbol')">
       <header><h2>{{ t('Buscar en este árbol') }}</h2><button :aria-label="t('Cerrar')" @click="close">✕</button></header>
       <label>{{ t('Nombre, apodo u oficio') }}

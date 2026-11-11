@@ -4,11 +4,13 @@ import { t } from '../i18n'
 import { colors, colorFields, palettes, setColor, applyPalette } from '../appearance'
 
 const dialog = ref(null)
+const open = ref(false)
+function show() { dialog.value.showModal(); open.value = true }
 </script>
 
 <template>
-  <button class="appearance-open" @click="dialog.showModal()">{{ t('Colores') }}</button>
-  <dialog ref="dialog" class="appearance-dialog" :aria-label="t('Colores y accesibilidad')">
+  <button class="appearance-open toggle-control" :aria-expanded="open" @click="show">{{ t('Colores') }}</button>
+  <dialog ref="dialog" class="appearance-dialog" :aria-label="t('Colores y accesibilidad')" @close="open = false" @cancel="open = false">
     <header>
       <h2>{{ t('Colores y accesibilidad') }}</h2>
       <button :aria-label="t('Cerrar')" @click="dialog.close()">✕</button>
