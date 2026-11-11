@@ -124,5 +124,8 @@
   "Escribe para buscar en el árbol abierto.": "Escribe para buscar na árbore aberta.",
   "Resultados: {count}": "Resultados: {count}",
   "No hay coincidencias.": "Non hai coincidencias.",
-  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Preme un resultado para localizalo. Pecha este panel cando atopes a persoa."
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Preme un resultado para localizalo. Pecha este panel cando atopes a persoa.",
+  "Bloquear movimiento, conexiones y selección": "Bloquear movemento, conexións e selección",
+  "Desbloquear movimiento, conexiones y selección": "Desbloquear movemento, conexións e selección",
+  "Minimapa: el marco indica el área visible": "Minimapa: o marco indica a área visible"
 }

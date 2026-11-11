@@ -124,5 +124,8 @@
   "Escribe para buscar en el árbol abierto.": "Saisissez du texte pour rechercher dans l’arbre ouvert.",
   "Resultados: {count}": "Résultats : {count}",
   "No hay coincidencias.": "Aucun résultat.",
-  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Cliquez sur un résultat pour le localiser. Fermez ce panneau une fois la personne trouvée."
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Cliquez sur un résultat pour le localiser. Fermez ce panneau une fois la personne trouvée.",
+  "Bloquear movimiento, conexiones y selección": "Verrouiller le déplacement, les connexions et la sélection",
+  "Desbloquear movimiento, conexiones y selección": "Déverrouiller le déplacement, les connexions et la sélection",
+  "Minimapa: el marco indica el área visible": "Minicarte : le cadre indique la zone visible"
 }

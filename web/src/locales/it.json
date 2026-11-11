@@ -124,5 +124,8 @@
   "Escribe para buscar en el árbol abierto.": "Scrivi per cercare nell’albero aperto.",
   "Resultados: {count}": "Risultati: {count}",
   "No hay coincidencias.": "Nessuna corrispondenza.",
-  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Fai clic su un risultato per trovarlo. Chiudi questo pannello quando trovi la persona."
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Fai clic su un risultato per trovarlo. Chiudi questo pannello quando trovi la persona.",
+  "Bloquear movimiento, conexiones y selección": "Blocca movimento, connessioni e selezione",
+  "Desbloquear movimiento, conexiones y selección": "Sblocca movimento, connessioni e selezione",
+  "Minimapa: el marco indica el área visible": "Minimappa: il riquadro indica l’area visibile"
 }

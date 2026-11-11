@@ -86,6 +86,10 @@ body {
   border-radius: 10px;
   overflow: hidden;
 }
+.vue-flow__minimap-mask {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 2px;
+}
 
 .vue-flow__controls {
   border: 1px solid var(--line) !important;

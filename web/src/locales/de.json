@@ -124,5 +124,8 @@
   "Escribe para buscar en el árbol abierto.": "Gib Text ein, um im geöffneten Stammbaum zu suchen.",
   "Resultados: {count}": "Ergebnisse: {count}",
   "No hay coincidencias.": "Keine Treffer.",
-  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Klicke auf einen Treffer, um ihn zu finden. Schließe dieses Fenster, wenn du die Person gefunden hast."
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Klicke auf einen Treffer, um ihn zu finden. Schließe dieses Fenster, wenn du die Person gefunden hast.",
+  "Bloquear movimiento, conexiones y selección": "Bewegung, Verbindungen und Auswahl sperren",
+  "Desbloquear movimiento, conexiones y selección": "Bewegung, Verbindungen und Auswahl entsperren",
+  "Minimapa: el marco indica el área visible": "Minikarte: Der Rahmen zeigt den sichtbaren Bereich"
 }

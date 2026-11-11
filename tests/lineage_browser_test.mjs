@@ -84,6 +84,13 @@ try {
   await sleep(1000)
   const initialWrites = writes
   if (vite) {
+    assert.equal(await evaluate(`document.querySelector('.vue-flow__controls-interactive').title`), 'Bloquear movimiento, conexiones y selección')
+    await evaluate(`document.querySelector('.vue-flow__controls-interactive').click()`)
+    await until(() => evaluate(`document.querySelector('.vue-flow__controls-interactive').getAttribute('aria-pressed') === 'true'`))
+    assert.equal(await evaluate(`document.querySelector('.vue-flow__node[data-id="root"]').classList.contains('draggable')`), false)
+    assert.equal(await evaluate(`document.querySelector('.vue-flow__controls-interactive').title`), 'Desbloquear movimiento, conexiones y selección')
+    await evaluate(`document.querySelector('.vue-flow__controls-interactive').click()`)
+    await until(() => evaluate(`document.querySelector('.vue-flow__node[data-id="root"]').classList.contains('draggable')`))
     assert.equal(await evaluate(`document.querySelectorAll('.language-switcher li').length`), 8)
     const colorsLabels = { es: 'Colores', en: 'Colors', 'ca-valencia': 'Colors', gl: 'Cores', eu: 'Koloreak', fr: 'Couleurs', it: 'Colori', de: 'Farben' }
     for (const [code, label] of Object.entries(colorsLabels)) {
@@ -158,6 +165,12 @@ try {
   assert.ok(background, 'Finds empty canvas space')
   const rootRect = () => evaluate(`(() => {const r=document.querySelector('.vue-flow__node[data-id="root"]').getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}})()`)
   const beforePan = await rootRect()
+  const beforeMask = await evaluate(`document.querySelector('.vue-flow__minimap-mask').getAttribute('d')`)
+  if (vite) {
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__minimap-mask')).vectorEffect`), 'non-scaling-stroke')
+    assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__minimap-mask')).strokeWidth`), '2px')
+    assert.notEqual(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__minimap-mask')).stroke`), 'none')
+  }
   await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...background, button: 'left', buttons: 1, clickCount: 1 })
   for (let step = 1; step <= 5; step++) await send('Input.dispatchMouseEvent', {
     type: 'mouseMoved', x: background.x + 14 * step, y: background.y + 9 * step, button: 'left', buttons: 1,
@@ -167,6 +180,7 @@ try {
   const afterPan = await rootRect()
   assert.ok(Math.abs(afterPan.x - beforePan.x - 70) < 2, 'Left drag pans horizontally')
   assert.ok(Math.abs(afterPan.y - beforePan.y - 45) < 2, 'Left drag pans vertically')
+  assert.notEqual(await evaluate(`document.querySelector('.vue-flow__minimap-mask').getAttribute('d')`), beforeMask, 'Minimap frame tracks the viewport')
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__pane')).cursor`), 'grab')
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Shift', code: 'ShiftLeft', windowsVirtualKeyCode: 16, modifiers: 8 })
   const start = { x: afterPan.x - 10, y: afterPan.y - 10 }

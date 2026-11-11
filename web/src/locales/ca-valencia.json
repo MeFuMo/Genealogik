@@ -124,5 +124,8 @@
   "Escribe para buscar en el árbol abierto.": "Escriu per a buscar en l’arbre obert.",
   "Resultados: {count}": "Resultats: {count}",
   "No hay coincidencias.": "No hi ha coincidències.",
-  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Polsa un resultat per a localitzar-lo. Tanca este panell quan trobes la persona."
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Polsa un resultat per a localitzar-lo. Tanca este panell quan trobes la persona.",
+  "Bloquear movimiento, conexiones y selección": "Bloquejar moviment, connexions i selecció",
+  "Desbloquear movimiento, conexiones y selección": "Desbloquejar moviment, connexions i selecció",
+  "Minimapa: el marco indica el área visible": "Minimapa: el marc indica l’àrea visible"
 }

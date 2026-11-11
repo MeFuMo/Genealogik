@@ -7,7 +7,7 @@ import PersonSearch from './PersonSearch.vue'
 import { VueFlow, useVueFlow } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { MiniMap } from '@vue-flow/minimap'
-import { Controls } from '@vue-flow/controls'
+import CanvasControls from './CanvasControls.vue'
 import '@vue-flow/minimap/dist/style.css'
 import '@vue-flow/controls/dist/style.css'
 import { useGenealogy } from '../stores/genealogy'
@@ -164,8 +164,9 @@ function minimapColor(n) {
       @selection-drag-stop="store.endHistoryChange"
     >
       <Background pattern-color="#cfc4ad" :gap="24" />
-      <MiniMap pannable zoomable :node-color="minimapColor" />
-      <Controls />
+      <MiniMap pannable zoomable :node-color="minimapColor" mask-color="rgba(41, 37, 36, 0.2)"
+        mask-stroke-color="var(--color-selected, #111827)" :mask-stroke-width="2" :aria-label="t('Minimapa: el marco indica el área visible')" />
+      <CanvasControls />
 
       <template #node-person="{ id }">
         <PersonNode :id="id" />

@@ -124,5 +124,8 @@
   "Escribe para buscar en el árbol abierto.": "Idatzi irekitako zuhaitzean bilatzeko.",
   "Resultados: {count}": "Emaitzak: {count}",
   "No hay coincidencias.": "Ez dago bat-etortzerik.",
-  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Egin klik emaitza batean hura aurkitzeko. Itxi panel hau pertsona aurkitzen duzunean."
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Egin klik emaitza batean hura aurkitzeko. Itxi panel hau pertsona aurkitzen duzunean.",
+  "Bloquear movimiento, conexiones y selección": "Blokeatu mugimendua, konexioak eta hautaketa",
+  "Desbloquear movimiento, conexiones y selección": "Desblokeatu mugimendua, konexioak eta hautaketa",
+  "Minimapa: el marco indica el área visible": "Minimapa: markoak ikusgai dagoen eremua adierazten du"
 }

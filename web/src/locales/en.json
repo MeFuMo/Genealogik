@@ -124,5 +124,8 @@
   "Escribe para buscar en el árbol abierto.": "Type to search the open tree.",
   "Resultados: {count}": "Results: {count}",
   "No hay coincidencias.": "No matches.",
-  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Click a result to locate it. Close this panel when you find the person."
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Click a result to locate it. Close this panel when you find the person.",
+  "Bloquear movimiento, conexiones y selección": "Lock movement, connections and selection",
+  "Desbloquear movimiento, conexiones y selección": "Unlock movement, connections and selection",
+  "Minimapa: el marco indica el área visible": "Minimap: the frame shows the visible area"
 }
