@@ -1,3 +1,4 @@
+import { usePersonMedia } from '../composables/usePersonMedia'
 import { useGraphActions } from '../composables/useGraphActions'
 import { useGraphAutosave } from '../composables/useGraphAutosave'
 import { useGraphHistory } from '../composables/useGraphHistory'
@@ -222,47 +223,9 @@ export const useGenealogy = defineStore('genealogy', () => {
     styles: { spouse: styleSpouseEdge, descent: refreshEdgeStyle, refresh: refreshAllStyles },
   })
 
-  // ---------- medios ----------
-  async function uploadMedia(personId, files, slot, folder = '') {
-    const slug = current.value
-    const person = personById(personId)
-    if (!person) return
-    for (const file of files) {
-      try {
-        if (current.value !== slug) throw new Error(t("El árbol abierto ha cambiado. Vuelve a seleccionar los archivos."))
-        const { path } = await api.uploadMedia(slug, file, folder)
-        if (current.value !== slug) {
-          alert("El archivo se subió al árbol anterior, pero no se vinculó. Vuelve a abrirlo para añadirlo.")
-          return
-        }
-        const activePerson = personById(personId)
-        if (activePerson) {
-          commitHistory()
-          activePerson.data[slot].push(path)
-        }
-      } catch (err) {
-        alert(t('No se pudo subir {name}: {error}', { name: file.name, error: err.message }))
-      }
-    }
-  }
-
-  async function removeMedia(personId, path, slot) {
-    const person = personById(personId)
-    if (!person) return
-    commitHistory()
-    // Quitar el vínculo conserva el archivo para poder restaurarlo con Deshacer.
-    person.data[slot] = person.data[slot].filter((p) => p !== path)
-  }
-
-  // ---------- UI ----------
-  function openImages(personId, index = 0) {
-    const p = personById(personId)
-    if (p?.data.images.length) lightbox.value = { images: [...p.data.images], index }
-  }
-
-  function openDoc(path) {
-    window.open(path, '_blank')
-  }
+  const { uploadMedia, removeMedia, openImages, openDoc } = usePersonMedia({
+    current, personById, lightbox, commitHistory, uploadFile: api.uploadMedia, t,
+  })
 
   return {
     workspaces,
