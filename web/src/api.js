@@ -40,6 +40,18 @@ async function downloadExport(slug, type, options) {
 }
 export const exportHtml = (slug, options) => downloadExport(slug, 'html', options)
 export const exportGedcom = (slug, options) => downloadExport(slug, 'gedcom', options)
+export function previewImport(file) {
+  const form = new FormData()
+  form.append('file', file)
+  return request('/api/import/preview', { method: 'POST', body: form }).then(j)
+}
+export function importTree(file, target, name) {
+  const form = new FormData()
+  form.append('file', file)
+  form.append('target', target || '')
+  form.append('name', name || '')
+  return request('/api/import', { method: 'POST', body: form }).then(j)
+}
 export async function downloadDataBackup() {
   const response = await request('/api/backup')
   if (!response.ok) await j(response)

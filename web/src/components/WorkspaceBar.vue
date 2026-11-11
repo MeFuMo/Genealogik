@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import { useGenealogy } from '../stores/genealogy'
 import AppearanceSettings from './AppearanceSettings.vue'
 import TreeExport from './TreeExport.vue'
+import TreeImport from './TreeImport.vue'
 import HelpMenu from './HelpMenu.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
@@ -56,6 +57,7 @@ async function remove() {
     <HelpMenu />
     <LanguageSwitcher />
     <AppearanceSettings />
+    <TreeImport />
 
     <template v-if="store.current">
       <TreeExport />
@@ -82,15 +84,18 @@ async function remove() {
 
 <style scoped>
 .bar {
-  height: 52px;
+  min-height: 52px;
+  flex-shrink: 0;
   background: var(--bar);
   border-bottom: 1px solid var(--line);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  padding: 0 16px;
+  padding: 8px 16px;
 }
 .logo {
+  white-space: nowrap;
   font-family: Georgia, serif;
   font-weight: bold;
   color: var(--ink);

@@ -72,3 +72,30 @@ store.edges.forEach(edge => { edge.class = () => 'lineage-path' })
 assert.equal(store.dirty, false, 'Highlighting and selection must not trigger a save')
 console.log('Guardado antes de cambiar, fallo recuperable y edición durante guardado: OK')
 console.log('Carga dañada conserva árbol abierto; fechas de matrimonio y divorcio independientes: OK')
+
+let imports = 0
+api.importTree = async () => {
+  imports++
+  assert.equal(store.dirty, false, 'Pending edits must be saved before import starts')
+  return { workspace: { slug: 'a', name: 'A' } }
+}
+api.getWorkspaces = async () => [{ slug: 'a', name: 'A' }, { slug: 'b', name: 'B' }]
+api.getGraph = async () => structuredClone(writes.at(-1).graph)
+store.editing = false
+assert.equal(await store.importWorkspace({}, 'a', ''), undefined)
+assert.equal(imports, 0, 'Consultation mode cannot import')
+store.editing = true
+store.nodes[0].data.name = 'Pending edit'
+fail = true
+await assert.rejects(store.importWorkspace({}, 'a', ''), /offline/)
+assert.equal(imports, 0, 'A failed save must prevent import')
+fail = false
+await store.importWorkspace({}, 'a', '')
+assert.equal(imports, 1)
+assert.equal(writes.at(-1).graph.nodes[0].data.name, 'Pending edit')
+api.getWorkspaces = async () => { throw new Error('reload failed') }
+const committed = await store.importWorkspace({}, 'a', '')
+assert.equal(imports, 2)
+assert.equal(committed.openError, 'reload failed', 'A completed import is distinguished from a failed refresh, preventing accidental retries')
+assert.equal(committed.workspace.slug, 'a')
+console.log('Importación: guardado previo, modo consulta y fallo al abrir tras importar: OK')

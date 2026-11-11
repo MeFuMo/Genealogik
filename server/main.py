@@ -14,11 +14,12 @@ from starlette.background import BackgroundTask
 from pydantic import BaseModel
 
 try:
-    from . import storage, html_export, gedcom_export  # como paquete: python -m server.main
+    from . import storage, html_export, gedcom_export, import_routes  # como paquete: python -m server.main
 except ImportError:
-    import storage, html_export, gedcom_export  # directo o congelado: python server/main.py / exe
+    import storage, html_export, gedcom_export, import_routes  # directo o congelado: python server/main.py / exe
 
 app = FastAPI(title='Genealogik')
+app.include_router(import_routes.router)
 
 
 @app.exception_handler(OSError)

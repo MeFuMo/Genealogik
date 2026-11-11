@@ -140,7 +140,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     },
   })
 
-  const { init, load, createWorkspace, deleteWorkspace } = useWorkspaces({
+  const { init, load, createWorkspace, deleteWorkspace, importWorkspace } = useWorkspaces({
     state: { workspaces, current, nodes, edges, switching, loading, drawerPersonId, lightbox },
     history: { restoring: restoringHistory, depth: historyDepth, reset: resetHistory },
     persistence: { flush, markSaved },
@@ -189,6 +189,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     load,
     createWorkspace,
     deleteWorkspace,
+    importWorkspace,
     save,
     flush,
     addPerson,

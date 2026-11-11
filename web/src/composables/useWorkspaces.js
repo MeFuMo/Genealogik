@@ -87,5 +87,18 @@ export function useWorkspaces({ state, history, persistence, api, freshPerson, p
     }
   }
 
-  return { init, load, createWorkspace, deleteWorkspace }
+  async function importWorkspace(file, target, name) {
+    if (!canEdit() || switching.value || restoringHistory.value || historyDepth.value) return
+    await flush()
+    const result = await api.importTree(file, target, name)
+    try {
+      workspaces.value = await api.getWorkspaces()
+      await load(result.workspace.slug)
+    } catch (error) {
+      return { ...result, openError: error.message }
+    }
+    return result
+  }
+
+  return { init, load, createWorkspace, deleteWorkspace, importWorkspace }
 }
