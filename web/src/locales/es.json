@@ -117,5 +117,12 @@
   "Pulsa Mayúsculas y arrastra": "Pulsa Mayúsculas y arrastra",
   "para selección múltiple, o mantén Control y marca varias tarjetas.": "para selección múltiple, o mantén Control y marca varias tarjetas.",
   "Pulsa Supr (Del en inglés)": "Pulsa Supr (Del en inglés)",
-  "para eliminar la relación o tarjeta seleccionada.": "para eliminar la relación o tarjeta seleccionada."
+  "para eliminar la relación o tarjeta seleccionada.": "para eliminar la relación o tarjeta seleccionada.",
+  "Buscar personas": "Buscar personas",
+  "Buscar en este árbol": "Buscar en este árbol",
+  "Nombre, apodo u oficio": "Nombre, apodo u oficio",
+  "Escribe para buscar en el árbol abierto.": "Escribe para buscar en el árbol abierto.",
+  "Resultados: {count}": "Resultados: {count}",
+  "No hay coincidencias.": "No hay coincidencias.",
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona."
 }

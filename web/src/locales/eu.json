@@ -117,5 +117,12 @@
   "Pulsa Mayúsculas y arrastra": "Sakatu Maius eta arrastatu",
   "para selección múltiple, o mantén Control y marca varias tarjetas.": "hainbat txartel hautatzeko, edo eduki Kontrol sakatuta eta egin klik hainbat txarteletan.",
   "Pulsa Supr (Del en inglés)": "Sakatu Ezabatu (Del ingelesez)",
-  "para eliminar la relación o tarjeta seleccionada.": "hautatutako harremana edo txartela ezabatzeko."
+  "para eliminar la relación o tarjeta seleccionada.": "hautatutako harremana edo txartela ezabatzeko.",
+  "Buscar personas": "Bilatu pertsonak",
+  "Buscar en este árbol": "Bilatu zuhaitz honetan",
+  "Nombre, apodo u oficio": "Izena, ezizena edo lanbidea",
+  "Escribe para buscar en el árbol abierto.": "Idatzi irekitako zuhaitzean bilatzeko.",
+  "Resultados: {count}": "Emaitzak: {count}",
+  "No hay coincidencias.": "Ez dago bat-etortzerik.",
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Egin klik emaitza batean hura aurkitzeko. Itxi panel hau pertsona aurkitzen duzunean."
 }

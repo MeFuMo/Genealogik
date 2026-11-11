@@ -117,5 +117,12 @@
   "Pulsa Mayúsculas y arrastra": "Tieni premuto Maiusc e trascina",
   "para selección múltiple, o mantén Control y marca varias tarjetas.": "per selezionare più schede, oppure tieni premuto Ctrl e fai clic su più schede.",
   "Pulsa Supr (Del en inglés)": "Premi Canc (Del in inglese)",
-  "para eliminar la relación o tarjeta seleccionada.": "per eliminare la relazione o la scheda selezionata."
+  "para eliminar la relación o tarjeta seleccionada.": "per eliminare la relazione o la scheda selezionata.",
+  "Buscar personas": "Cerca persone",
+  "Buscar en este árbol": "Cerca in questo albero",
+  "Nombre, apodo u oficio": "Nome, soprannome o professione",
+  "Escribe para buscar en el árbol abierto.": "Scrivi per cercare nell’albero aperto.",
+  "Resultados: {count}": "Risultati: {count}",
+  "No hay coincidencias.": "Nessuna corrispondenza.",
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Fai clic su un risultato per trovarlo. Chiudi questo pannello quando trovi la persona."
 }

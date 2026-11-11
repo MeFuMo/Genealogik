@@ -3,6 +3,7 @@ import { t } from "../i18n"
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLineageHighlight } from '../composables/useLineageHighlight'
 import LineageToolbar from './LineageToolbar.vue'
+import PersonSearch from './PersonSearch.vue'
 import { VueFlow, useVueFlow } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { MiniMap } from '@vue-flow/minimap'
@@ -16,10 +17,19 @@ import UnionNode from './UnionNode.vue'
 import FechaParcial from './FechaParcial.vue'
 
 const store = useGenealogy()
-const { screenToFlowCoordinate, getSelectedNodes, getSelectedEdges, fitView } = useVueFlow()
+const { screenToFlowCoordinate, getSelectedNodes, getSelectedEdges, fitView, findNode, setCenter } = useVueFlow()
 
 const newName = ref('')
 const { showAncestors, showDescendants, selectedPerson } = useLineageHighlight(store, getSelectedNodes)
+
+function locatePerson(id) {
+  const person = findNode(id)
+  if (person?.type !== 'person') return
+  for (const node of store.nodes) node.selected = node.id === id
+  for (const edge of store.edges) edge.selected = false
+  setCenter(person.position.x + (person.dimensions?.width || 220) / 2,
+    person.position.y + (person.dimensions?.height || 96) / 2, { duration: 300 })
+}
 
 async function startWorkspace() {
   const name = newName.value.trim()
@@ -126,6 +136,7 @@ function minimapColor(n) {
 
 <template>
   <div class="canvas-wrap" @dblclick="onCanvasDblClick">
+    <PersonSearch v-if="store.current" :nodes="store.nodes" :workspace="store.current" @choose="locatePerson" />
     <LineageToolbar
       v-if="store.current && store.nodes.length"
       v-model:ancestors="showAncestors"

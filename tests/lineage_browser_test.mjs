@@ -11,7 +11,7 @@ const dist = fileURLToPath(new URL('../web/dist/', import.meta.url))
 const tempRoot = fileURLToPath(new URL('./', import.meta.url))
 const profile = mkdtempSync(join(tempRoot, '.lineage-chrome-'))
 const person = (id, x, y) => ({ id, type: 'person', position: { x, y }, data: {
-  name: id, subtitle: '', oficio: '', gender: 'x', notes: '', images: [], docs: [],
+  name: id, subtitle: '', oficio: ['root', 'sibling'].includes(id) ? 'Labrador' : '', gender: 'x', notes: '', images: [], docs: [],
   birth: { date: '', doubtful: false }, death: { date: '', doubtful: false },
 } })
 const union = (id, x, y) => ({ id, type: 'union', position: { x, y }, data: { kind: 'marriage', date: '', divorceDate: '' } })
@@ -94,6 +94,21 @@ try {
     }
     assert.equal(await evaluate(`!!document.querySelector('[data-blue-stripe="true"]')`), true)
     await evaluate(`document.querySelector('.language-switcher button[lang="es"]').click()`)
+    await evaluate(`document.querySelector('.search-open').click()`)
+    await until(() => evaluate(`!!document.querySelector('.search-panel input')`))
+    await evaluate(`const input=document.querySelector('.search-panel input');input.value='LABRÁDOR';input.dispatchEvent(new Event('input',{bubbles:true}))`)
+    await until(() => evaluate(`document.querySelectorAll('.search-result').length === 2`))
+    for (const id of ['root', 'sibling']) {
+      await evaluate(`document.querySelector('.search-result[data-person-id="${id}"]').click()`)
+      await sleep(400)
+      assert.equal(await evaluate(`document.querySelector('.vue-flow__node[data-id="${id}"]').classList.contains('selected')`), true)
+      assert.equal(await evaluate(`!!document.querySelector('.search-panel')`), true, 'Search stays open while reviewing matches')
+      assert.ok(await evaluate(`(() => {const n=document.querySelector('.vue-flow__node[data-id="${id}"]').getBoundingClientRect();const c=document.querySelector('.vue-flow').getBoundingClientRect();return Math.abs(n.x+n.width/2-c.x-c.width/2)<3})()`), 'Result is centered in the canvas')
+    }
+    await evaluate(`document.querySelector('.search-panel header button').click()`)
+    assert.equal(await evaluate(`!!document.querySelector('.search-panel')`), false)
+    await evaluate(`document.querySelector('.vue-flow__controls-fitview').click()`)
+    await sleep(300)
   }
   async function select(id) {
     const point = await evaluate(`(() => {const r=document.querySelector('.vue-flow__node[data-id="${id}"] .head').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+12}})()`)

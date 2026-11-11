@@ -117,5 +117,12 @@
   "Pulsa Mayúsculas y arrastra": "Maintenez Maj et faites glisser",
   "para selección múltiple, o mantén Control y marca varias tarjetas.": "pour sélectionner plusieurs fiches, ou maintenez Ctrl et cliquez sur plusieurs fiches.",
   "Pulsa Supr (Del en inglés)": "Appuyez sur Suppr (Del en anglais)",
-  "para eliminar la relación o tarjeta seleccionada.": "pour supprimer la relation ou la fiche sélectionnée."
+  "para eliminar la relación o tarjeta seleccionada.": "pour supprimer la relation ou la fiche sélectionnée.",
+  "Buscar personas": "Rechercher des personnes",
+  "Buscar en este árbol": "Rechercher dans cet arbre",
+  "Nombre, apodo u oficio": "Nom, surnom ou profession",
+  "Escribe para buscar en el árbol abierto.": "Saisissez du texte pour rechercher dans l’arbre ouvert.",
+  "Resultados: {count}": "Résultats : {count}",
+  "No hay coincidencias.": "Aucun résultat.",
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Cliquez sur un résultat pour le localiser. Fermez ce panneau une fois la personne trouvée."
 }

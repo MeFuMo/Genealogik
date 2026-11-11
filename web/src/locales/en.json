@@ -117,5 +117,12 @@
   "Pulsa Mayúsculas y arrastra": "Hold Shift and drag",
   "para selección múltiple, o mantén Control y marca varias tarjetas.": "to select multiple cards, or hold Control and click several cards.",
   "Pulsa Supr (Del en inglés)": "Press Del (Supr in Spanish)",
-  "para eliminar la relación o tarjeta seleccionada.": "to delete the selected relationship or card."
+  "para eliminar la relación o tarjeta seleccionada.": "to delete the selected relationship or card.",
+  "Buscar personas": "Search people",
+  "Buscar en este árbol": "Search this tree",
+  "Nombre, apodo u oficio": "Name, nickname or occupation",
+  "Escribe para buscar en el árbol abierto.": "Type to search the open tree.",
+  "Resultados: {count}": "Results: {count}",
+  "No hay coincidencias.": "No matches.",
+  "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Click a result to locate it. Close this panel when you find the person."
 }
