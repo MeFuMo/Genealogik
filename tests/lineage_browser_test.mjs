@@ -32,17 +32,19 @@ const vite = process.argv.includes('--source') ? await createViteServer({
 }) : null
 const server = createServer((req, res) => {
   if (req.url.startsWith('/api/')) {
-    if (req.url.endsWith('/export-html')) {
+    if (req.url.endsWith('/export-html') || req.url.endsWith('/export-gedcom')) {
+      const gedcom = req.url.endsWith('/export-gedcom')
       let body = ''
       req.on('data', chunk => { body += chunk })
       req.on('end', () => {
         exportOptions = JSON.parse(body)
         const result = spawnSync(fileURLToPath(new URL('../.venv/Scripts/python.exe', import.meta.url)), ['-X', 'utf8', '-c',
-          'import json,sys; from server.html_export import create_export; g,o=json.load(sys.stdin); f,n,m=create_export(g,"fixture","tests",**o); sys.stdout.buffer.write(f.read()); f.close()'],
+          `import json,sys; from server.${gedcom ? 'gedcom_export' : 'html_export'} import create_export; g,o=json.load(sys.stdin); f,n,m=create_export(g,"fixture","tests",**o); sys.stdout.buffer.write(f.read()); f.close()`],
           { input: JSON.stringify([graph, exportOptions]), cwd: fileURLToPath(new URL('../', import.meta.url)), windowsHide: true })
         if (result.status !== 0) { res.writeHead(500); res.end(result.stderr); return }
-        res.setHeader('Content-Type', 'text/html')
-        res.setHeader('Content-Disposition', 'attachment; filename="fixture.html"')
+        res.setHeader('Content-Type', gedcom ? 'application/octet-stream' : 'text/html')
+        const filename = gedcom ? `fixture-${exportOptions.version}.${exportOptions.include_media ? 'gdz' : 'ged'}` : 'fixture.html'
+        res.setHeader('Content-Disposition', `attachment; filename="${filename}"`)
         res.end(result.stdout)
       })
       return
@@ -296,11 +298,33 @@ try {
   }
   assert.deepEqual(await evaluate('window.__errors'), [])
   if (vite) {
-    await evaluate(`[...document.querySelectorAll('.bar button')].find(b=>b.textContent==='Exportar HTML').click()`)
+    await evaluate(`document.querySelector('.export-tree').click()`)
     await until(() => evaluate(`!!document.querySelector('dialog[open] form')`))
-    await evaluate(`{const s=document.querySelector('dialog[open] select');s.value='ancestors';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
+    await evaluate(`document.querySelector('.tree-export-dialog input[name=media]').click()`)
+    await evaluate(`{const s=document.querySelector('.tree-export-dialog select[name=format]');s.value='5.5.1';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
+    await until(() => evaluate(`!document.querySelector('.tree-export-dialog input[name=media]')`))
+    await evaluate(`document.querySelector('.tree-export-dialog button[type=submit]').click()`)
+    await until(() => readdirSync(downloads).includes('fixture-5.5.1.ged'))
+    assert.equal(exportOptions.include_media, false, '5.5.1 clears attachment selection from HTML')
+    const ged5 = readFileSync(join(downloads, 'fixture-5.5.1.ged'), 'utf8')
+    assert.ok(ged5.includes('2 VERS 5.5.1'))
+    assert.ok(!ged5.includes(' OBJE'))
+    await until(() => evaluate(`!document.querySelector('.tree-export-dialog').open`))
+    await evaluate(`document.querySelector('.export-tree').click()`)
+    await evaluate(`{const s=document.querySelector('.tree-export-dialog select[name=format]');s.value='7.0';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
+    await until(() => evaluate(`!!document.querySelector('.tree-export-dialog input[name=media]')`))
+    await evaluate(`document.querySelector('.tree-export-dialog input[name=media]').click()`)
+    await evaluate(`document.querySelector('.tree-export-dialog button[type=submit]').click()`)
+    await until(() => readdirSync(downloads).includes('fixture-7.0.gdz'))
+    assert.equal(exportOptions.include_media, true)
+    assert.equal(readFileSync(join(downloads, 'fixture-7.0.gdz')).subarray(0, 2).toString(), 'PK')
+    await until(() => evaluate(`!document.querySelector('.tree-export-dialog').open`))
+    await evaluate(`document.querySelector('.export-tree').click()`)
+    await evaluate(`{const s=document.querySelector('.tree-export-dialog select[name=format]');s.value='html';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
+    await evaluate(`document.querySelector('.tree-export-dialog input[name=media]').click()`)
+    await evaluate(`{const s=document.querySelector('.tree-export-dialog select[name=scope]');s.value='ancestors';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
     await sleep(50)
-    await evaluate(`{const s=document.querySelectorAll('dialog[open] select')[1];s.value='root';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
+    await evaluate(`{const s=document.querySelector('.tree-export-dialog select[name=root]');s.value='root';s.dispatchEvent(new Event('change',{bubbles:true}))}`)
     await evaluate(`document.querySelector('dialog[open] button[type=submit]').click()`)
     await until(() => readdirSync(downloads).includes('fixture.html'))
     assert.equal(exportOptions.scope, 'ancestors')
@@ -325,6 +349,7 @@ try {
     assert.equal(await evaluate(`document.querySelector('#info h2').textContent`), 'father')
     assert.deepEqual(await evaluate('window.__errors'), [])
     console.log('Chrome: HTML export dialog, branch download and offline viewer search, details, relatives, zoom and dark theme: OK')
+    console.log('Chrome: GEDCOM 5.5.1 without attachments and GEDCOM 7 GEDZIP downloads: OK')
   }
   console.log('Chrome: per-card comparisons, shared color stripes, optional badges, preferences and no graph writes: OK')
   console.log('Chrome: left-button background pan, grabbing cursor and Shift-drag selection: OK')

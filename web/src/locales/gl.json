@@ -214,5 +214,18 @@
   "Vista de consulta sin edición.": "Vista de consulta sen edición.",
   "Selecciona una persona para exportar su rama.": "Selecciona unha persoa para exportar a súa rama.",
   "Ruta de adjunto no válida.": "Ruta de anexo non válida.",
-  "No se encontró uno de los archivos adjuntos.": "Non se atopou un dos ficheiros anexos."
+  "No se encontró uno de los archivos adjuntos.": "Non se atopou un dos ficheiros anexos.",
+  "Exportar árbol": "Exportar árbore",
+  "Formato": "Formato",
+  "HTML navegable": "HTML navegable",
+  "GEDCOM 5.5.1: datos genealógicos sin fotos ni documentos.": "GEDCOM 5.5.1: datos xenealóxicos sen fotos nin documentos.",
+  "GEDCOM 7: datos genealógicos sin adjuntos.": "GEDCOM 7: datos xenealóxicos sen anexos.",
+  "GEDZIP: GEDCOM 7 con los adjuntos de las tarjetas exportadas.": "GEDZIP: GEDCOM 7 cos anexos das tarxetas exportadas.",
+  "Para importar el árbol en otros programas de genealogía. No incluye posiciones ni colores del lienzo.": "Para importar a árbore noutros programas de xenealoxía. Non inclúe posicións nin cores do lenzo.",
+  "Incluir fotos y documentos (GEDZIP)": "Incluír fotos e documentos (GEDZIP)",
+  "Fecha dudosa": "Data dubidosa",
+  "Nombre original": "Nome orixinal",
+  "Versión GEDCOM no válida.": "Versión GEDCOM non válida.",
+  "GEDCOM 5.5.1 se exporta sin adjuntos. Elige GEDCOM 7 para incluirlos.": "GEDCOM 5.5.1 expórtase sen anexos. Escolle GEDCOM 7 para incluílos.",
+  "GEDCOM admite como máximo dos progenitores por unión. Revisa las uniones con más de dos tarjetas conectadas.": "GEDCOM admite como máximo dous proxenitores por unión. Revisa as unións con máis de dúas tarxetas conectadas."
 }

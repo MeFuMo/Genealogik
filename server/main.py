@@ -14,9 +14,9 @@ from starlette.background import BackgroundTask
 from pydantic import BaseModel
 
 try:
-    from . import storage, html_export  # como paquete: python -m server.main
+    from . import storage, html_export, gedcom_export  # como paquete: python -m server.main
 except ImportError:
-    import storage, html_export  # directo o congelado: python server/main.py / exe
+    import storage, html_export, gedcom_export  # directo o congelado: python server/main.py / exe
 
 app = FastAPI(title='Genealogik')
 
@@ -41,6 +41,34 @@ class HtmlExportIn(BaseModel):
     labels: dict[str, str] = {}
 
 
+class GedcomExportIn(HtmlExportIn):
+    version: Literal['5.5.1', '7.0'] = '5.5.1'
+
+
+def download_response(archive, filename, content_type):
+    def chunks():
+        try:
+            while chunk := archive.read(1024 * 1024):
+                yield chunk
+        finally:
+            archive.close()
+    return StreamingResponse(chunks(), media_type=content_type,
+        headers={'Content-Disposition': f'attachment; filename="{filename}"'},
+        background=BackgroundTask(archive.close))
+
+
+@app.post('/api/workspaces/{slug}/export-gedcom')
+def api_export_gedcom(slug: str, body: GedcomExportIn):
+    try:
+        graph = storage.load_graph(slug)
+        return download_response(*gedcom_export.create_export(
+            graph, slug, storage.DATA_DIR, **body.model_dump()))
+    except FileNotFoundError:
+        raise HTTPException(404, 'workspace no encontrado')
+    except ValueError as error:
+        raise HTTPException(400, str(error))
+
+
 @app.post('/api/workspaces/{slug}/export-html')
 def api_export_html(slug: str, body: HtmlExportIn):
     try:
@@ -52,15 +80,7 @@ def api_export_html(slug: str, body: HtmlExportIn):
     except ValueError as error:
         raise HTTPException(400, str(error))
 
-    def chunks():
-        try:
-            while chunk := archive.read(1024 * 1024):
-                yield chunk
-        finally:
-            archive.close()
-    return StreamingResponse(chunks(), media_type=content_type,
-        headers={'Content-Disposition': f'attachment; filename="{filename}"'},
-        background=BackgroundTask(archive.close))
+    return download_response(archive, filename, content_type)
 
 
 @app.get('/api/backup')

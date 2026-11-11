@@ -30,14 +30,16 @@ const post = (url, body) =>
   }).then(j)
 
 export const getWorkspaces = () => request('/api/workspaces').then(j)
-export async function exportHtml(slug, options) {
-  const response = await request(`/api/workspaces/${encodeURIComponent(slug)}/export-html`, {
+async function downloadExport(slug, type, options) {
+  const response = await request(`/api/workspaces/${encodeURIComponent(slug)}/export-${type}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(options),
   })
   if (!response.ok) await j(response)
   const filename = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] || 'genealogik.html'
   return { blob: await response.blob(), filename }
 }
+export const exportHtml = (slug, options) => downloadExport(slug, 'html', options)
+export const exportGedcom = (slug, options) => downloadExport(slug, 'gedcom', options)
 export async function downloadDataBackup() {
   const response = await request('/api/backup')
   if (!response.ok) await j(response)

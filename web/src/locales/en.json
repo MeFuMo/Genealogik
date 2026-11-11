@@ -214,5 +214,18 @@
   "Vista de consulta sin edición.": "Read-only view.",
   "Selecciona una persona para exportar su rama.": "Select a person to export their branch.",
   "Ruta de adjunto no válida.": "Invalid attachment path.",
-  "No se encontró uno de los archivos adjuntos.": "One of the attached files could not be found."
+  "No se encontró uno de los archivos adjuntos.": "One of the attached files could not be found.",
+  "Exportar árbol": "Export tree",
+  "Formato": "Format",
+  "HTML navegable": "Navigable HTML",
+  "GEDCOM 5.5.1: datos genealógicos sin fotos ni documentos.": "GEDCOM 5.5.1: genealogical data without photos or documents.",
+  "GEDCOM 7: datos genealógicos sin adjuntos.": "GEDCOM 7: genealogical data without attachments.",
+  "GEDZIP: GEDCOM 7 con los adjuntos de las tarjetas exportadas.": "GEDZIP: GEDCOM 7 with attachments from exported cards.",
+  "Para importar el árbol en otros programas de genealogía. No incluye posiciones ni colores del lienzo.": "For importing the tree into other genealogy programs. Canvas positions and colors are not included.",
+  "Incluir fotos y documentos (GEDZIP)": "Include photos and documents (GEDZIP)",
+  "Fecha dudosa": "Uncertain date",
+  "Nombre original": "Original name",
+  "Versión GEDCOM no válida.": "Invalid GEDCOM version.",
+  "GEDCOM 5.5.1 se exporta sin adjuntos. Elige GEDCOM 7 para incluirlos.": "GEDCOM 5.5.1 exports without attachments. Choose GEDCOM 7 to include them.",
+  "GEDCOM admite como máximo dos progenitores por unión. Revisa las uniones con más de dos tarjetas conectadas.": "GEDCOM supports at most two parents per union. Check unions with more than two connected cards."
 }

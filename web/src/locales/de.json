@@ -214,5 +214,18 @@
   "Vista de consulta sin edición.": "Schreibgeschützte Ansicht.",
   "Selecciona una persona para exportar su rama.": "Wähle eine Person, um ihren Zweig zu exportieren.",
   "Ruta de adjunto no válida.": "Ungültiger Anhangspfad.",
-  "No se encontró uno de los archivos adjuntos.": "Eine der angehängten Dateien wurde nicht gefunden."
+  "No se encontró uno de los archivos adjuntos.": "Eine der angehängten Dateien wurde nicht gefunden.",
+  "Exportar árbol": "Stammbaum exportieren",
+  "Formato": "Format",
+  "HTML navegable": "Navigierbares HTML",
+  "GEDCOM 5.5.1: datos genealógicos sin fotos ni documentos.": "GEDCOM 5.5.1: genealogische Daten ohne Fotos oder Dokumente.",
+  "GEDCOM 7: datos genealógicos sin adjuntos.": "GEDCOM 7: genealogische Daten ohne Anhänge.",
+  "GEDZIP: GEDCOM 7 con los adjuntos de las tarjetas exportadas.": "GEDZIP: GEDCOM 7 mit den Anhängen der exportierten Karten.",
+  "Para importar el árbol en otros programas de genealogía. No incluye posiciones ni colores del lienzo.": "Zum Importieren des Stammbaums in andere Genealogieprogramme. Positionen und Farben der Zeichenfläche sind nicht enthalten.",
+  "Incluir fotos y documentos (GEDZIP)": "Fotos und Dokumente einschließen (GEDZIP)",
+  "Fecha dudosa": "Unsicheres Datum",
+  "Nombre original": "Ursprünglicher Name",
+  "Versión GEDCOM no válida.": "Ungültige GEDCOM-Version.",
+  "GEDCOM 5.5.1 se exporta sin adjuntos. Elige GEDCOM 7 para incluirlos.": "GEDCOM 5.5.1 wird ohne Anhänge exportiert. Wähle GEDCOM 7, um sie einzuschließen.",
+  "GEDCOM admite como máximo dos progenitores por unión. Revisa las uniones con más de dos tarjetas conectadas.": "GEDCOM unterstützt höchstens zwei Eltern pro Verbindung. Prüfe Verbindungen mit mehr als zwei angeschlossenen Karten."
 }

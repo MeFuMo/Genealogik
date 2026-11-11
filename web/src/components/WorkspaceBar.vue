@@ -3,7 +3,7 @@ import { t } from "../i18n"
 import { ref } from 'vue'
 import { useGenealogy } from '../stores/genealogy'
 import AppearanceSettings from './AppearanceSettings.vue'
-import HtmlExport from './HtmlExport.vue'
+import TreeExport from './TreeExport.vue'
 import HelpMenu from './HelpMenu.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
 
@@ -58,7 +58,7 @@ async function remove() {
     <AppearanceSettings />
 
     <template v-if="store.current">
-      <HtmlExport />
+      <TreeExport />
       <button class="ghost" :disabled="!store.canUndo" :title="t('Deshacer') + ' (Ctrl+Z)'" @click="store.undo">↶ {{ t('Deshacer') }}</button>
       <button class="ghost" :disabled="!store.canRedo" :title="t('Rehacer') + ' (Ctrl+Y / Ctrl+Shift+Z)'" @click="store.redo">↷ {{ t('Rehacer') }}</button>
       <select :value="store.current" :disabled="store.switching" @change="changeWorkspace">

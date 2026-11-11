@@ -214,5 +214,18 @@
   "Vista de consulta sin edición.": "Vista de consulta sense edició.",
   "Selecciona una persona para exportar su rama.": "Selecciona una persona per a exportar la seua branca.",
   "Ruta de adjunto no válida.": "Ruta d’adjunt no vàlida.",
-  "No se encontró uno de los archivos adjuntos.": "No s’ha trobat un dels fitxers adjunts."
+  "No se encontró uno de los archivos adjuntos.": "No s’ha trobat un dels fitxers adjunts.",
+  "Exportar árbol": "Exportar arbre",
+  "Formato": "Format",
+  "HTML navegable": "HTML navegable",
+  "GEDCOM 5.5.1: datos genealógicos sin fotos ni documentos.": "GEDCOM 5.5.1: dades genealògiques sense fotos ni documents.",
+  "GEDCOM 7: datos genealógicos sin adjuntos.": "GEDCOM 7: dades genealògiques sense adjunts.",
+  "GEDZIP: GEDCOM 7 con los adjuntos de las tarjetas exportadas.": "GEDZIP: GEDCOM 7 amb els adjunts de les targetes exportades.",
+  "Para importar el árbol en otros programas de genealogía. No incluye posiciones ni colores del lienzo.": "Per a importar l’arbre en altres programes de genealogia. No inclou posicions ni colors del llenç.",
+  "Incluir fotos y documentos (GEDZIP)": "Incloure fotos i documents (GEDZIP)",
+  "Fecha dudosa": "Data dubtosa",
+  "Nombre original": "Nom original",
+  "Versión GEDCOM no válida.": "Versió GEDCOM no vàlida.",
+  "GEDCOM 5.5.1 se exporta sin adjuntos. Elige GEDCOM 7 para incluirlos.": "GEDCOM 5.5.1 s’exporta sense adjunts. Tria GEDCOM 7 per a incloure’ls.",
+  "GEDCOM admite como máximo dos progenitores por unión. Revisa las uniones con más de dos tarjetas conectadas.": "GEDCOM admet com a màxim dos progenitors per unió. Revisa les unions amb més de dos targetes connectades."
 }

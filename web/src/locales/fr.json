@@ -214,5 +214,18 @@
   "Vista de consulta sin edición.": "Vue en lecture seule.",
   "Selecciona una persona para exportar su rama.": "Sélectionnez une personne pour exporter sa branche.",
   "Ruta de adjunto no válida.": "Chemin de pièce jointe non valide.",
-  "No se encontró uno de los archivos adjuntos.": "Un des fichiers joints est introuvable."
+  "No se encontró uno de los archivos adjuntos.": "Un des fichiers joints est introuvable.",
+  "Exportar árbol": "Exporter l’arbre",
+  "Formato": "Format",
+  "HTML navegable": "HTML navigable",
+  "GEDCOM 5.5.1: datos genealógicos sin fotos ni documentos.": "GEDCOM 5.5.1 : données généalogiques sans photos ni documents.",
+  "GEDCOM 7: datos genealógicos sin adjuntos.": "GEDCOM 7 : données généalogiques sans pièces jointes.",
+  "GEDZIP: GEDCOM 7 con los adjuntos de las tarjetas exportadas.": "GEDZIP : GEDCOM 7 avec les pièces jointes des fiches exportées.",
+  "Para importar el árbol en otros programas de genealogía. No incluye posiciones ni colores del lienzo.": "Pour importer l’arbre dans d’autres logiciels de généalogie. Les positions et couleurs du canevas ne sont pas incluses.",
+  "Incluir fotos y documentos (GEDZIP)": "Inclure les photos et documents (GEDZIP)",
+  "Fecha dudosa": "Date incertaine",
+  "Nombre original": "Nom d’origine",
+  "Versión GEDCOM no válida.": "Version GEDCOM non valide.",
+  "GEDCOM 5.5.1 se exporta sin adjuntos. Elige GEDCOM 7 para incluirlos.": "GEDCOM 5.5.1 s’exporte sans pièces jointes. Choisissez GEDCOM 7 pour les inclure.",
+  "GEDCOM admite como máximo dos progenitores por unión. Revisa las uniones con más de dos tarjetas conectadas.": "GEDCOM accepte au maximum deux parents par union. Vérifiez les unions avec plus de deux fiches connectées."
 }

@@ -214,5 +214,18 @@
   "Vista de consulta sin edición.": "Vista de consulta sin edición.",
   "Selecciona una persona para exportar su rama.": "Selecciona una persona para exportar su rama.",
   "Ruta de adjunto no válida.": "Ruta de adjunto no válida.",
-  "No se encontró uno de los archivos adjuntos.": "No se encontró uno de los archivos adjuntos."
+  "No se encontró uno de los archivos adjuntos.": "No se encontró uno de los archivos adjuntos.",
+  "Exportar árbol": "Exportar árbol",
+  "Formato": "Formato",
+  "HTML navegable": "HTML navegable",
+  "GEDCOM 5.5.1: datos genealógicos sin fotos ni documentos.": "GEDCOM 5.5.1: datos genealógicos sin fotos ni documentos.",
+  "GEDCOM 7: datos genealógicos sin adjuntos.": "GEDCOM 7: datos genealógicos sin adjuntos.",
+  "GEDZIP: GEDCOM 7 con los adjuntos de las tarjetas exportadas.": "GEDZIP: GEDCOM 7 con los adjuntos de las tarjetas exportadas.",
+  "Para importar el árbol en otros programas de genealogía. No incluye posiciones ni colores del lienzo.": "Para importar el árbol en otros programas de genealogía. No incluye posiciones ni colores del lienzo.",
+  "Incluir fotos y documentos (GEDZIP)": "Incluir fotos y documentos (GEDZIP)",
+  "Fecha dudosa": "Fecha dudosa",
+  "Nombre original": "Nombre original",
+  "Versión GEDCOM no válida.": "Versión GEDCOM no válida.",
+  "GEDCOM 5.5.1 se exporta sin adjuntos. Elige GEDCOM 7 para incluirlos.": "GEDCOM 5.5.1 se exporta sin adjuntos. Elige GEDCOM 7 para incluirlos.",
+  "GEDCOM admite como máximo dos progenitores por unión. Revisa las uniones con más de dos tarjetas conectadas.": "GEDCOM admite como máximo dos progenitores por unión. Revisa las uniones con más de dos tarjetas conectadas."
 }
