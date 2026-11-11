@@ -194,11 +194,6 @@ function minimapColor(n) {
       <button class="ut-del" @click="store.removeItems([selectedUnion.id], [])">{{ t("Eliminar unión") }}</button>
     </div>
 
-    <!-- Pista de uso: se oculta para siempre tras crear la primera persona -->
-    <div v-if="store.current && !store.nodes.length" class="hint-chip">
-      {{ t("Doble clic → nueva persona · arrastra el fondo para desplazarte · Mayús + arrastrar para seleccionar · Ctrl+clic suma · Supr borra") }}
-    </div>
-
     <!-- Estado vacío: sin workspace -->
     <div v-if="!store.current" class="welcome">
       <div class="welcome-card">
@@ -297,20 +292,6 @@ function minimapColor(n) {
   z-index: 6;
 }
 
-.hint-chip {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #fffdf6;
-  border: 1px solid #d8cdb4;
-  border-radius: 999px;
-  padding: 7px 16px;
-  font-size: 12.5px;
-  color: #78716c;
-  box-shadow: 0 3px 10px rgba(60, 45, 20, 0.1);
-  z-index: 5;
-}
 .welcome-card {
   background: #fffdf6;
   border: 1px solid #d8cdb4;
