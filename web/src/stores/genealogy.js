@@ -1,3 +1,4 @@
+import { useWorkspaces } from '../composables/useWorkspaces'
 import { usePersonMedia } from '../composables/usePersonMedia'
 import { useGraphActions } from '../composables/useGraphActions'
 import { useGraphAutosave } from '../composables/useGraphAutosave'
@@ -105,10 +106,10 @@ export const useGenealogy = defineStore('genealogy', () => {
 
   const wsName = () => workspaces.value.find((w) => w.slug === current.value)?.name || ''
 
-  let loading = false
+  const loading = ref(false)
   const { saving, savedAt, saveError, dirty, save, flush, markDirty, beforeRestore, markSaved } = useGraphAutosave({
     snapshot, current, t,
-    isLoading: () => loading,
+    isLoading: () => loading.value,
     isRestoring: () => restoringHistory.value,
     writeGraph: api.putGraph,
   })
@@ -119,7 +120,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     beginChange: beginHistoryChange, endChange: endHistoryChange, undo, redo,
   } = useGraphHistory({
     snapshot, current, switching,
-    isLoading: () => loading,
+    isLoading: () => loading.value,
     beforeRestore,
     afterRestore: markDirty,
     async applyGraph(graph) {
@@ -135,86 +136,12 @@ export const useGenealogy = defineStore('genealogy', () => {
     },
   })
 
-  // ---------- workspaces ----------
-  async function init() {
-    workspaces.value = await api.getWorkspaces()
-    if (workspaces.value.length) await load(workspaces.value[0].slug)
-  }
-
-  async function load(slug) {
-    if (switching.value || restoringHistory.value || historyDepth.value) return
-    switching.value = true
-    try {
-    await flush()
-    const g = await api.getGraph(slug)
-    if (!Array.isArray(g?.nodes) || !Array.isArray(g?.edges) ||
-      g.nodes.some(n => !n || !['person', 'union'].includes(n.type) || !n.position || !n.data ||
-        typeof n.id !== 'string' || !Number.isFinite(n.position.x) || !Number.isFinite(n.position.y)) ||
-      g.edges.some(e => !e || typeof e.source !== 'string' || typeof e.target !== 'string')) {
-      throw new Error(t("El árbol contiene datos dañados. No se ha abierto ni modificado."))
-    }
-    // Incluye cambios hechos mientras llegaba la respuesta del servidor.
-    await flush()
-    loading = true
-    current.value = slug
-    drawerPersonId.value = null
-    lightbox.value = null
-    nodes.value = g.nodes.map((n) => ({ ...n }))
-    edges.value = g.edges.map((e) => ({ ...e }))
-    normalizaLegado()
-    refreshAllStyles()
-    markSaved()
-    resetHistory()
-    } finally {
-      loading = false
-      switching.value = false
-    }
-  }
-
-  /** Fechas de grafos antiguos a formato canónico + campo oficio en personas viejas. */
-  function normalizaLegado() {
-    for (const n of nodes.value) {
-      if (n.type === 'union') {
-        const c = parseFecha(n.data.date)
-        if (c !== null) n.data.date = c
-        const divorce = parseFecha(n.data.divorceDate)
-        if (divorce !== null) n.data.divorceDate = divorce
-      } else if (n.type === 'person') {
-        n.data = { ...freshPerson(), ...n.data }
-        if (n.data.oficio === undefined) n.data.oficio = ''
-        for (const k of ['birth', 'death']) {
-          const f = n.data[k]
-          if (f?.date) {
-            const c = parseFecha(f.date)
-            if (c !== null) f.date = c
-          }
-        }
-      }
-    }
-  }
-
-  async function createWorkspace(name) {
-    await flush()
-    const ws = await api.createWorkspace(name)
-    workspaces.value.push(ws)
-    await load(ws.slug)
-  }
-
-  async function deleteWorkspace(slug) {
-    await flush()
-    await api.deleteWorkspace(slug)
-    const wasCurrent = current.value === slug
-    workspaces.value = workspaces.value.filter(w => w.slug !== slug)
-    if (wasCurrent) {
-      current.value = null
-      drawerPersonId.value = null
-      lightbox.value = null
-      nodes.value = []
-      edges.value = []
-      resetHistory()
-      if (workspaces.value.length) await load(workspaces.value[0].slug)
-    }
-  }
+  const { init, load, createWorkspace, deleteWorkspace } = useWorkspaces({
+    state: { workspaces, current, nodes, edges, switching, loading, drawerPersonId, lightbox },
+    history: { restoring: restoringHistory, depth: historyDepth, reset: resetHistory },
+    persistence: { flush, markSaved },
+    api, freshPerson, parseFecha, refreshAllStyles, t,
+  })
 
   const { addPerson, connectSpouses, createSoloUnion, attachSpouse, addChild,
     updateUnionKind, setUnionDate, setDivorceDate, removeItems } = useGraphActions({
