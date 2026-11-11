@@ -1,3 +1,4 @@
+import { useGraphActions } from '../composables/useGraphActions'
 import { useGraphAutosave } from '../composables/useGraphAutosave'
 import { useGraphHistory } from '../composables/useGraphHistory'
 import { t } from '../i18n'
@@ -6,10 +7,7 @@ import { defineStore } from 'pinia'
 import * as api from '../api'
 import { UNION_KINDS, DESCENT_KINDS, GENDERS, parseFecha } from '../constants'
 
-const uid = () => crypto.randomUUID().slice(0, 8)
 export const CARD_W = 220
-const CARD_H = 96
-const UNION_SIZE = 28
 
 /** Espera n fotros de render: VueFlow necesita medir los handles antes de aceptar cables. */
 function frames(n) {
@@ -217,121 +215,12 @@ export const useGenealogy = defineStore('genealogy', () => {
     }
   }
 
-  // ---------- mutaciones de grafo ----------
-  function addPerson(pos) {
-    commitHistory()
-    const n = {
-      id: 'p_' + uid(),
-      type: 'person',
-      position: { x: Math.round(pos.x - CARD_W / 2), y: Math.round(pos.y - CARD_H / 2) },
-      data: freshPerson(),
-    }
-    nodes.value.push(n)
-    drawerPersonId.value = n.id
-    return n.id
-  }
-
-  async function connectSpouses(aId, bId) {
-    const a = nodeById(aId)
-    const b = nodeById(bId)
-    if (!a || !b) return
-    beginHistoryChange()
-    try {
-    const u = {
-      id: 'u_' + uid(),
-      type: 'union',
-      position: {
-        x: Math.round((a.position.x + b.position.x) / 2 + CARD_W / 2 - UNION_SIZE / 2),
-        y: Math.round((a.position.y + b.position.y) / 2 + CARD_H / 2 - UNION_SIZE / 2),
-      },
-      data: { kind: 'marriage', date: '', divorceDate: '' },
-    }
-    nodes.value.push(u)
-    // CRÍTICO: sin esta espera, VueFlow aún no conoce los handles del nodo unión,
-    // descarta las dos aristas y su sync v-model se carga las del store.
-    await nextTick()
-    await frames(2)
-    edges.value.push(styleSpouseEdge(spouseEdge(aId, u.id, 'r', 'sl')))
-    edges.value.push(styleSpouseEdge(spouseEdge(u.id, bId, 's2', 'l')))
-    } finally { endHistoryChange() }
-  }
-
-  /** Unión monoparental: se crea donde se suelta el cable lateral sobre el vacío. */
-  async function createSoloUnion(personId, pos, side = 'r') {
-    const p = nodeById(personId)
-    if (!p || p.type !== 'person') return
-    beginHistoryChange()
-    try {
-    const u = {
-      id: 'u_' + uid(),
-      type: 'union',
-      position: { x: Math.round(pos.x - UNION_SIZE / 2), y: Math.round(pos.y - UNION_SIZE / 2) },
-      data: { kind: 'other', date: '', divorceDate: '' },
-    }
-    nodes.value.push(u)
-    await nextTick()
-    await frames(2)
-    edges.value.push(
-      side === 'l'
-        ? styleSpouseEdge(spouseEdge(u.id, personId, 's2', 'l'))
-        : styleSpouseEdge(spouseEdge(personId, u.id, 'r', 'sl')),
-    )
-    return u.id
-    } finally { endHistoryChange() }
-  }
-
-  function spouseEdge(source, target, sourceHandle, targetHandle) {
-    return { id: 'e_' + uid(), source, target, sourceHandle, targetHandle }
-  }
-
-  /** Cuelga una persona extra de una unión existente (drag directo sobre el ⭕). */
-  function attachSpouse(personId, unionId, unionHandle) {
-    commitHistory()
-    if (!['sl', 's2'].includes(unionHandle)) return
-    const dup = edges.value.some((e) => e.source === personId && e.target === unionId && e.targetHandle === unionHandle)
-    if (dup) return
-    edges.value.push(styleSpouseEdge(spouseEdge(personId, unionId, 'r', unionHandle)))
-  }
-
-  function addChild(uId, pId) {
-    commitHistory()
-    edges.value.push(refreshEdgeStyle({ ...spouseEdge(uId, pId, 'kids', 't'), data: { kind: 'bio' } }))
-  }
-
-  function updateUnionKind(uId, kind) {
-    commitHistory()
-    const u = nodeById(uId)
-    if (!u) return
-    u.data.kind = kind
-    refreshAllStyles()
-  }
-
-  /** Fecha libre de la unión: año, mes-año o fecha completa (texto sin validar). */
-  function setUnionDate(uId, date) {
-    const u = nodeById(uId)
-    if (u) u.data.date = String(date).trim()
-  }
-
-  function setDivorceDate(uId, date) {
-    const u = nodeById(uId)
-    if (u?.type === 'union') u.data.divorceDate = String(date).trim()
-  }
-
-  function removeItems(nodeIds, edgeIds) {
-    commitHistory()
-    const killNodes = new Set(nodeIds)
-    const killEdges = new Set(edgeIds)
-    edges.value = edges.value.filter((e) => !killEdges.has(e.id) && !killNodes.has(e.source) && !killNodes.has(e.target))
-    nodes.value = nodes.value.filter((n) => !killNodes.has(n.id))
-    pruneOrphanUnions()
-    if (drawerPersonId.value && killNodes.has(drawerPersonId.value)) drawerPersonId.value = null
-  }
-
-  /** Una unión sin ninguna arista (ni cónyuges ni hijos) se autodestruye. */
-  function pruneOrphanUnions() {
-    const connected = new Set(edges.value.flatMap((e) => [e.source, e.target]))
-    nodes.value = nodes.value.filter((n) => n.type !== 'union' || connected.has(n.id))
-  }
+  const { addPerson, connectSpouses, createSoloUnion, attachSpouse, addChild,
+    updateUnionKind, setUnionDate, setDivorceDate, removeItems } = useGraphActions({
+    nodes, edges, drawerPersonId, freshPerson, frames, cardWidth: CARD_W,
+    history: { commit: commitHistory, begin: beginHistoryChange, end: endHistoryChange },
+    styles: { spouse: styleSpouseEdge, descent: refreshEdgeStyle, refresh: refreshAllStyles },
+  })
 
   // ---------- medios ----------
   async function uploadMedia(personId, files, slot, folder = '') {
