@@ -12,11 +12,14 @@ globalThis.document = { documentElement: { lang: '' } }
 const server = await createServer({ root: fileURLToPath(new URL('../web/', import.meta.url)), optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true }, appType: 'custom' })
 try {
   const i18n = await server.ssrLoadModule('/src/i18n.js')
-  const { t, setLocale, locale, messages } = i18n
-  assert.deepEqual(Object.keys(messages.es).sort(), Object.keys(messages.en).sort())
-  for (const key of Object.keys(messages.es)) {
-    assert.ok(messages.en[key].trim(), key)
-    assert.deepEqual(messages.es[key].match(/\{\w+\}/g), messages.en[key].match(/\{\w+\}/g), key)
+  const { t, setLocale, locale, messages, languages, resolveLocale } = i18n
+  assert.equal(languages.length, 8)
+  for (const [code, catalogue] of Object.entries(messages)) {
+    assert.deepEqual(Object.keys(messages.es).sort(), Object.keys(catalogue).sort(), code)
+    for (const key of Object.keys(messages.es)) {
+      assert.ok(catalogue[key].trim(), `${code}: ${key}`)
+      assert.deepEqual(messages.es[key].match(/\{\w+\}/g), catalogue[key].match(/\{\w+\}/g), `${code}: ${key}`)
+    }
   }
   const bar = (await server.ssrLoadModule('/src/components/WorkspaceBar.vue')).default
   const drawer = (await server.ssrLoadModule('/src/components/EditorDrawer.vue')).default
@@ -33,9 +36,10 @@ try {
   setLocale('es')
   assert.match(await render(drawer), /Editar persona/)
   const spanishSwitcher = await render(languageSwitcher)
-  assert.equal((spanishSwitcher.match(/<button\b/g) || []).length, 2)
+  assert.equal((spanishSwitcher.match(/<button\b/g) || []).length, 8)
   assert.doesNotMatch(spanishSwitcher, /<select\b/)
-  assert.match(spanishSwitcher, /aria-label="Castellano" aria-pressed="true"/)
+  assert.match(spanishSwitcher, /lang="es" aria-current="true"/)
+  assert.match(spanishSwitcher, /data-blue-stripe="true"/)
   const spanishHelp = await render(help)
   assert.equal((spanishHelp.match(/<strong\b/g) || []).length, 9)
   assert.match(spanishHelp, /aria-label="Ayuda"/)
@@ -46,7 +50,7 @@ try {
   assert.equal(document.documentElement.lang, 'en')
   assert.equal(storage.get('genealogik.language'), 'en')
   assert.match(await render(bar), /Language/)
-  assert.match(await render(languageSwitcher), /aria-label="English" aria-pressed="true"/)
+  assert.match(await render(languageSwitcher), /lang="en" aria-current="true"/)
   const englishHelp = await render(help)
   assert.equal((englishHelp.match(/<strong\b/g) || []).length, 9)
   assert.match(englishHelp, /Double-click the canvas/)
@@ -57,7 +61,7 @@ try {
   assert.match(english, /María García/)
   assert.equal(store.nodes[0].data.notes, 'Notas originales')
   assert.match(t('¿Mover "{name}" a la papelera? Podrás recuperarla de data/_trash/', { name: 'Familia' }), /Move "Familia"/)
-  setLocale('fr')
+  setLocale('zz')
   assert.equal(locale.value, 'en')
   const api = await server.ssrLoadModule('/src/api.js')
   const originalFetch = globalThis.fetch
@@ -71,6 +75,16 @@ try {
   assert.equal(constants.UNION_KINDS.marriage.label, 'Marriage')
   setLocale('es')
   assert.equal(constants.UNION_KINDS.marriage.label, 'Matrimonio')
+  for (const language of languages) {
+    setLocale(language.code)
+    assert.equal(document.documentElement.lang, language.code)
+    assert.equal(storage.get('genealogik.language'), language.code)
+    assert.equal((await render(help)).match(/<strong\b/g).length, 9)
+    assert.equal(t('Matrimonio'), messages[language.code].Matrimonio)
+  }
+  assert.equal(resolveLocale('ca-ES-valencia'), 'ca-valencia')
+  assert.equal(resolveLocale('de-CH'), 'de')
+  assert.equal(resolveLocale('eu-ES'), 'eu')
   // Every literal translation call must have an entry in both catalogues.
   const { readdirSync } = await import('node:fs')
   function check(dir) {

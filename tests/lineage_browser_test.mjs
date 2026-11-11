@@ -5,6 +5,7 @@ import { createServer } from 'node:http'
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve, join, relative, isAbsolute } from 'node:path'
+import { createServer as createViteServer } from '../web/node_modules/vite/dist/node/index.js'
 
 const dist = fileURLToPath(new URL('../web/dist/', import.meta.url))
 const tempRoot = fileURLToPath(new URL('./', import.meta.url))
@@ -22,6 +23,10 @@ const graph = { version: 1, name: 'Fixture', nodes: [
   edge('parents', 'root', 'kids', 't'), edge('parents', 'sibling', 'kids', 't'),
   edge('root', 'family', 'r', 'sl'), edge('family', 'child', 'kids', 't')] }
 let writes = 0
+const vite = process.argv.includes('--source') ? await createViteServer({
+  root: fileURLToPath(new URL('../web/', import.meta.url)),
+  optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true },
+}) : null
 const server = createServer((req, res) => {
   if (req.url.startsWith('/api/')) {
     res.setHeader('Content-Type', 'application/json')
@@ -29,6 +34,7 @@ const server = createServer((req, res) => {
     res.end(JSON.stringify(req.url === '/api/workspaces' ? [{ slug: 'fixture', name: 'Fixture' }] : graph))
     return
   }
+  if (vite) { vite.middlewares(req, res, () => res.writeHead(404).end()); return }
   const path = resolve(dist, '.' + (req.url === '/' ? '/index.html' : req.url.split('?')[0]))
   const rel = relative(dist, path)
   if (rel.startsWith('..') || isAbsolute(rel)) { res.writeHead(403).end(); return }
@@ -77,6 +83,18 @@ try {
   // Dejar que Vue Flow termine la normalización inicial antes de medir cambios.
   await sleep(1000)
   const initialWrites = writes
+  if (vite) {
+    assert.equal(await evaluate(`document.querySelectorAll('.language-switcher li').length`), 8)
+    const colorsLabels = { es: 'Colores', en: 'Colors', 'ca-valencia': 'Colors', gl: 'Cores', eu: 'Koloreak', fr: 'Couleurs', it: 'Colori', de: 'Farben' }
+    for (const [code, label] of Object.entries(colorsLabels)) {
+      await evaluate(`document.querySelector('.language-switcher summary').click();document.querySelector('.language-switcher button[lang="${code}"]').click()`)
+      await until(() => evaluate(`document.documentElement.lang === '${code}'`))
+      assert.equal(await evaluate(`document.querySelector('.appearance-open').textContent`), label)
+      assert.equal(await evaluate(`document.querySelector('.language-switcher').open`), false)
+    }
+    assert.equal(await evaluate(`!!document.querySelector('[data-blue-stripe="true"]')`), true)
+    await evaluate(`document.querySelector('.language-switcher button[lang="es"]').click()`)
+  }
   async function select(id) {
     const point = await evaluate(`(() => {const r=document.querySelector('.vue-flow__node[data-id="${id}"] .head').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+12}})()`)
     await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 })
@@ -154,6 +172,7 @@ try {
   ws?.close()
   chrome.kill()
   await new Promise(r => server.close(r))
+  await vite?.close()
   await sleep(500)
   const rel = relative(tempRoot, resolve(profile))
   assert.ok(rel && !rel.startsWith('..') && !isAbsolute(rel))

@@ -10,7 +10,7 @@ export function usePersonMedia({ current, personById, lightbox, commitHistory, u
         if (current.value !== slug) throw new Error(t("El árbol abierto ha cambiado. Vuelve a seleccionar los archivos."))
         const { path } = await uploadFile(slug, file, folder)
         if (current.value !== slug) {
-          alert("El archivo se subió al árbol anterior, pero no se vinculó. Vuelve a abrirlo para añadirlo.")
+          alert(t("El archivo se subió al árbol anterior, pero no se vinculó. Vuelve a abrirlo para añadirlo."))
           return
         }
         const activePerson = personById(personId)
