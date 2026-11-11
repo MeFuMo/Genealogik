@@ -100,10 +100,10 @@ async function exportData() {
     </div>
     <p class="preference-note">{{ t('Preferencias de este navegador; no cambian los datos del árbol.') }}</p>
     <section class="backup-section">
-    <h3>{{ t('Copia de seguridad') }}</h3>
-    <p>{{ t('Exporta toda la carpeta data: árboles, fotos, documentos y papelera.') }}</p>
-    <button class="export-data" :disabled="exporting" @click="exportData">{{ exporting ? t('Preparando ZIP…') : t('Exportar data en ZIP') }}</button>
-    <p v-if="exportError" role="alert">{{ t('No se pudo exportar la copia.') }} {{ exportError }}</p>
+      <h3>{{ t('Copia de seguridad') }}</h3>
+      <p>{{ t('Exporta toda la carpeta data: árboles, fotos, documentos y papelera.') }}</p>
+      <button class="export-data" :disabled="exporting" @click="exportData">{{ exporting ? t('Preparando ZIP…') : t('Exportar data en ZIP') }}</button>
+      <p v-if="exportError" role="alert">{{ t('No se pudo exportar la copia.') }} {{ exportError }}</p>
     </section>
     <footer>
       <button class="cancel" @click="finish(false)">{{ t('Cancelar') }}</button>
@@ -125,8 +125,9 @@ p { font-size: 13px; line-height: 1.5; }
 label { display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: 13px; }
 input[type='color'] { width: 54px; height: 32px; padding: 2px; border: 1px solid var(--ink-soft); background: var(--input); cursor: pointer; }
 .preference-note { color: var(--ink-secondary); }
-.backup-section { margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.backup-section { margin: 24px 0 36px; padding: 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--input); }
 .backup-section h3 { margin-top: 0; }
-footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 20px; }
+.export-data { display: block; width: 100%; }
+footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
 .done { background: var(--active-bg); color: var(--active-ink); }
 </style>
