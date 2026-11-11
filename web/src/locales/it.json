@@ -171,7 +171,6 @@
   "para buscar por nombre, apodo u oficio solo en el árbol abierto, sin distinguir mayúsculas ni tildes.": "per cercare per nome, soprannome o professione solo nell’albero aperto, senza distinguere maiuscole e accenti.",
   "Pulsa una coincidencia": "Fai clic su una corrispondenza",
   "para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.": "per centrare la sua scheda. L’elenco resta aperto per esaminare altri risultati; chiudilo quando trovi la persona.",
-  "Activa ↑ o ↓ en cada tarjeta": "Attiva ↑ o ↓ su ogni scheda",
   "para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.": "per mostrare i suoi ascendenti o discendenti. Puoi attivarli entrambi e confrontare più persone, ognuna con il proprio colore.",
   "Consulta las franjas de colores": "Osserva le fasce di colore",
   "para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.": "per distinguere i rami condivisi: gli antenati comuni e i loro ascendenti mantengono i colori di tutti i rami che li attraversano.",
@@ -183,5 +182,6 @@
   "para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.": "per assegnare un colore a ogni persona confrontata. Queste impostazioni non modificano i dati dell’albero.",
   "Pulsa Exportar data en ZIP en Preferencias": "Fai clic su Esporta data in ZIP in Preferenze",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "per salvare le modifiche in sospeso e scaricare l’intera cartella data, inclusi alberi, foto, documenti, copie precedenti e cestino.",
-  "Las siguientes herramientas están disponibles en ambos modos.": "I seguenti strumenti sono disponibili in entrambe le modalità."
+  "Las siguientes herramientas están disponibles en ambos modos.": "I seguenti strumenti sono disponibili in entrambe le modalità.",
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Apri il menu ↑↓ e seleziona Ascendenti o Discendenti"
 }

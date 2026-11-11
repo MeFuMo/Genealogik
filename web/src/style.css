@@ -33,6 +33,7 @@ body {
 /* Los interruptores destacan únicamente cuando su función está activada. */
 .toggle-control[aria-pressed='true'],
 .toggle-control[aria-expanded='true'],
+.toggle-control[data-active='true'],
 details[open] > .toggle-control {
   background: #292524 !important;
   color: #fff !important;

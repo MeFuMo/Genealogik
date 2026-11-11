@@ -171,7 +171,6 @@
   "para buscar por nombre, apodo u oficio solo en el árbol abierto, sin distinguir mayúsculas ni tildes.": "para buscar por nombre, apodo u oficio solo en el árbol abierto, sin distinguir mayúsculas ni tildes.",
   "Pulsa una coincidencia": "Pulsa una coincidencia",
   "para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.": "para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.",
-  "Activa ↑ o ↓ en cada tarjeta": "Activa ↑ o ↓ en cada tarjeta",
   "para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.": "para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.",
   "Consulta las franjas de colores": "Consulta las franjas de colores",
   "para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.": "para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.",
@@ -183,5 +182,6 @@
   "para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.": "para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.",
   "Pulsa Exportar data en ZIP en Preferencias": "Pulsa Exportar data en ZIP en Preferencias",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.",
-  "Las siguientes herramientas están disponibles en ambos modos.": "Las siguientes herramientas están disponibles en ambos modos."
+  "Las siguientes herramientas están disponibles en ambos modos.": "Las siguientes herramientas están disponibles en ambos modos.",
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes"
 }

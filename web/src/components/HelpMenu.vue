@@ -28,7 +28,7 @@ const commonSections = [
     ['Pulsa una coincidencia', 'para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.'],
   ] },
   { title: 'Comparación de ramas', steps: [
-    ['Activa ↑ o ↓ en cada tarjeta', 'para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.'],
+    ['Abre el desplegable ↑↓ y marca Ascendientes o Descendientes', 'para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.'],
     ['Consulta las franjas de colores', 'para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.'],
     ['Pulsa Quitar comparaciones', 'para apagar todos los recorridos, o desactiva los botones de cada tarjeta por separado. La comparación no cambia al seleccionar otra persona.'],
   ] },

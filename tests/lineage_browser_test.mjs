@@ -153,10 +153,11 @@ try {
   }
   const highlighted = () => evaluate(`[...document.querySelectorAll('.vue-flow__node.lineage-relative')].map(n=>n.dataset.id).sort()`)
   const toggle = async (id, direction) => {
-    await evaluate(`document.querySelector('.vue-flow__node[data-id="${id}"] button[data-direction="${direction}"]').click()`)
+    await evaluate(`(() => {const menu=document.querySelector('.vue-flow__node[data-id="${id}"] .lineage-menu');if(!menu.open) menu.querySelector('summary').click();menu.querySelector('input[data-direction="${direction}"]').click()})()`)
     await sleep(50)
+    await evaluate(`document.querySelector('.vue-flow__node[data-id="${id}"] .lineage-menu summary').click()`)
   }
-  assert.equal(await evaluate(`document.querySelectorAll('.lineage-toggles button').length`), 10)
+  assert.equal(await evaluate(`document.querySelectorAll('.lineage-menu input').length`), 10)
   await toggle('root', 'ancestors')
   assert.deepEqual(await highlighted(), ['father', 'mother', 'parents', 'root'])
   await toggle('root', 'descendants')

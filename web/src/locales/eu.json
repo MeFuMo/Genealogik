@@ -171,7 +171,6 @@
   "para buscar por nombre, apodo u oficio solo en el árbol abierto, sin distinguir mayúsculas ni tildes.": "izena, ezizena edo lanbidea irekita dagoen zuhaitzean soilik bilatzeko, maiuskulak eta azentuak bereizi gabe.",
   "Pulsa una coincidencia": "Egin klik bat-etortze batean",
   "para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.": "haren txartela erdiratzeko. Zerrendak irekita jarraitzen du beste emaitzak aztertzeko; itxi pertsona aurkitzean.",
-  "Activa ↑ o ↓ en cada tarjeta": "Aktibatu ↑ edo ↓ txartel bakoitzean",
   "para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.": "haren arbasoak edo ondorengoak erakusteko. Biak aktibatu eta hainbat pertsona konpara ditzakezu, bakoitza bere kolorearekin.",
   "Consulta las franjas de colores": "Begiratu kolore-zerrendei",
   "para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.": "partekatutako adarrak bereizteko: arbaso komunek eta haien arbasoek haietatik igarotzen diren adar guztien koloreak mantentzen dituzte.",
@@ -183,5 +182,6 @@
   "para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.": "konparatutako pertsona bakoitzari kolore bat esleitzeko. Ezarpen hauek ez dituzte zuhaitzeko datuak aldatzen.",
   "Pulsa Exportar data en ZIP en Preferencias": "Sakatu Esportatu data ZIP gisa Hobespenetan",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "gorde gabeko aldaketak gordetzeko eta data karpeta osoa deskargatzeko, zuhaitzak, argazkiak, dokumentuak, aurreko kopiak eta zakarrontzia barne.",
-  "Las siguientes herramientas están disponibles en ambos modos.": "Tresna hauek bi moduetan erabil daitezke."
+  "Las siguientes herramientas están disponibles en ambos modos.": "Tresna hauek bi moduetan erabil daitezke.",
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Ireki ↑↓ goitibeherakoa eta markatu Arbasoak edo Ondorengoak"
 }

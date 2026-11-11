@@ -171,7 +171,6 @@
   "para buscar por nombre, apodo u oficio solo en el árbol abierto, sin distinguir mayúsculas ni tildes.": "um nur im geöffneten Stammbaum nach Name, Spitzname oder Beruf zu suchen, unabhängig von Großschreibung und Akzenten.",
   "Pulsa una coincidencia": "Klicke auf einen Treffer",
   "para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.": "um seine Karte zu zentrieren. Die Liste bleibt für weitere Treffer geöffnet; schließe sie, wenn du die Person gefunden hast.",
-  "Activa ↑ o ↓ en cada tarjeta": "Aktiviere ↑ oder ↓ auf jeder Karte",
   "para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.": "um ihre Vorfahren oder Nachkommen anzuzeigen. Du kannst beides aktivieren und mehrere Personen mit jeweils eigener Farbe vergleichen.",
   "Consulta las franjas de colores": "Achte auf die Farbstreifen",
   "para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.": "um gemeinsame Zweige zu erkennen: Gemeinsame Vorfahren und deren Vorfahren behalten die Farben aller Zweige, die durch sie verlaufen.",
@@ -183,5 +182,6 @@
   "para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.": "um jeder verglichenen Person eine Farbe zuzuweisen. Diese Einstellungen ändern die Stammbaumdaten nicht.",
   "Pulsa Exportar data en ZIP en Preferencias": "Klicke in Einstellungen auf data als ZIP exportieren",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "um ausstehende Änderungen zu speichern und den gesamten Ordner data mit Stammbäumen, Fotos, Dokumenten, älteren Sicherungen und Papierkorb herunterzuladen.",
-  "Las siguientes herramientas están disponibles en ambos modos.": "Die folgenden Werkzeuge sind in beiden Modi verfügbar."
+  "Las siguientes herramientas están disponibles en ambos modos.": "Die folgenden Werkzeuge sind in beiden Modi verfügbar.",
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Öffne das Menü ↑↓ und wähle Vorfahren oder Nachkommen"
 }

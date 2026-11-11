@@ -5,6 +5,7 @@ import { Handle, Position } from '@vue-flow/core'
 import { useGenealogy } from '../stores/genealogy'
 import { GENDERS, mediaIcon, mediaName, formatFecha } from '../constants'
 import ComparisonStripe from './ComparisonStripe.vue'
+import CardLineageMenu from './CardLineageMenu.vue'
 
 const props = defineProps({ id: { type: String, required: true } })
 const store = useGenealogy()
@@ -48,10 +49,7 @@ function short(n) {
       <div v-if="person.data.oficio" class="subtitle oficio" :title="person.data.oficio">{{ person.data.oficio }}</div>
     </div>
     <div class="dates">{{ span }}</div>
-    <div class="lineage-toggles nodrag nopan" :style="origin ? { '--color-highlight': origin.color } : undefined" @click.stop @dblclick.stop>
-      <button class="toggle-control" data-direction="ancestors" :aria-label="t('Ascendientes')" :title="t('Ascendientes')" :aria-pressed="!!origin?.ancestors" @click="store.toggleComparison(id, 'ancestors')">↑</button>
-      <button class="toggle-control" data-direction="descendants" :aria-label="t('Descendientes')" :title="t('Descendientes')" :aria-pressed="!!origin?.descendants" @click="store.toggleComparison(id, 'descendants')">↓</button>
-    </div>
+    <CardLineageMenu :person-id="id" />
 
     <button v-if="hasExtras" class="expand" :title="expanded ? t('Contraer') : t('Expandir')" @click.stop="expanded = !expanded">
       {{ expanded ? '▴' : '▾' }}
@@ -93,8 +91,6 @@ function short(n) {
   box-shadow: 0 2px 6px rgba(60, 45, 20, 0.12);
   overflow: visible;
 }
-.lineage-toggles { display: flex; gap: 4px; padding: 0 10px 7px 14px; }
-.lineage-toggles button { width: 28px; height: 24px; padding: 0; border: 1px solid #d8cdb4; border-radius: 5px; background: #fffdf6; color: #292524; font-size: 16px; cursor: pointer; }
 
 .bar {
   position: absolute;

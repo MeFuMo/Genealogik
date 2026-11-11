@@ -171,7 +171,6 @@
   "para buscar por nombre, apodo u oficio solo en el árbol abierto, sin distinguir mayúsculas ni tildes.": "per a buscar per nom, malnom o ofici només en l’arbre obert, sense distingir majúscules ni accents.",
   "Pulsa una coincidencia": "Polsa una coincidència",
   "para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.": "per a centrar la seua targeta. La llista continua oberta per a revisar altres resultats; tanca-la quan trobes la persona.",
-  "Activa ↑ o ↓ en cada tarjeta": "Activa ↑ o ↓ en cada targeta",
   "para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.": "per a mostrar els seus ascendents o descendents. Pots activar els dos i comparar diverses persones, cada una amb el seu color.",
   "Consulta las franjas de colores": "Consulta les franges de colors",
   "para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.": "per a distingir les branques compartides: els avantpassats comuns i els seus ascendents conserven els colors de totes les branques que passen per ells.",
@@ -183,5 +182,6 @@
   "para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.": "per a assignar un color a cada persona comparada. Estos ajustos no modifiquen les dades de l’arbre.",
   "Pulsa Exportar data en ZIP en Preferencias": "Polsa Exportar data en ZIP en Preferències",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "per a guardar els canvis pendents i descarregar tota la carpeta data, inclosos arbres, fotos, documents, còpies anteriors i paperera.",
-  "Las siguientes herramientas están disponibles en ambos modos.": "Les ferramentes següents estan disponibles en els dos modes."
+  "Las siguientes herramientas están disponibles en ambos modos.": "Les ferramentes següents estan disponibles en els dos modes.",
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Obri el desplegable ↑↓ i marca Ascendents o Descendents"
 }

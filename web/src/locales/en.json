@@ -171,7 +171,6 @@
   "para buscar por nombre, apodo u oficio solo en el árbol abierto, sin distinguir mayúsculas ni tildes.": "to search by name, nickname or occupation in the open tree only, ignoring case and accents.",
   "Pulsa una coincidencia": "Click a match",
   "para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.": "to center its card. The list stays open so you can review other results; close it when you find the person.",
-  "Activa ↑ o ↓ en cada tarjeta": "Enable ↑ or ↓ on each card",
   "para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.": "to show its ancestors or descendants. You can enable both and compare several people, each with their own color.",
   "Consulta las franjas de colores": "Look at the color bands",
   "para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.": "to identify shared branches: common ancestors and their ancestors retain the colors of every branch passing through them.",
@@ -183,5 +182,6 @@
   "para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.": "to assign a color to each person being compared. These settings do not change tree data.",
   "Pulsa Exportar data en ZIP en Preferencias": "Click Export data as ZIP in Preferences",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "to save pending changes and download the entire data folder, including trees, photos, documents, previous backups and trash.",
-  "Las siguientes herramientas están disponibles en ambos modos.": "The following tools are available in both modes."
+  "Las siguientes herramientas están disponibles en ambos modos.": "The following tools are available in both modes.",
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Open the ↑↓ dropdown and check Ancestors or Descendants"
 }
