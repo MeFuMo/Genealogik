@@ -46,17 +46,17 @@ watch(() => props.workspace, () => { open.value = false; query.value = '' })
 
 <style scoped>
 .person-search { position: absolute; top: 12px; right: 12px; z-index: 6; }
-button { border: 1px solid #d8cdb4; border-radius: 7px; padding: 6px 10px; background: #fffdf6; color: #292524; cursor: pointer; }
-.search-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 330px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 150px); overflow: auto; padding: 14px; background: #fffdf6; color: #292524; border: 1px solid #c9bda2; border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
+button { border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; background: var(--card); color: var(--ink); cursor: pointer; }
+.search-panel { position: absolute; top: calc(100% + 8px); right: 0; width: 330px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 150px); overflow: auto; padding: 14px; background: var(--card); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
 header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 h2 { margin: 0; font-size: 15px; }
 label { display: grid; gap: 5px; margin-top: 12px; font-size: 12px; }
-input { width: 100%; padding: 8px; border: 1px solid #78716c; border-radius: 6px; font: inherit; font-size: 14px; }
+input { width: 100%; padding: 8px; border: 1px solid var(--ink-soft); border-radius: 6px; font: inherit; font-size: 14px; }
 p { font-size: 12px; line-height: 1.5; }
 ul { padding: 0; margin: 0; list-style: none; display: grid; gap: 6px; }
 .search-result { display: grid; gap: 3px; width: 100%; text-align: left; }
-.search-result span { font-size: 12px; color: #57534e; }
+.search-result span { font-size: 12px; color: var(--ink-secondary); }
 .search-result[aria-pressed='true'] { border: 2px solid var(--color-selected, #111827); }
-.search-hint { color: #57534e; }
-button:focus-visible { outline: 2px solid #005fcc; outline-offset: 2px; }
+.search-hint { color: var(--ink-secondary); }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>

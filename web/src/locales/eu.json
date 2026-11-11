@@ -183,5 +183,13 @@
   "Pulsa Exportar data en ZIP en Preferencias": "Sakatu Esportatu data ZIP gisa Hobespenetan",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "gorde gabeko aldaketak gordetzeko eta data karpeta osoa deskargatzeko, zuhaitzak, argazkiak, dokumentuak, aurreko kopiak eta zakarrontzia barne.",
   "Las siguientes herramientas están disponibles en ambos modos.": "Tresna hauek bi moduetan erabil daitezke.",
-  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Ireki ↑↓ goitibeherakoa eta markatu Arbasoak edo Ondorengoak"
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Ireki ↑↓ goitibeherakoa eta markatu Arbasoak edo Ondorengoak",
+  "Tema": "Gaia",
+  "Aspecto de la aplicación": "Aplikazioaren itxura",
+  "Claro": "Argia",
+  "Oscuro": "Iluna",
+  "Según el sistema": "Sistemaren arabera",
+  "Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.": "Oihala, txartelak eta minimapa barne. Kolore pertsonalizatuak mantentzen dira.",
+  "Elige Claro, Oscuro o Según el sistema": "Aukeratu Argia, Iluna edo Sistemaren arabera",
+  "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.": "oihala, txartelak eta minimapa ere aldatzeko. Aukera nabigatzaile honetan gordetzen da."
 }

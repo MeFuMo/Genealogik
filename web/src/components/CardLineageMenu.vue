@@ -23,10 +23,10 @@ const origin = computed(() => store.comparisons.find(entry => entry.personId ===
 
 <style scoped>
 .lineage-menu { padding: 0 10px 6px 14px; }
-summary { display: inline-flex; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid #d8cdb4; border-radius: 4px; background: #fffdf6; color: #292524; font-size: 12px; cursor: pointer; list-style: none; }
+summary { display: inline-flex; align-items: center; gap: 4px; padding: 1px 5px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--ink); font-size: 12px; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary:focus-visible { outline: 2px solid #005fcc; outline-offset: 2px; }
+summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .lineage-options { display: grid; gap: 5px; padding-top: 6px; }
-label { display: flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; color: #292524; }
+label { display: flex; align-items: center; gap: 5px; font-size: 12px; cursor: pointer; color: var(--ink); }
 input { margin: 0; accent-color: var(--color-highlight, #005fcc); }
 </style>

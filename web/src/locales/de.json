@@ -183,5 +183,13 @@
   "Pulsa Exportar data en ZIP en Preferencias": "Klicke in Einstellungen auf data als ZIP exportieren",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "um ausstehende Änderungen zu speichern und den gesamten Ordner data mit Stammbäumen, Fotos, Dokumenten, älteren Sicherungen und Papierkorb herunterzuladen.",
   "Las siguientes herramientas están disponibles en ambos modos.": "Die folgenden Werkzeuge sind in beiden Modi verfügbar.",
-  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Öffne das Menü ↑↓ und wähle Vorfahren oder Nachkommen"
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Öffne das Menü ↑↓ und wähle Vorfahren oder Nachkommen",
+  "Tema": "Design",
+  "Aspecto de la aplicación": "Darstellung der Anwendung",
+  "Claro": "Hell",
+  "Oscuro": "Dunkel",
+  "Según el sistema": "Wie das System",
+  "Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.": "Gilt für Arbeitsfläche, Karten und Minikarte. Eigene Farben bleiben erhalten.",
+  "Elige Claro, Oscuro o Según el sistema": "Wähle Hell, Dunkel oder Wie das System",
+  "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.": "um auch Arbeitsfläche, Karten und Minikarte anzupassen. Deine Auswahl wird in diesem Browser gespeichert."
 }

@@ -143,7 +143,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onDeleteKey))
 
 function minimapColor(n) {
   if (n.type === 'union') return UNION_KINDS[n.data.kind]?.color || '#999'
-  return '#8a7f6d'
+  return 'var(--minimap-node)'
 }
 
 </script>
@@ -173,8 +173,8 @@ function minimapColor(n) {
       @selection-drag-start="store.beginHistoryChange"
       @selection-drag-stop="store.endHistoryChange"
     >
-      <Background pattern-color="#cfc4ad" :gap="24" />
-      <MiniMap pannable zoomable :node-color="minimapColor" mask-color="rgba(41, 37, 36, 0.2)"
+      <Background pattern-color="var(--dots)" :gap="24" />
+      <MiniMap pannable zoomable :node-color="minimapColor" mask-color="var(--minimap-mask)"
         mask-stroke-color="var(--color-selected, #111827)" :mask-stroke-width="2" :aria-label="t('Minimapa: el marco indica el área visible')" />
       <CanvasControls />
 
@@ -261,8 +261,8 @@ function minimapColor(n) {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #fffdf6;
-  border: 1px solid #d8cdb4;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 6px 10px;
   box-shadow: 0 4px 14px rgba(60, 45, 20, 0.15);
@@ -270,7 +270,7 @@ function minimapColor(n) {
 }
 .ut-label {
   font-size: 12px;
-  color: #78716c;
+  color: var(--ink-soft);
 }
 .ut-btn {
   border: 1px solid transparent;
@@ -286,7 +286,7 @@ function minimapColor(n) {
 }
 .ut-btn.active {
   background: var(--c);
-  color: #fff;
+  color: var(--on-accent);
 }
 .ut-date {
   display: flex;
@@ -294,21 +294,21 @@ function minimapColor(n) {
   gap: 5px;
   margin-left: 8px;
   font-size: 12px;
-  color: #78716c;
+  color: var(--ink-soft);
 }
 .ut-date input {
   width: 150px;
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   border-radius: 6px;
   padding: 3px 7px;
   font-size: 12.5px;
-  background: #fffef9;
+  background: var(--input);
 }
 .ut-del {
   margin-left: 8px;
   border: none;
   background: none;
-  color: #b91c1c;
+  color: var(--danger);
   cursor: pointer;
   font-size: 12px;
 }
@@ -325,8 +325,8 @@ function minimapColor(n) {
 }
 
 .welcome-card {
-  background: #fffdf6;
-  border: 1px solid #d8cdb4;
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 34px 40px;
   box-shadow: 0 10px 30px rgba(60, 45, 20, 0.18);
@@ -335,7 +335,7 @@ function minimapColor(n) {
 .welcome-card h1 {
   font-family: Georgia, serif;
   margin: 0 0 10px;
-  color: #44403c;
+  color: var(--ink);
 }
 .welcome-card form {
   display: flex;
@@ -343,7 +343,7 @@ function minimapColor(n) {
   margin-top: 14px;
 }
 .welcome-card input {
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 8px 12px;
   min-width: 240px;
@@ -351,15 +351,15 @@ function minimapColor(n) {
 }
 .welcome-card button {
   border: none;
-  background: #57534e;
-  color: #fffdf6;
+  background: var(--ink-secondary);
+  color: var(--card);
   border-radius: 8px;
   padding: 8px 16px;
   cursor: pointer;
 }
 .hint {
   font-size: 12px;
-  color: #a8a29e;
+  color: var(--ink-muted);
   margin-top: 12px;
 }
 </style>

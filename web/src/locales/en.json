@@ -183,5 +183,13 @@
   "Pulsa Exportar data en ZIP en Preferencias": "Click Export data as ZIP in Preferences",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "to save pending changes and download the entire data folder, including trees, photos, documents, previous backups and trash.",
   "Las siguientes herramientas están disponibles en ambos modos.": "The following tools are available in both modes.",
-  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Open the ↑↓ dropdown and check Ancestors or Descendants"
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Open the ↑↓ dropdown and check Ancestors or Descendants",
+  "Tema": "Theme",
+  "Aspecto de la aplicación": "Application appearance",
+  "Claro": "Light",
+  "Oscuro": "Dark",
+  "Según el sistema": "System default",
+  "Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.": "Includes the canvas, cards and minimap. Custom colors are preserved.",
+  "Elige Claro, Oscuro o Según el sistema": "Choose Light, Dark or System default",
+  "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.": "to also change the canvas, cards and minimap. Your choice is remembered in this browser."
 }

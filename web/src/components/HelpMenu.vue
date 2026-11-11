@@ -33,6 +33,7 @@ const commonSections = [
     ['Pulsa Quitar comparaciones', 'para apagar todos los recorridos, o desactiva los botones de cada tarjeta por separado. La comparación no cambia al seleccionar otra persona.'],
   ] },
   { title: 'Preferencias', steps: [
+    ['Elige Claro, Oscuro o Según el sistema', 'para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.'],
     ['Abre Preferencias', 'para elegir una paleta y ajustar los colores. Los distintivos A, B… solo aparecen al activar el modo daltónico.'],
     ['Cambia los colores de las comparaciones activas', 'para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.'],
   ] },
@@ -72,10 +73,10 @@ function close() {
 
 <style scoped>
 .help-menu { flex: 0 0 auto; }
-summary { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #78716c; border-radius: 50%; background: #fffdf6; color: #292524; font-weight: bold; cursor: pointer; list-style: none; }
+summary { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--ink-soft); border-radius: 50%; background: var(--card); color: var(--ink); font-weight: bold; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary:focus-visible { outline: 3px solid #005fcc; outline-offset: 3px; }
-.help-panel { position: fixed; top: 60px; left: 16px; z-index: 50; width: 490px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 80px); overflow: auto; padding: 18px 20px; border: 1px solid #c9bda2; border-radius: 10px; background: #fffdf6; color: #292524; box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
+summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.help-panel { position: fixed; top: 60px; left: 16px; z-index: 50; width: 490px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 80px); overflow: auto; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--card); color: var(--ink); box-shadow: 0 8px 24px rgb(0 0 0 / .18); }
 h2 { margin: 0 0 12px; font-size: 16px; }
 h3 { margin: 18px 0 10px; font-size: 14px; }
 h3 span { font-size: 12px; font-weight: normal; line-height: 1.5; }

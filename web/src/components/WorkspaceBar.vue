@@ -70,7 +70,7 @@ async function remove() {
         <button type="submit">{{ t("Crear") }}</button>
       </form>
 
-      <span class="status" :style="store.saveError ? { color: '#b91c1c' } : {}" role="status">
+      <span class="status" :style="store.saveError ? { color: 'var(--danger)' } : {}" role="status">
         {{ store.saveError || (store.saving ? t('Guardando…') : store.dirty ? t('Cambios pendientes…') : t('Guardado ✓')) }}
         <button v-if="store.saveError" @click="retrySave">{{ t("Reintentar") }}</button>
       </span>
@@ -81,8 +81,8 @@ async function remove() {
 <style scoped>
 .bar {
   height: 52px;
-  background: #f3ecdc;
-  border-bottom: 1px solid #d8cdb4;
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -91,14 +91,14 @@ async function remove() {
 .logo {
   font-family: Georgia, serif;
   font-weight: bold;
-  color: #44403c;
+  color: var(--ink);
   margin-right: 8px;
 }
 select {
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 6px 10px;
-  background: #fffdf6;
+  background: var(--card);
   font-size: 13.5px;
   max-width: 320px;
 }
@@ -107,28 +107,28 @@ select {
   background: none;
   font-size: 15px;
   cursor: pointer;
-  color: #78716c;
+  color: var(--ink-soft);
 }
 .ghost:hover {
-  color: #292524;
+  color: var(--ink);
 }
 .danger:hover {
-  color: #b91c1c;
+  color: var(--danger);
 }
 .new-ws {
   display: flex;
   gap: 6px;
 }
 .new-ws input {
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 6px 10px;
   width: 200px;
 }
 .new-ws button {
   border: none;
-  background: #57534e;
-  color: #fffdf6;
+  background: var(--ink-secondary);
+  color: var(--card);
   border-radius: 8px;
   padding: 6px 14px;
   cursor: pointer;
@@ -136,6 +136,6 @@ select {
 .status {
   margin-left: auto;
   font-size: 12px;
-  color: #a8a29e;
+  color: var(--ink-muted);
 }
 </style>

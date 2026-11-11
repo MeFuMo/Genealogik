@@ -14,7 +14,7 @@ const expanded = ref(false)
 const person = computed(() => store.personById(props.id))
 const origin = computed(() => store.comparisons.find(entry => entry.personId === props.id))
 const members = computed(() => store.nodeMembership.get(props.id) || [])
-const outlineColor = computed(() => origin.value?.color || (members.value.length === 1 ? members.value[0].color : '#292524'))
+const outlineColor = computed(() => origin.value?.color || (members.value.length === 1 ? members.value[0].color : 'var(--ink)'))
 const genderColor = computed(() => GENDERS[person.value?.data.gender]?.color || GENDERS.x.color)
 const hasExtras = computed(
   () => person.value && (person.value.data.images.length || person.value.data.docs.length || person.value.data.notes.trim()),
@@ -85,8 +85,8 @@ function short(n) {
 .pcard {
   position: relative;
   width: 220px;
-  background: #fffdf6;
-  border: 1px solid #c9bda2;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
   border-radius: 10px;
   box-shadow: 0 2px 6px rgba(60, 45, 20, 0.12);
   overflow: visible;
@@ -109,26 +109,26 @@ function short(n) {
   font-family: Georgia, serif;
   font-size: 15px;
   font-weight: bold;
-  color: #292524;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .subtitle {
   font-size: 11.5px;
-  color: #78716c;
+  color: var(--ink-soft);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .oficio {
   font-style: italic;
-  color: #a8a29e;
+  color: var(--ink-muted);
 }
 .dates {
   padding: 0 10px 8px 14px;
   font-size: 12px;
-  color: #a8a29e;
+  color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -139,16 +139,16 @@ function short(n) {
   border: none;
   background: none;
   cursor: pointer;
-  color: #a8a29e;
+  color: var(--ink-muted);
   font-size: 12px;
   padding: 2px 4px;
 }
 .expand:hover {
-  color: #57534e;
+  color: var(--ink-secondary);
 }
 
 .body {
-  border-top: 1px dashed #ddd3bd;
+  border-top: 1px dashed var(--line);
   padding: 8px 10px 10px 14px;
   display: flex;
   flex-direction: column;
@@ -164,12 +164,12 @@ function short(n) {
   height: 42px;
   object-fit: cover;
   border-radius: 6px;
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   cursor: zoom-in;
 }
 .more {
   font-size: 11px;
-  color: #a8a29e;
+  color: var(--ink-muted);
 }
 .actions {
   display: flex;
@@ -178,16 +178,16 @@ function short(n) {
   align-items: center;
 }
 .actions button {
-  border: 1px solid #d8cdb4;
-  background: #faf6ec;
+  border: 1px solid var(--line);
+  background: var(--button);
   border-radius: 7px;
   font-size: 11.5px;
   padding: 3px 8px;
   cursor: pointer;
-  color: #57534e;
+  color: var(--ink-secondary);
 }
 .actions button:hover {
-  background: #f0e9d8;
+  background: var(--hover);
 }
 .edit {
   margin-left: auto;
@@ -198,7 +198,7 @@ function short(n) {
 .notes {
   margin: 0;
   font-size: 11.5px;
-  color: #78716c;
+  color: var(--ink-soft);
   font-style: italic;
 }
 
@@ -206,11 +206,11 @@ function short(n) {
 .h-side {
   width: 9px;
   height: 9px;
-  background: #b3a685;
-  border: 1.5px solid #fffdf6;
+  background: var(--handle);
+  border: 1.5px solid var(--card);
 }
 .h-top:hover,
 .h-side:hover {
-  background: #8a7f6d;
+  background: var(--handle-hover);
 }
 </style>

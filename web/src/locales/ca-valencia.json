@@ -183,5 +183,13 @@
   "Pulsa Exportar data en ZIP en Preferencias": "Polsa Exportar data en ZIP en Preferències",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "per a guardar els canvis pendents i descarregar tota la carpeta data, inclosos arbres, fotos, documents, còpies anteriors i paperera.",
   "Las siguientes herramientas están disponibles en ambos modos.": "Les ferramentes següents estan disponibles en els dos modes.",
-  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Obri el desplegable ↑↓ i marca Ascendents o Descendents"
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Obri el desplegable ↑↓ i marca Ascendents o Descendents",
+  "Tema": "Tema",
+  "Aspecto de la aplicación": "Aspecte de l’aplicació",
+  "Claro": "Clar",
+  "Oscuro": "Fosc",
+  "Según el sistema": "Segons el sistema",
+  "Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.": "Inclou el llenç, les targetes i el minimapa. Es conserven els colors personalitzats.",
+  "Elige Claro, Oscuro o Según el sistema": "Tria Clar, Fosc o Segons el sistema",
+  "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.": "per a canviar també el llenç, les targetes i el minimapa. L’elecció es recorda en este navegador."
 }

@@ -1,7 +1,8 @@
 <script setup>
 import { ref } from 'vue'
 import { t } from '../i18n'
-import { colors, colorFields, palettes, setColor, applyPalette, colorBlindMode } from '../appearance'
+import { displayColors, colorFields, palettes, setColor, applyPalette, colorBlindMode } from '../appearance'
+import { theme, setTheme } from '../theme'
 import { useGenealogy } from '../stores/genealogy'
 import { downloadDataBackup } from '../api'
 
@@ -41,6 +42,15 @@ async function exportData() {
       <h2>{{ t('Preferencias') }}</h2>
       <button :aria-label="t('Cerrar')" @click="dialog.close()">✕</button>
     </header>
+    <h3>{{ t('Tema') }}</h3>
+    <label>{{ t('Aspecto de la aplicación') }}
+      <select name="theme" :value="theme" @change="setTheme($event.target.value)">
+        <option value="light">{{ t('Claro') }}</option>
+        <option value="dark">{{ t('Oscuro') }}</option>
+        <option value="system">{{ t('Según el sistema') }}</option>
+      </select>
+    </label>
+    <p>{{ t('Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.') }}</p>
     <h3>{{ t('Modo daltónico') }}</h3>
     <label><span>{{ t('Mostrar distintivos de comparación además de los colores') }}</span><input v-model="colorBlindMode" type="checkbox" name="colorBlindMode" /></label>
     <h3>{{ t('Colores') }}</h3>
@@ -60,7 +70,7 @@ async function exportData() {
     <div class="color-fields">
       <label v-for="(label, key) in colorFields" :key="key">
         {{ t(label) }}
-        <input type="color" :name="key" :value="colors[key]" @input="setColor(key, $event.target.value)" />
+        <input type="color" :name="key" :value="displayColors[key]" @input="setColor(key, $event.target.value)" />
       </label>
     </div>
     <p class="preference-note">{{ t('Preferencias de este navegador; no cambian los datos del árbol.') }}</p>
@@ -73,8 +83,8 @@ async function exportData() {
 </template>
 
 <style scoped>
-.appearance-open, button { padding: 6px 10px; border: 1px solid #d8cdb4; border-radius: 7px; background: #fffdf6; color: #292524; cursor: pointer; }
-.appearance-dialog { width: 480px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid #d8cdb4; border-radius: 12px; padding: 20px; background: #fffdf6; color: #292524; }
+.appearance-open, button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--ink); cursor: pointer; }
+.appearance-dialog { width: 480px; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: auto; border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: var(--card); color: var(--ink); }
 .appearance-dialog::backdrop { background: rgb(0 0 0 / .45); }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h2 { margin: 0; font-size: 18px; }
@@ -83,7 +93,7 @@ p { font-size: 13px; line-height: 1.5; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .color-fields { display: grid; gap: 8px; }
 label { display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: 13px; }
-input[type='color'] { width: 54px; height: 32px; padding: 2px; border: 1px solid #78716c; background: white; cursor: pointer; }
-.preference-note { color: #57534e; }
+input[type='color'] { width: 54px; height: 32px; padding: 2px; border: 1px solid var(--ink-soft); background: var(--input); cursor: pointer; }
+.preference-note { color: var(--ink-secondary); }
 .done { margin-top: 4px; }
 </style>

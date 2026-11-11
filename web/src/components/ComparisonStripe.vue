@@ -12,7 +12,7 @@ defineProps({ members: { type: Array, default: () => [] } })
 
 <style scoped>
 .comparison-mark { position: absolute; top: -9px; left: 0; width: 100%; pointer-events: none; }
-.comparison-stripe { height: 6px; display: flex; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px #fffdf6; }
+.comparison-stripe { height: 6px; display: flex; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px var(--card); }
 .comparison-stripe span { flex: 1; min-width: 0; }
-.comparison-badges { position: absolute; bottom: 8px; left: 0; padding: 1px 4px; border: 1px solid #292524; border-radius: 3px; background: #fffdf6; color: #292524; font: bold 11px/1.3 sans-serif; white-space: nowrap; }
+.comparison-badges { position: absolute; bottom: 8px; left: 0; padding: 1px 4px; border: 1px solid var(--ink); border-radius: 3px; background: var(--card); color: var(--ink); font: bold 11px/1.3 sans-serif; white-space: nowrap; }
 </style>

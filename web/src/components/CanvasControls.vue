@@ -32,8 +32,8 @@ const lockLabel = computed(() => interactive.value ? t('Cambiar a modo consulta'
 </template>
 
 <style scoped>
-.workspace-mode { position: absolute; bottom: 16px; left: 54px; z-index: 5; display: grid; gap: 5px; padding: 10px 12px; border: 2px solid #92400e; border-radius: 9px; background: #fff7e6; color: #292524; box-shadow: 0 3px 10px rgb(0 0 0 / .12); font-size: 13px; max-width: calc(100% - 270px); }
-.workspace-mode.is-consultation { border-color: #005a9c; background: #eef7ff; }
-button { padding: 0; border: 0; background: transparent; color: #292524; text-align: left; text-decoration: underline; font-size: 12px; cursor: pointer; }
+.workspace-mode { position: absolute; bottom: 16px; left: 54px; z-index: 5; display: grid; gap: 5px; padding: 10px 12px; border: 2px solid var(--edit-border); border-radius: 9px; background: var(--edit-surface); color: var(--ink); box-shadow: 0 3px 10px rgb(0 0 0 / .12); font-size: 13px; max-width: calc(100% - 270px); }
+.workspace-mode.is-consultation { border-color: var(--consult-border); background: var(--consult-surface); }
+button { padding: 0; border: 0; background: transparent; color: var(--ink); text-align: left; text-decoration: underline; font-size: 12px; cursor: pointer; }
 @media (max-width: 600px) { .workspace-mode { max-width: calc(100% - 72px); bottom: 178px; } }
 </style>

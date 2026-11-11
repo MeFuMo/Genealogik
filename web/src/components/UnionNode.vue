@@ -33,7 +33,7 @@ function onDblClick() {
   <div
     v-if="union"
     class="unode"
-    :style="{ borderColor: kind.color, color: kind.color, ...(members.length ? { outlineColor: members.length === 1 ? members[0].color : '#292524' } : {}) }"
+    :style="{ borderColor: kind.color, color: kind.color, ...(members.length ? { outlineColor: members.length === 1 ? members[0].color : 'var(--ink)' } : {}) }"
     :title="`${kind.label}${date ? ' · ' + date : ''}${divorceDate ? ' · ' + t('Divorcio') + ': ' + divorceDate : ''}${store.editing ? ' — ' + t('doble clic para cambiar') : ''}`"
     @dblclick.stop="onDblClick"
   >
@@ -63,7 +63,7 @@ function onDblClick() {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #fffdf6;
+  background: var(--card);
   border: 2px solid;
   display: grid;
   place-items: center;
@@ -78,8 +78,8 @@ function onDblClick() {
   white-space: nowrap;
   font-size: 10px;
   line-height: 1.3;
-  color: #57534e;
-  background: rgba(255, 253, 246, 0.92);
+  color: var(--ink-secondary);
+  background: var(--card);
   padding: 0 4px;
   border-radius: 4px;
   pointer-events: none;

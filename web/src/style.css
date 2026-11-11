@@ -4,6 +4,60 @@
   --ink: #292524;
   --ink-soft: #78716c;
   --line: #d8cdb4;
+  --input: #fffef9;
+  --bar: #f3ecdc;
+  --button: #faf6ec;
+  --hover: #eee5d2;
+  --minimap: #efe8d4;
+  --minimap-node: #8a7f6d;
+  --minimap-mask: rgba(41, 37, 36, .2);
+  --ink-secondary: #57534e;
+  --ink-muted: #8a8175;
+  --line-strong: #c9bda2;
+  --dots: #cfc4ad;
+  --handle: #b3a685;
+  --handle-hover: #8a7f6d;
+  --focus: #005fcc;
+  --danger: #b91c1c;
+  --error-surface: #fef2f2;
+  --edit-surface: #fff7e6;
+  --edit-border: #92400e;
+  --consult-surface: #eef7ff;
+  --consult-border: #005a9c;
+  --active-bg: #292524;
+  --active-ink: #fff;
+  --on-accent: #fff;
+}
+
+:root[data-theme='dark'] {
+  --paper: #151a22;
+  --card: #232a34;
+  --input: #19212c;
+  --bar: #1c232e;
+  --button: #2a3442;
+  --hover: #354255;
+  --minimap: #1c2430;
+  --minimap-node: #a5b5c9;
+  --minimap-mask: rgba(0, 0, 0, .4);
+  --ink: #e7edf5;
+  --ink-secondary: #c5cedb;
+  --ink-soft: #a9b4c4;
+  --ink-muted: #9aa8bb;
+  --line: #485568;
+  --line-strong: #66768b;
+  --dots: #3c495d;
+  --handle: #9eafc5;
+  --handle-hover: #e0e9f5;
+  --focus: #75b7ff;
+  --danger: #ff9797;
+  --error-surface: #442129;
+  --edit-surface: #352c20;
+  --edit-border: #e7ad60;
+  --consult-surface: #1e3047;
+  --consult-border: #75b7ff;
+  --active-bg: #dbe7f5;
+  --active-ink: #10151e;
+  --on-accent: #10151e;
 }
 
 * {
@@ -23,6 +77,12 @@ body {
   background: var(--paper);
   overflow: hidden;
 }
+input, select, textarea, button { color: inherit; }
+input::placeholder, textarea::placeholder { color: var(--ink-muted); opacity: 1; }
+.vue-flow, .canvas-wrap { background: var(--paper); }
+.vue-flow__controls-button { background: var(--card); color: var(--ink); border-color: var(--line); }
+.vue-flow__controls-button:hover { background: var(--hover); }
+.vue-flow__controls-button svg { fill: currentColor; }
 
 .vue-flow__pane {
   cursor: grab;
@@ -35,8 +95,8 @@ body {
 .toggle-control[aria-expanded='true'],
 .toggle-control[data-active='true'],
 details[open] > .toggle-control {
-  background: #292524 !important;
-  color: #fff !important;
+  background: var(--active-bg) !important;
+  color: var(--active-ink) !important;
   border-color: var(--color-highlight, #005fcc) !important;
   box-shadow: inset 0 0 0 2px var(--color-highlight, #005fcc);
 }
@@ -88,11 +148,11 @@ details[open] > .toggle-control {
 }
 .vue-flow__selection {
   background: rgba(138, 127, 109, 0.08);
-  border: 1px dashed #8a7f6d;
+  border: 1px dashed var(--handle-hover);
 }
 
 .vue-flow__minimap {
-  background-color: #efe8d4 !important;
+  background-color: var(--minimap) !important;
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
@@ -113,7 +173,7 @@ details[open] > .toggle-control {
   width: 9px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cfc4ad;
+  background: var(--dots);
   border-radius: 5px;
 }
 ::-webkit-scrollbar-track {

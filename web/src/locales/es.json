@@ -183,5 +183,13 @@
   "Pulsa Exportar data en ZIP en Preferencias": "Pulsa Exportar data en ZIP en Preferencias",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.",
   "Las siguientes herramientas están disponibles en ambos modos.": "Las siguientes herramientas están disponibles en ambos modos.",
-  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes"
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes",
+  "Tema": "Tema",
+  "Aspecto de la aplicación": "Aspecto de la aplicación",
+  "Claro": "Claro",
+  "Oscuro": "Oscuro",
+  "Según el sistema": "Según el sistema",
+  "Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.": "Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.",
+  "Elige Claro, Oscuro o Según el sistema": "Elige Claro, Oscuro o Según el sistema",
+  "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.": "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador."
 }

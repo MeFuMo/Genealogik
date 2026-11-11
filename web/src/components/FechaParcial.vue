@@ -106,21 +106,21 @@ function onKey(cual, e) {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 4px 8px;
-  background: #fffef9;
+  background: var(--input);
   width: fit-content;
 }
 .fparcial:focus-within {
-  border-color: #b3a685;
+  border-color: var(--handle);
 }
 .fparcial.bad {
-  border-color: #dc2626;
-  background: #fef2f2;
+  border-color: var(--danger);
+  background: var(--error-surface);
 }
 .fparcial span {
-  color: #a8a29e;
+  color: var(--ink-muted);
   font-size: 12px;
 }
 input {
@@ -130,12 +130,12 @@ input {
   text-align: center;
   font-family: inherit;
   font-size: 13px;
-  color: #292524;
+  color: var(--ink);
   padding: 0;
   width: 24px;
 }
 input::placeholder {
-  color: #d6cdb8;
+  color: var(--ink-muted);
 }
 input:nth-child(5) {
   width: 42px; /* el año */

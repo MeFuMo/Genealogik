@@ -1,4 +1,5 @@
-import { reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
+import { adaptThemeColor } from './theme.js'
 
 export const colorFields = {
   highlight: 'Resaltado de parentesco', selected: 'Persona seleccionada',
@@ -27,25 +28,34 @@ export const palettes = {
 
 const validColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
 export const colors = reactive({ ...palettes.default.colors })
+const customColors = reactive(new Set())
 export const colorBlindMode = ref(false)
 try {
   const saved = JSON.parse(globalThis.localStorage?.getItem('genealogik.colors') || '{}')
   for (const key of Object.keys(colorFields)) if (validColor(saved?.[key])) colors[key] = saved[key]
+  const explicit = JSON.parse(globalThis.localStorage?.getItem('genealogik.customColors') || 'null')
+  for (const key of Object.keys(colorFields)) {
+    if (Array.isArray(explicit) ? explicit.includes(key) : !Object.values(palettes).some(palette => palette.colors[key] === colors[key])) customColors.add(key)
+  }
   colorBlindMode.value = globalThis.localStorage?.getItem('genealogik.colorBlindMode') === 'true'
 } catch { /* Las preferencias dañadas o bloqueadas no impiden abrir la aplicación. */ }
 
 export function setColor(key, value) {
-  if (Object.hasOwn(colorFields, key) && validColor(value)) colors[key] = value
+  if (Object.hasOwn(colorFields, key) && validColor(value)) { customColors.add(key); colors[key] = value }
 }
 export function applyPalette(key) {
-  if (Object.hasOwn(palettes, key)) Object.assign(colors, palettes[key].colors)
+  if (Object.hasOwn(palettes, key)) { customColors.clear(); Object.assign(colors, palettes[key].colors) }
 }
 
-watch(colors, () => {
-  for (const [key, value] of Object.entries(colors)) {
+export const displayColors = computed(() => Object.fromEntries(Object.entries(colors).map(([key, value]) => [key, customColors.has(key) ? value : adaptThemeColor(value)])))
+watch(displayColors, () => {
+  for (const [key, value] of Object.entries(displayColors.value)) {
     if (typeof document !== 'undefined') document.documentElement.style?.setProperty(`--color-${key}`, value)
   }
-  try { globalThis.localStorage?.setItem('genealogik.colors', JSON.stringify(colors)) } catch { /* Opcional. */ }
+  try {
+    globalThis.localStorage?.setItem('genealogik.colors', JSON.stringify(colors))
+    globalThis.localStorage?.setItem('genealogik.customColors', JSON.stringify([...customColors]))
+  } catch { /* Opcional. */ }
 }, { immediate: true, flush: 'sync' })
 
 watch(colorBlindMode, value => {

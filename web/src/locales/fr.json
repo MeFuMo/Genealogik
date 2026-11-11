@@ -183,5 +183,13 @@
   "Pulsa Exportar data en ZIP en Preferencias": "Cliquez sur Exporter data en ZIP dans Préférences",
   "para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.": "pour enregistrer les modifications en attente et télécharger tout le dossier data, y compris les arbres, photos, documents, sauvegardes précédentes et la corbeille.",
   "Las siguientes herramientas están disponibles en ambos modos.": "Les outils suivants sont disponibles dans les deux modes.",
-  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Ouvrez le menu ↑↓ et cochez Ascendants ou Descendants"
+  "Abre el desplegable ↑↓ y marca Ascendientes o Descendientes": "Ouvrez le menu ↑↓ et cochez Ascendants ou Descendants",
+  "Tema": "Thème",
+  "Aspecto de la aplicación": "Apparence de l’application",
+  "Claro": "Clair",
+  "Oscuro": "Sombre",
+  "Según el sistema": "Selon le système",
+  "Incluye el lienzo, las tarjetas y el minimapa. Los colores personalizados se conservan.": "Inclut le canevas, les fiches et la minicarte. Les couleurs personnalisées sont conservées.",
+  "Elige Claro, Oscuro o Según el sistema": "Choisissez Clair, Sombre ou Selon le système",
+  "para cambiar también el lienzo, las tarjetas y el minimapa. La elección se recuerda en este navegador.": "pour changer aussi le canevas, les fiches et la minicarte. Votre choix est mémorisé dans ce navigateur."
 }

@@ -123,8 +123,8 @@ const knownFolders = computed(() => {
   right: 0;
   bottom: 0;
   width: 340px;
-  background: #fffdf6;
-  border-left: 1px solid #d8cdb4;
+  background: var(--card);
+  border-left: 1px solid var(--line);
   box-shadow: -8px 0 24px rgba(60, 45, 20, 0.12);
   display: flex;
   flex-direction: column;
@@ -135,23 +135,23 @@ header {
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  border-bottom: 1px solid #eee5d2;
+  border-bottom: 1px solid var(--hover);
 }
 h2 {
   margin: 0;
   font-family: Georgia, serif;
   font-size: 17px;
-  color: #44403c;
+  color: var(--ink);
 }
 .close {
   border: none;
   background: none;
   cursor: pointer;
-  color: #a8a29e;
+  color: var(--ink-muted);
   font-size: 15px;
 }
 .close:hover {
-  color: #44403c;
+  color: var(--ink);
 }
 .scroll {
   overflow-y: auto;
@@ -165,17 +165,17 @@ label {
   flex-direction: column;
   gap: 4px;
   font-size: 12px;
-  color: #78716c;
+  color: var(--ink-soft);
 }
 input:not([type='checkbox']),
 select,
 textarea {
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 7px 10px;
   font-size: 13.5px;
-  background: #fffef9;
-  color: #292524;
+  background: var(--input);
+  color: var(--ink);
   font-family: inherit;
 }
 textarea {
@@ -193,14 +193,14 @@ textarea {
   gap: 10px;
 }
 fieldset {
-  border: 1px dashed #d8cdb4;
+  border: 1px dashed var(--line);
   border-radius: 10px;
   padding: 10px;
   margin: 0;
 }
 legend {
   font-size: 12px;
-  color: #78716c;
+  color: var(--ink-soft);
   padding: 0 6px;
 }
 .media-grid {
@@ -217,7 +217,7 @@ legend {
   height: 56px;
   object-fit: cover;
   border-radius: 8px;
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   cursor: zoom-in;
 }
 .thumb button {
@@ -228,25 +228,25 @@ legend {
   height: 18px;
   border-radius: 50%;
   border: none;
-  background: #57534e;
-  color: #fffdf6;
+  background: var(--ink-secondary);
+  color: var(--card);
   font-size: 10px;
   cursor: pointer;
   line-height: 1;
 }
 .upload {
   display: inline-block;
-  border: 1px solid #c9bda2;
+  border: 1px solid var(--line-strong);
   border-radius: 8px;
   padding: 6px 12px;
   cursor: pointer;
   font-size: 12.5px;
-  color: #57534e;
-  background: #faf6ec;
+  color: var(--ink-secondary);
+  background: var(--button);
   width: fit-content;
 }
 .upload:hover {
-  background: #f0e9d8;
+  background: var(--hover);
 }
 .upload-row {
   display: flex;
@@ -256,11 +256,11 @@ legend {
 .folder-in {
   flex: 1;
   min-width: 0;
-  border: 1px solid #d8cdb4;
+  border: 1px solid var(--line);
   border-radius: 7px;
   padding: 5px 8px;
   font-size: 11.5px;
-  background: #fffef9;
+  background: var(--input);
 }
 .doclist {
   list-style: none;
@@ -272,7 +272,7 @@ legend {
 }
 .fhead {
   font-size: 12px;
-  color: #57534e;
+  color: var(--ink-secondary);
   font-weight: bold;
   margin-top: 6px;
 }
@@ -292,7 +292,7 @@ legend {
 .doclist button {
   border: none;
   background: none;
-  color: #b91c1c;
+  color: var(--danger);
   cursor: pointer;
 }
 
