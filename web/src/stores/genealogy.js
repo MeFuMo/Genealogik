@@ -245,7 +245,7 @@ export const useGenealogy = defineStore('genealogy', () => {
   }
 
   watch(
-    [nodes, edges],
+    () => JSON.stringify(snapshot()),
     () => {
       if (!current.value || loading || restoringHistory.value) return
       markDirty()

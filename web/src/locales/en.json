@@ -80,5 +80,9 @@
   "nodes y edges deben ser listas": "Nodes and edges must be lists",
   "Doble clic → nueva persona · une dos cajas arrastrando entre puntos laterales · monoparental: suelta el cable lateral en el vacío · arrastra en el vacío para marcar varias · Ctrl+clic suma · Supr borra": "Double-click → new person · drag between side connectors to link people · single parent: drop a side connection on empty space · drag empty space to select · Ctrl+click adds · Delete removes",
   "Deshacer": "Undo",
-  "Rehacer": "Redo"
+  "Rehacer": "Redo",
+  "Ascendientes": "Ancestors",
+  "Descendientes": "Descendants",
+  "Resaltar parentesco": "Highlight relatives",
+  "Selecciona una persona": "Select one person"
 }

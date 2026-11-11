@@ -1,6 +1,7 @@
 <script setup>
 import { t } from "../i18n"
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { traceLineage } from '../lineage'
 import { VueFlow, useVueFlow } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { MiniMap } from '@vue-flow/minimap'
@@ -17,6 +18,33 @@ const store = useGenealogy()
 const { screenToFlowCoordinate, getSelectedNodes, getSelectedEdges, fitView } = useVueFlow()
 
 const newName = ref('')
+const showAncestors = ref(false)
+const showDescendants = ref(false)
+const lineageMode = computed(() => showAncestors.value
+  ? (showDescendants.value ? 'both' : 'ancestors')
+  : (showDescendants.value ? 'descendants' : ''))
+const selectedPerson = computed(() => {
+  const people = getSelectedNodes.value.filter(n => n.type === 'person')
+  return people.length === 1 ? people[0] : null
+})
+const lineage = computed(() => traceLineage(store.nodes, store.edges, selectedPerson.value?.id, lineageMode.value))
+const highlighting = computed(() => !!lineageMode.value && !!selectedPerson.value)
+watch(() => store.current, () => {
+  showAncestors.value = false
+  showDescendants.value = false
+})
+// Clases de presentación: nunca se serializan en el árbol ni en el historial.
+watch(() => [...store.nodes, ...store.edges], () => {
+  for (const node of store.nodes) node.class = () => ({
+    'lineage-muted': highlighting.value && !lineage.value.nodes.has(node.id),
+    'lineage-relative': highlighting.value && lineage.value.nodes.has(node.id),
+    'lineage-root': highlighting.value && selectedPerson.value?.id === node.id,
+  })
+  for (const edge of store.edges) edge.class = () => ({
+    'lineage-muted': highlighting.value && !lineage.value.edges.has(edge.id),
+    'lineage-path': highlighting.value && lineage.value.edges.has(edge.id),
+  })
+}, { immediate: true })
 
 async function startWorkspace() {
   const name = newName.value.trim()
@@ -123,6 +151,17 @@ function minimapColor(n) {
 
 <template>
   <div class="canvas-wrap" @dblclick="onCanvasDblClick">
+    <div v-if="store.current && store.nodes.length" class="lineage-toolbar" :aria-label="t('Resaltar parentesco')" role="group">
+      <span>{{ t('Resaltar parentesco') }}</span>
+      <button :disabled="!selectedPerson" :aria-pressed="showAncestors" @click="showAncestors = !showAncestors">
+        {{ t('Ascendientes') }}
+      </button>
+      <button :disabled="!selectedPerson" :aria-pressed="showDescendants" @click="showDescendants = !showDescendants">
+        {{ t('Descendientes') }}
+      </button>
+      <span v-if="!selectedPerson" class="lineage-hint">{{ t('Selecciona una persona') }}</span>
+      <span v-else class="lineage-hint">{{ selectedPerson.data.name || t('Sin nombre') }}</span>
+    </div>
     <VueFlow
       v-model:nodes="store.nodes"
       v-model:edges="store.edges"
@@ -212,6 +251,37 @@ function minimapColor(n) {
   width: 100%;
   height: 100%;
 }
+
+.lineage-toolbar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  padding: 7px 10px;
+  border: 1px solid #d8cdb4;
+  border-radius: 10px;
+  background: #fffdf6;
+  box-shadow: 0 3px 10px rgba(60, 45, 20, .1);
+  font-size: 12px;
+}
+.lineage-toolbar button {
+  border: 1px solid #d8cdb4;
+  border-radius: 6px;
+  background: #faf6ec;
+  color: #57534e;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.lineage-toolbar button[aria-pressed='true'] { background: #57534e; color: white; }
+.lineage-toolbar button:disabled { opacity: .5; cursor: default; }
+.lineage-hint { color: #78716c; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .union-toolbar {
   flex-wrap: wrap;

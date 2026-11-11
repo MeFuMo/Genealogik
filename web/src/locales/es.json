@@ -80,5 +80,9 @@
   "nodes y edges deben ser listas": "nodes y edges deben ser listas",
   "Doble clic → nueva persona · une dos cajas arrastrando entre puntos laterales · monoparental: suelta el cable lateral en el vacío · arrastra en el vacío para marcar varias · Ctrl+clic suma · Supr borra": "Doble clic → nueva persona · une dos cajas arrastrando entre puntos laterales · monoparental: suelta el cable lateral en el vacío · arrastra en el vacío para marcar varias · Ctrl+clic suma · Supr borra",
   "Deshacer": "Deshacer",
-  "Rehacer": "Rehacer"
+  "Rehacer": "Rehacer",
+  "Ascendientes": "Ascendientes",
+  "Descendientes": "Descendientes",
+  "Resaltar parentesco": "Resaltar parentesco",
+  "Selecciona una persona": "Selecciona una persona"
 }

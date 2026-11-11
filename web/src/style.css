@@ -44,6 +44,15 @@ body {
   stroke-linecap: round;
 }
 
+/* El parentesco atenúa el contexto sin ocultarlo ni cambiar los tipos de vínculo. */
+.vue-flow__node.lineage-muted, .vue-flow__edge.lineage-muted { opacity: .18; }
+.vue-flow__node.lineage-relative .pcard { outline: 2px solid #b3a685; }
+.vue-flow__node.lineage-root .pcard, .vue-flow__node.lineage-root.selected .pcard {
+  outline: 3px solid #a16207;
+  box-shadow: 0 0 0 5px rgba(161, 98, 7, .22);
+}
+.vue-flow__edge.lineage-path .vue-flow__edge-path { stroke-width: 3.5px !important; }
+
 /* --- selección (clara, en tonos papel) — la clase .selected cae en el wrapper interno de Vue Flow --- */
 .vue-flow__node.selected .pcard {
   outline: 2px solid #8a7f6d;

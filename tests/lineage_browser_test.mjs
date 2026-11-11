@@ -1,0 +1,117 @@
+/** Chrome headless + árbol ficticio en memoria. No usa el servidor ni data/. */
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { createServer } from 'node:http'
+import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { resolve, join, relative, isAbsolute } from 'node:path'
+
+const dist = fileURLToPath(new URL('../web/dist/', import.meta.url))
+const tempRoot = fileURLToPath(new URL('./', import.meta.url))
+const profile = mkdtempSync(join(tempRoot, '.lineage-chrome-'))
+const person = (id, x, y) => ({ id, type: 'person', position: { x, y }, data: {
+  name: id, subtitle: '', oficio: '', gender: 'x', notes: '', images: [], docs: [],
+  birth: { date: '', doubtful: false }, death: { date: '', doubtful: false },
+} })
+const union = (id, x, y) => ({ id, type: 'union', position: { x, y }, data: { kind: 'marriage', date: '', divorceDate: '' } })
+const edge = (source, target, sourceHandle, targetHandle) => ({ id: `${source}-${target}`, source, target, sourceHandle, targetHandle })
+const graph = { version: 1, name: 'Fixture', nodes: [
+  person('father', 80, 0), person('mother', 600, 0), union('parents', 440, 45),
+  person('root', 150, 260), person('sibling', 600, 260), union('family', 440, 305), person('child', 350, 520),
+], edges: [edge('father', 'parents', 'r', 'sl'), edge('parents', 'mother', 's2', 'l'),
+  edge('parents', 'root', 'kids', 't'), edge('parents', 'sibling', 'kids', 't'),
+  edge('root', 'family', 'r', 'sl'), edge('family', 'child', 'kids', 't')] }
+let writes = 0
+const server = createServer((req, res) => {
+  if (req.url.startsWith('/api/')) {
+    res.setHeader('Content-Type', 'application/json')
+    if (req.method === 'PUT') { writes++; res.end('{"ok":true}'); return }
+    res.end(JSON.stringify(req.url === '/api/workspaces' ? [{ slug: 'fixture', name: 'Fixture' }] : graph))
+    return
+  }
+  const path = resolve(dist, '.' + (req.url === '/' ? '/index.html' : req.url.split('?')[0]))
+  const rel = relative(dist, path)
+  if (rel.startsWith('..') || isAbsolute(rel)) { res.writeHead(403).end(); return }
+  try {
+    res.setHeader('Content-Type', path.endsWith('.js') ? 'text/javascript' : path.endsWith('.css') ? 'text/css' : 'text/html')
+    res.end(readFileSync(path))
+  } catch { res.writeHead(404).end() }
+})
+await new Promise(r => server.listen(0, '127.0.0.1', r))
+const chrome = spawn(process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', [
+  '--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0',
+  `--user-data-dir=${profile}`, '--window-size=1400,1000', 'about:blank',
+], { stdio: 'ignore', windowsHide: true })
+let ws
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+async function until(fn) {
+  for (let i = 0; i < 100; i++) { const result = await fn(); if (result) return result; await sleep(100) }
+  throw new Error('Timeout esperando Chrome o la interfaz')
+}
+try {
+  chrome.on('error', err => { throw err })
+  const port = await until(() => {
+    try { return readFileSync(join(profile, 'DevToolsActivePort'), 'utf8').split('\n')[0] } catch { return null }
+  })
+  const targets = await (await fetch(`http://127.0.0.1:${port}/json`)).json()
+  ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl)
+  await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject })
+  let sequence = 0
+  const pending = new Map()
+  ws.onmessage = event => {
+    const message = JSON.parse(event.data)
+    if (pending.has(message.id)) { pending.get(message.id)(message); pending.delete(message.id) }
+  }
+  const send = (method, params = {}) => new Promise(resolve => {
+    const id = ++sequence; pending.set(id, resolve); ws.send(JSON.stringify({ id, method, params }))
+  })
+  const evaluate = async expression => {
+    const response = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
+    if (response.error || response.result.exceptionDetails) throw new Error(JSON.stringify(response))
+    return response.result.result.value
+  }
+  await send('Page.enable')
+  await send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('genealogik.language','es');window.__errors=[];window.addEventListener('error',e=>__errors.push(e.message));window.addEventListener('unhandledrejection',e=>__errors.push(String(e.reason)));` })
+  await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` })
+  await until(() => evaluate(`document.querySelectorAll('.vue-flow__node').length === 7`))
+  // Dejar que Vue Flow termine la normalización inicial antes de medir cambios.
+  await sleep(1000)
+  const initialWrites = writes
+  async function select(id) {
+    const point = await evaluate(`(() => {const r=document.querySelector('.vue-flow__node[data-id="${id}"] .head').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+12}})()`)
+    await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 })
+    await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 })
+    await until(() => evaluate(`document.querySelector('.lineage-root')?.dataset.id === '${id}' || document.querySelector('.lineage-hint')?.textContent === '${id}'`))
+  }
+  const highlighted = () => evaluate(`[...document.querySelectorAll('.vue-flow__node.lineage-relative')].map(n=>n.dataset.id).sort()`)
+  const toggle = async index => { await evaluate(`document.querySelectorAll('.lineage-toolbar button')[${index}].click()`); await sleep(50) }
+  assert.equal(await evaluate(`document.querySelectorAll('.lineage-toolbar button').length`), 2)
+  await select('root')
+  await toggle(0)
+  assert.deepEqual(await highlighted(), ['father', 'mother', 'parents', 'root'])
+  await toggle(1)
+  assert.deepEqual(await highlighted(), ['child', 'family', 'father', 'mother', 'parents', 'root'])
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('.lineage-toolbar button')].map(b=>b.getAttribute('aria-pressed'))`), ['true', 'true'])
+  await toggle(0)
+  assert.deepEqual(await highlighted(), ['child', 'family', 'root'])
+  await select('child')
+  assert.deepEqual(await highlighted(), ['child'])
+  await toggle(0)
+  assert.deepEqual(await highlighted(), ['child', 'family', 'father', 'mother', 'parents', 'root'])
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__node[data-id="sibling"]')).opacity`), '0.18')
+  await toggle(0)
+  await toggle(1)
+  assert.deepEqual(await highlighted(), [])
+  await sleep(900)
+  assert.equal(writes, initialWrites, 'Selection/highlighting must not save the fixture')
+  assert.deepEqual(await evaluate('window.__errors'), [])
+  console.log('Chrome: two independent buttons, all toggle combinations, person changes, dimming, no writes and no JS errors: OK')
+} finally {
+  ws?.close()
+  chrome.kill()
+  await new Promise(r => server.close(r))
+  await sleep(500)
+  const rel = relative(tempRoot, resolve(profile))
+  assert.ok(rel && !rel.startsWith('..') && !isAbsolute(rel))
+  rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
+}
