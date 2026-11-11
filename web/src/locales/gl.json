@@ -149,5 +149,13 @@
   "Se permite editar y añadir toda la información y posicionar tarjetas": "Permite editar e engadir toda a información e posicionar tarxetas",
   "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Bloquea a edición de tarxetas e relacións e a información do lenzo",
   "para añadir datos.": "para engadir datos.",
-  "para eliminar lo que tengas seleccionado.": "para eliminar o que teñas seleccionado."
+  "para eliminar lo que tengas seleccionado.": "para eliminar o que teñas seleccionado.",
+  "Preferencias": "Preferencias",
+  "Modo daltónico": "Modo daltónico",
+  "Mostrar distintivos de comparación además de los colores": "Mostrar distintivos de comparación ademais das cores",
+  "Copia de seguridad": "Copia de seguridade",
+  "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Exporta todo o cartafol data: árbores, fotos, documentos e lixo.",
+  "Preparando ZIP…": "Preparando ZIP…",
+  "Exportar data en ZIP": "Exportar data en ZIP",
+  "No se pudo exportar la copia.": "Non se puido exportar a copia."
 }

@@ -187,6 +187,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     createWorkspace,
     deleteWorkspace,
     save,
+    flush,
     addPerson,
     connectSpouses,
     attachSpouse,

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
-import { readFileSync, mkdtempSync, rmSync } from 'node:fs'
+import { readFileSync, mkdtempSync, rmSync, mkdirSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve, join, relative, isAbsolute } from 'node:path'
 import { createServer as createViteServer } from '../web/node_modules/vite/dist/node/index.js'
@@ -10,6 +10,8 @@ import { createServer as createViteServer } from '../web/node_modules/vite/dist/
 const dist = fileURLToPath(new URL('../web/dist/', import.meta.url))
 const tempRoot = fileURLToPath(new URL('./', import.meta.url))
 const profile = mkdtempSync(join(tempRoot, '.lineage-chrome-'))
+const downloads = join(profile, 'downloads')
+mkdirSync(downloads)
 const person = (id, x, y) => ({ id, type: 'person', position: { x, y }, data: {
   name: id, subtitle: '', oficio: ['root', 'sibling'].includes(id) ? 'Labrador' : '', gender: 'x', notes: id === 'root' ? 'Fixture note' : '', images: [], docs: [],
   birth: { date: '', doubtful: false }, death: { date: '', doubtful: false },
@@ -29,6 +31,11 @@ const vite = process.argv.includes('--source') ? await createViteServer({
 }) : null
 const server = createServer((req, res) => {
   if (req.url.startsWith('/api/')) {
+    if (req.url === '/api/backup') {
+      res.setHeader('Content-Type', 'application/zip')
+      res.end(Buffer.from('504b0506000000000000000000000000000000000000', 'hex'))
+      return
+    }
     res.setHeader('Content-Type', 'application/json')
     if (req.method === 'PUT') { writes++; res.end('{"ok":true}'); return }
     res.end(JSON.stringify(req.url === '/api/workspaces' ? [{ slug: 'fixture', name: 'Fixture' }] : graph))
@@ -77,6 +84,7 @@ try {
     return response.result.result.value
   }
   await send('Page.enable')
+  await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads })
   await send('Page.addScriptToEvaluateOnNewDocument', { source: `localStorage.setItem('genealogik.language','es');window.__errors=[];window.addEventListener('error',e=>__errors.push(e.message));window.addEventListener('unhandledrejection',e=>__errors.push(String(e.reason)));` })
   await send('Page.navigate', { url: `http://127.0.0.1:${server.address().port}/` })
   await until(() => evaluate(`document.querySelectorAll('.vue-flow__node').length === 7`))
@@ -107,7 +115,7 @@ try {
     await evaluate(`document.querySelector('.workspace-mode button').click()`)
     await until(() => evaluate(`document.querySelector('.vue-flow__node[data-id="root"]').classList.contains('draggable')`))
     assert.equal(await evaluate(`document.querySelectorAll('.language-switcher li').length`), 8)
-    const colorsLabels = { es: 'Colores', en: 'Colors', 'ca-valencia': 'Colors', gl: 'Cores', eu: 'Koloreak', fr: 'Couleurs', it: 'Colori', de: 'Farben' }
+    const colorsLabels = { es: 'Preferencias', en: 'Preferences', 'ca-valencia': 'Preferències', gl: 'Preferencias', eu: 'Hobespenak', fr: 'Préférences', it: 'Preferenze', de: 'Einstellungen' }
     for (const [code, label] of Object.entries(colorsLabels)) {
       await evaluate(`document.querySelector('.language-switcher summary').click();document.querySelector('.language-switcher button[lang="${code}"]').click()`)
       await until(() => evaluate(`document.documentElement.lang === '${code}'`))
@@ -156,6 +164,13 @@ try {
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__node[data-id="sibling"]')).opacity`), '0.18')
   await evaluate(`document.querySelector('.appearance-open').click()`)
   assert.equal(await evaluate(`document.querySelector('.appearance-dialog').open`), true)
+  if (vite) {
+    await evaluate(`document.querySelector('input[name="colorBlindMode"]').click()`)
+    assert.equal(await evaluate(`localStorage.getItem('genealogik.colorBlindMode')`), 'true')
+    await evaluate(`document.querySelector('.export-data').click()`)
+    await until(() => readdirSync(downloads).includes('genealogik-data.zip'))
+    assert.equal(readFileSync(join(downloads, 'genealogik-data.zip')).subarray(0, 2).toString(), 'PK')
+  }
   await evaluate(`document.querySelector('[data-palette="blueOrange"]').click()`)
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.lineage-path .vue-flow__edge-path')).stroke`), 'rgb(0, 90, 156)')
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.lineage-root .pcard')).outlineStyle`), 'double')

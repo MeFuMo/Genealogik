@@ -1,6 +1,7 @@
 """Pruebas aisladas: nunca usan los árboles del usuario."""
 import tempfile
 import unittest
+from zipfile import ZipFile
 from pathlib import Path
 from unittest.mock import patch
 from server import storage
@@ -43,6 +44,26 @@ class StorageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             storage.save_graph(self.slug, {'nodes': None, 'edges': []})
         self.assertEqual(self.file.read_bytes(), original)
+
+    def test_backup_includes_all_data_and_preserves_source(self):
+        media = self.file.parent / 'media' / 'Familia'
+        media.mkdir()
+        (media / 'foto.jpg').write_bytes(b'photo')
+        (storage.TRASH / 'deleted').mkdir()
+        (storage.TRASH / 'deleted' / 'graph.json').write_bytes(b'old tree')
+        storage.save_graph(self.slug, dict(storage.EMPTY_GRAPH, name='Nuevo'))
+        original = {p.relative_to(storage.DATA_DIR).as_posix(): p.read_bytes()
+                    for p in storage.DATA_DIR.rglob('*') if p.is_file()}
+        with storage.create_data_backup() as archive:
+            with ZipFile(archive) as backup:
+                self.assertIn('data/', backup.namelist())
+                self.assertIn('data/workspaces/', backup.namelist())
+                for path, content in original.items():
+                    self.assertEqual(backup.read('data/' + path), content)
+                self.assertIsNone(backup.testzip())
+        after = {p.relative_to(storage.DATA_DIR).as_posix(): p.read_bytes()
+                 for p in storage.DATA_DIR.rglob('*') if p.is_file()}
+        self.assertEqual(original, after)
 
 
 if __name__ == '__main__':

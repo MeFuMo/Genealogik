@@ -149,5 +149,13 @@
   "Se permite editar y añadir toda la información y posicionar tarjetas": "Allows editing and adding all information and positioning cards",
   "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Prevents editing cards, relationships and canvas information",
   "para añadir datos.": "to add details.",
-  "para eliminar lo que tengas seleccionado.": "to delete the selected items."
+  "para eliminar lo que tengas seleccionado.": "to delete the selected items.",
+  "Preferencias": "Preferences",
+  "Modo daltónico": "Color-blind mode",
+  "Mostrar distintivos de comparación además de los colores": "Show comparison labels alongside colors",
+  "Copia de seguridad": "Backup",
+  "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Export the entire data folder: trees, photos, documents and trash.",
+  "Preparando ZIP…": "Preparing ZIP…",
+  "Exportar data en ZIP": "Export data as ZIP",
+  "No se pudo exportar la copia.": "Could not export the backup."
 }

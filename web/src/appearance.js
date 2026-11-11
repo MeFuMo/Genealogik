@@ -1,4 +1,4 @@
-import { reactive, watch } from 'vue'
+import { reactive, ref, watch } from 'vue'
 
 export const colorFields = {
   highlight: 'Resaltado de parentesco', selected: 'Persona seleccionada',
@@ -27,9 +27,11 @@ export const palettes = {
 
 const validColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
 export const colors = reactive({ ...palettes.default.colors })
+export const colorBlindMode = ref(false)
 try {
   const saved = JSON.parse(globalThis.localStorage?.getItem('genealogik.colors') || '{}')
   for (const key of Object.keys(colorFields)) if (validColor(saved?.[key])) colors[key] = saved[key]
+  colorBlindMode.value = globalThis.localStorage?.getItem('genealogik.colorBlindMode') === 'true'
 } catch { /* Las preferencias dañadas o bloqueadas no impiden abrir la aplicación. */ }
 
 export function setColor(key, value) {
@@ -45,3 +47,7 @@ watch(colors, () => {
   }
   try { globalThis.localStorage?.setItem('genealogik.colors', JSON.stringify(colors)) } catch { /* Opcional. */ }
 }, { immediate: true, flush: 'sync' })
+
+watch(colorBlindMode, value => {
+  try { globalThis.localStorage?.setItem('genealogik.colorBlindMode', String(value)) } catch { /* Opcional. */ }
+}, { flush: 'sync' })

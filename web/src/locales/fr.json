@@ -149,5 +149,13 @@
   "Se permite editar y añadir toda la información y posicionar tarjetas": "Permet de modifier et d’ajouter toutes les informations et de positionner les fiches",
   "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Bloque la modification des fiches, des relations et des informations du canevas",
   "para añadir datos.": "pour ajouter des données.",
-  "para eliminar lo que tengas seleccionado.": "pour supprimer les éléments sélectionnés."
+  "para eliminar lo que tengas seleccionado.": "pour supprimer les éléments sélectionnés.",
+  "Preferencias": "Préférences",
+  "Modo daltónico": "Mode daltonien",
+  "Mostrar distintivos de comparación además de los colores": "Afficher les repères de comparaison en plus des couleurs",
+  "Copia de seguridad": "Sauvegarde",
+  "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Exportez tout le dossier data : arbres, photos, documents et corbeille.",
+  "Preparando ZIP…": "Préparation du ZIP…",
+  "Exportar data en ZIP": "Exporter data en ZIP",
+  "No se pudo exportar la copia.": "Impossible d’exporter la sauvegarde."
 }

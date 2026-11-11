@@ -149,5 +149,13 @@
   "Se permite editar y añadir toda la información y posicionar tarjetas": "Consente di modificare e aggiungere tutte le informazioni e di posizionare le schede",
   "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Blocca la modifica di schede, relazioni e informazioni dello spazio di lavoro",
   "para añadir datos.": "per aggiungere dati.",
-  "para eliminar lo que tengas seleccionado.": "per eliminare gli elementi selezionati."
+  "para eliminar lo que tengas seleccionado.": "per eliminare gli elementi selezionati.",
+  "Preferencias": "Preferenze",
+  "Modo daltónico": "Modalità daltonismo",
+  "Mostrar distintivos de comparación además de los colores": "Mostra etichette di confronto oltre ai colori",
+  "Copia de seguridad": "Copia di sicurezza",
+  "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Esporta tutta la cartella data: alberi, foto, documenti e cestino.",
+  "Preparando ZIP…": "Preparazione ZIP…",
+  "Exportar data en ZIP": "Esporta data in ZIP",
+  "No se pudo exportar la copia.": "Impossibile esportare la copia."
 }

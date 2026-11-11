@@ -6,7 +6,11 @@ const css = new Map()
 globalThis.localStorage = { getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value) }
 globalThis.document = { documentElement: { style: { setProperty: (key, value) => css.set(key, value) } } }
 try {
-  const { colors, setColor, applyPalette, palettes, colorFields } = await import('../web/src/appearance.js')
+  const { colors, setColor, applyPalette, palettes, colorFields, colorBlindMode } = await import('../web/src/appearance.js')
+  assert.equal(colorBlindMode.value, false)
+  colorBlindMode.value = true
+  assert.equal(storage.get('genealogik.colorBlindMode'), 'true')
+  colorBlindMode.value = false
   assert.equal(colors.highlight, '#123456')
   assert.equal(colors.marriage, palettes.default.colors.marriage)
   assert.equal(Object.hasOwn(colors, 'unexpected'), false)

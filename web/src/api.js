@@ -30,6 +30,11 @@ const post = (url, body) =>
   }).then(j)
 
 export const getWorkspaces = () => request('/api/workspaces').then(j)
+export async function downloadDataBackup() {
+  const response = await request('/api/backup')
+  if (!response.ok) await j(response)
+  return response.blob()
+}
 export const createWorkspace = (name) => post('/api/workspaces', { name })
 export const deleteWorkspace = (slug) => request(`/api/workspaces/${slug}`, { method: 'DELETE' }).then(j)
 export const getGraph = (slug) => request(`/api/workspaces/${slug}/graph`).then(j)

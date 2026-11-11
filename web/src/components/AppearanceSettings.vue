@@ -1,20 +1,49 @@
 <script setup>
 import { ref } from 'vue'
 import { t } from '../i18n'
-import { colors, colorFields, palettes, setColor, applyPalette } from '../appearance'
+import { colors, colorFields, palettes, setColor, applyPalette, colorBlindMode } from '../appearance'
+import { useGenealogy } from '../stores/genealogy'
+import { downloadDataBackup } from '../api'
 
 const dialog = ref(null)
 const open = ref(false)
 function show() { dialog.value.showModal(); open.value = true }
+const store = useGenealogy()
+const exporting = ref(false)
+const exportError = ref('')
+async function exportData() {
+  if (exporting.value) return
+  exporting.value = true
+  exportError.value = ''
+  try {
+    await store.flush()
+    const blob = await downloadDataBackup()
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'genealogik-data.zip'
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 60000)
+  } catch (error) {
+    exportError.value = error.message
+  } finally {
+    exporting.value = false
+  }
+}
 </script>
 
 <template>
-  <button class="appearance-open toggle-control" :aria-expanded="open" @click="show">{{ t('Colores') }}</button>
-  <dialog ref="dialog" class="appearance-dialog" :aria-label="t('Colores y accesibilidad')" @close="open = false" @cancel="open = false">
+  <button class="appearance-open toggle-control" :aria-expanded="open" @click="show">{{ t('Preferencias') }}</button>
+  <dialog ref="dialog" class="appearance-dialog" :aria-label="t('Preferencias')" @close="open = false" @cancel="open = false">
     <header>
-      <h2>{{ t('Colores y accesibilidad') }}</h2>
+      <h2>{{ t('Preferencias') }}</h2>
       <button :aria-label="t('Cerrar')" @click="dialog.close()">✕</button>
     </header>
+    <h3>{{ t('Modo daltónico') }}</h3>
+    <label><span>{{ t('Mostrar distintivos de comparación además de los colores') }}</span><input v-model="colorBlindMode" type="checkbox" name="colorBlindMode" /></label>
+    <h3>{{ t('Colores') }}</h3>
     <p>{{ t('Elige una paleta o ajusta cada color. Los cambios se aplican al instante.') }}</p>
     <div class="presets">
       <button v-for="(palette, key) in palettes" :key="key" :data-palette="key" @click="applyPalette(key)">{{ t(palette.label) }}</button>
@@ -27,6 +56,10 @@ function show() { dialog.value.showModal(); open.value = true }
       </label>
     </div>
     <p class="preference-note">{{ t('Preferencias de este navegador; no cambian los datos del árbol.') }}</p>
+    <h3>{{ t('Copia de seguridad') }}</h3>
+    <p>{{ t('Exporta toda la carpeta data: árboles, fotos, documentos y papelera.') }}</p>
+    <button class="export-data" :disabled="exporting" @click="exportData">{{ exporting ? t('Preparando ZIP…') : t('Exportar data en ZIP') }}</button>
+    <p v-if="exportError" role="alert">{{ t('No se pudo exportar la copia.') }} {{ exportError }}</p>
     <button class="done" @click="dialog.close()">{{ t('Listo') }}</button>
   </dialog>
 </template>
@@ -37,6 +70,7 @@ function show() { dialog.value.showModal(); open.value = true }
 .appearance-dialog::backdrop { background: rgb(0 0 0 / .45); }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h2 { margin: 0; font-size: 18px; }
+h3 { font-size: 14px; margin: 18px 0 8px; }
 p { font-size: 13px; line-height: 1.5; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .color-fields { display: grid; gap: 8px; }

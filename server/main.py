@@ -8,7 +8,8 @@ from pathlib import Path
 
 from fastapi import FastAPI, Form, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+from starlette.background import BackgroundTask
 from pydantic import BaseModel
 
 try:
@@ -29,6 +30,22 @@ async def storage_error(request, exc):
 
 class WorkspaceIn(BaseModel):
     name: str
+
+
+@app.get('/api/backup')
+def api_backup():
+    archive = storage.create_data_backup()
+
+    def chunks():
+        try:
+            while chunk := archive.read(1024 * 1024):
+                yield chunk
+        finally:
+            archive.close()
+
+    return StreamingResponse(chunks(), media_type='application/zip',
+        headers={'Content-Disposition': 'attachment; filename="genealogik-data.zip"'},
+        background=BackgroundTask(archive.close))
 
 
 @app.get('/api/workspaces')

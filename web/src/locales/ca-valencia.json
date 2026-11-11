@@ -149,5 +149,13 @@
   "Se permite editar y añadir toda la información y posicionar tarjetas": "Es permet editar i afegir tota la informació i posicionar targetes",
   "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Es bloqueja l’edició de targetes i relacions, i la informació del llenç",
   "para añadir datos.": "per a afegir dades.",
-  "para eliminar lo que tengas seleccionado.": "per a eliminar el que tingues seleccionat."
+  "para eliminar lo que tengas seleccionado.": "per a eliminar el que tingues seleccionat.",
+  "Preferencias": "Preferències",
+  "Modo daltónico": "Mode daltònic",
+  "Mostrar distintivos de comparación además de los colores": "Mostrar distintius de comparació a més dels colors",
+  "Copia de seguridad": "Còpia de seguretat",
+  "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Exporta tota la carpeta data: arbres, fotos, documents i paperera.",
+  "Preparando ZIP…": "Preparant ZIP…",
+  "Exportar data en ZIP": "Exportar data en ZIP",
+  "No se pudo exportar la copia.": "No s’ha pogut exportar la còpia."
 }

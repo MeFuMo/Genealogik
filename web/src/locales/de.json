@@ -149,5 +149,13 @@
   "Se permite editar y añadir toda la información y posicionar tarjetas": "Erlaubt das Bearbeiten und Hinzufügen aller Informationen sowie das Positionieren von Karten",
   "Se bloquea la edición de tarjetas y relaciones, y la información del lienzo": "Sperrt die Bearbeitung von Karten, Beziehungen und Informationen auf der Arbeitsfläche",
   "para añadir datos.": "um Daten hinzuzufügen.",
-  "para eliminar lo que tengas seleccionado.": "um die ausgewählten Elemente zu löschen."
+  "para eliminar lo que tengas seleccionado.": "um die ausgewählten Elemente zu löschen.",
+  "Preferencias": "Einstellungen",
+  "Modo daltónico": "Modus für Farbenblindheit",
+  "Mostrar distintivos de comparación además de los colores": "Vergleichskennzeichen zusätzlich zu Farben anzeigen",
+  "Copia de seguridad": "Sicherung",
+  "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Exportiere den gesamten Ordner data: Stammbäume, Fotos, Dokumente und Papierkorb.",
+  "Preparando ZIP…": "ZIP wird erstellt…",
+  "Exportar data en ZIP": "data als ZIP exportieren",
+  "No se pudo exportar la copia.": "Die Sicherung konnte nicht exportiert werden."
 }

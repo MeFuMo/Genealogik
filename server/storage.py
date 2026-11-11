@@ -7,6 +7,7 @@ import sys
 import time
 import unicodedata
 import tempfile
+from zipfile import ZipFile, ZIP_DEFLATED
 from threading import RLock
 from pathlib import Path
 
@@ -27,6 +28,25 @@ MEDIA_EXTS = {
 }
 EMPTY_GRAPH = {"version": 1, "name": "", "nodes": [], "edges": []}
 GRAPH_LOCK = RLock()
+
+
+def create_data_backup():
+    """ZIP de toda data/ en un temporal fuera de data/, sin modificar el origen."""
+    ensure_dirs()
+    archive = tempfile.TemporaryFile(suffix='.zip')
+    try:
+        with GRAPH_LOCK, ZipFile(archive, 'w', compression=ZIP_DEFLATED) as backup:
+            root = DATA_DIR.resolve()
+            backup.writestr('data/', b'')
+            for entry in sorted(DATA_DIR.rglob('*')):
+                if entry.is_symlink() or not entry.resolve().is_relative_to(root):
+                    continue
+                backup.write(entry, 'data/' + entry.relative_to(DATA_DIR).as_posix())
+        archive.seek(0)
+        return archive
+    except BaseException:
+        archive.close()
+        raise
 
 
 def _atomic_write(path: Path, content: bytes) -> None:
