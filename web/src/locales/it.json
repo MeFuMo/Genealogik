@@ -157,5 +157,10 @@
   "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Esporta tutta la cartella data: alberi, foto, documenti e cestino.",
   "Preparando ZIP…": "Preparazione ZIP…",
   "Exportar data en ZIP": "Esporta data in ZIP",
-  "No se pudo exportar la copia.": "Impossibile esportare la copia."
+  "No se pudo exportar la copia.": "Impossibile esportare la copia.",
+  "Comparación de ramas": "Confronto dei rami",
+  "Quitar comparaciones": "Rimuovi confronti",
+  "Quitar comparación de {name}": "Rimuovi confronto di {name}",
+  "Colores de las comparaciones activas": "Colori dei confronti attivi",
+  "Activa ascendientes o descendientes en una tarjeta para comparar ramas.": "Attiva ascendenti o discendenti su una scheda per confrontare i rami."
 }

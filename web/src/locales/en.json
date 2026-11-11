@@ -157,5 +157,10 @@
   "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Export the entire data folder: trees, photos, documents and trash.",
   "Preparando ZIP…": "Preparing ZIP…",
   "Exportar data en ZIP": "Export data as ZIP",
-  "No se pudo exportar la copia.": "Could not export the backup."
+  "No se pudo exportar la copia.": "Could not export the backup.",
+  "Comparación de ramas": "Branch comparison",
+  "Quitar comparaciones": "Clear comparisons",
+  "Quitar comparación de {name}": "Remove comparison for {name}",
+  "Colores de las comparaciones activas": "Active comparison colors",
+  "Activa ascendientes o descendientes en una tarjeta para comparar ramas.": "Enable ancestors or descendants on a card to compare branches."
 }

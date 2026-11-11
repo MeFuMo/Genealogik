@@ -69,7 +69,7 @@ details[open] > .toggle-control {
 }
 .vue-flow__edge.lineage-path .vue-flow__edge-path,
 .vue-flow__edge.lineage-path.selected .vue-flow__edge-path {
-  stroke: var(--color-highlight, #005fcc) !important;
+  stroke: var(--comparison-stroke, var(--color-highlight, #005fcc)) !important;
   stroke-width: 4px !important;
 }
 

@@ -157,5 +157,10 @@
   "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Exportez tout le dossier data : arbres, photos, documents et corbeille.",
   "Preparando ZIP…": "Préparation du ZIP…",
   "Exportar data en ZIP": "Exporter data en ZIP",
-  "No se pudo exportar la copia.": "Impossible d’exporter la sauvegarde."
+  "No se pudo exportar la copia.": "Impossible d’exporter la sauvegarde.",
+  "Comparación de ramas": "Comparaison des branches",
+  "Quitar comparaciones": "Effacer les comparaisons",
+  "Quitar comparación de {name}": "Retirer la comparaison de {name}",
+  "Colores de las comparaciones activas": "Couleurs des comparaisons actives",
+  "Activa ascendientes o descendientes en una tarjeta para comparar ramas.": "Activez les ascendants ou descendants sur une fiche pour comparer les branches."
 }

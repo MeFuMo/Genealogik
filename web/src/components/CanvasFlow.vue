@@ -1,8 +1,8 @@
 <script setup>
 import { t } from "../i18n"
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useLineageHighlight } from '../composables/useLineageHighlight'
-import LineageToolbar from './LineageToolbar.vue'
+import ComparisonLegend from './ComparisonLegend.vue'
+import ComparisonEdge from './ComparisonEdge.vue'
 import PersonSearch from './PersonSearch.vue'
 import { VueFlow, useVueFlow } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
@@ -24,7 +24,6 @@ watch(() => store.editing, editing => {
 }, { immediate: true, flush: 'sync' })
 
 const newName = ref('')
-const { showAncestors, showDescendants, selectedPerson } = useLineageHighlight(store, getSelectedNodes)
 
 function locatePerson(id) {
   const person = findNode(id)
@@ -152,12 +151,7 @@ function minimapColor(n) {
 <template>
   <div class="canvas-wrap" @dblclick="onCanvasDblClick">
     <PersonSearch v-if="store.current" :nodes="store.nodes" :workspace="store.current" @choose="locatePerson" />
-    <LineageToolbar
-      v-if="store.current && store.nodes.length"
-      v-model:ancestors="showAncestors"
-      v-model:descendants="showDescendants"
-      :selected-person="selectedPerson"
-    />
+    <ComparisonLegend v-if="store.current" />
     <VueFlow
       v-model:nodes="store.nodes"
       v-model:edges="store.edges"
@@ -189,6 +183,9 @@ function minimapColor(n) {
       </template>
       <template #node-union="{ id }">
         <UnionNode :id="id" @cycle="store.updateUnionKind(id, $event)" />
+      </template>
+      <template #edge-default="props">
+        <ComparisonEdge v-bind="props" />
       </template>
     </VueFlow>
 

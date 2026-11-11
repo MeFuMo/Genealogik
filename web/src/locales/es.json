@@ -157,5 +157,10 @@
   "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.",
   "Preparando ZIP…": "Preparando ZIP…",
   "Exportar data en ZIP": "Exportar data en ZIP",
-  "No se pudo exportar la copia.": "No se pudo exportar la copia."
+  "No se pudo exportar la copia.": "No se pudo exportar la copia.",
+  "Comparación de ramas": "Comparación de ramas",
+  "Quitar comparaciones": "Quitar comparaciones",
+  "Quitar comparación de {name}": "Quitar comparación de {name}",
+  "Colores de las comparaciones activas": "Colores de las comparaciones activas",
+  "Activa ascendientes o descendientes en una tarjeta para comparar ramas.": "Activa ascendientes o descendientes en una tarjeta para comparar ramas."
 }

@@ -157,5 +157,10 @@
   "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Exportiere den gesamten Ordner data: Stammbäume, Fotos, Dokumente und Papierkorb.",
   "Preparando ZIP…": "ZIP wird erstellt…",
   "Exportar data en ZIP": "data als ZIP exportieren",
-  "No se pudo exportar la copia.": "Die Sicherung konnte nicht exportiert werden."
+  "No se pudo exportar la copia.": "Die Sicherung konnte nicht exportiert werden.",
+  "Comparación de ramas": "Zweigvergleich",
+  "Quitar comparaciones": "Vergleiche entfernen",
+  "Quitar comparación de {name}": "Vergleich für {name} entfernen",
+  "Colores de las comparaciones activas": "Farben der aktiven Vergleiche",
+  "Activa ascendientes o descendientes en una tarjeta para comparar ramas.": "Aktiviere Vorfahren oder Nachkommen auf einer Karte, um Zweige zu vergleichen."
 }

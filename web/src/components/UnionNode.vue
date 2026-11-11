@@ -4,12 +4,14 @@ import { computed } from 'vue'
 import { Handle, Position } from '@vue-flow/core'
 import { useGenealogy } from '../stores/genealogy'
 import { UNION_KINDS, formatFecha } from '../constants'
+import ComparisonStripe from './ComparisonStripe.vue'
 
 const props = defineProps({ id: { type: String, required: true } })
 defineEmits(['cycle'])
 
 const store = useGenealogy()
 const union = computed(() => store.nodeById(props.id))
+const members = computed(() => store.nodeMembership.get(props.id) || [])
 const kind = computed(() => UNION_KINDS[union.value?.data.kind] || UNION_KINDS.marriage)
 const date = computed(() => {
   const raw = String(union.value?.data.date || '').trim()
@@ -31,10 +33,11 @@ function onDblClick() {
   <div
     v-if="union"
     class="unode"
-    :style="{ borderColor: kind.color, color: kind.color }"
+    :style="{ borderColor: kind.color, color: kind.color, ...(members.length ? { outlineColor: members.length === 1 ? members[0].color : '#292524' } : {}) }"
     :title="`${kind.label}${date ? ' · ' + date : ''}${divorceDate ? ' · ' + t('Divorcio') + ': ' + divorceDate : ''}${store.editing ? ' — ' + t('doble clic para cambiar') : ''}`"
     @dblclick.stop="onDblClick"
   >
+    <ComparisonStripe :members="members" />
     <Handle id="sl" type="target" :position="Position.Left" class="h" />
     <Handle id="s2" type="source" :position="Position.Right" class="h" />
     <Handle id="kids" type="source" :position="Position.Bottom" class="h h-kids" />

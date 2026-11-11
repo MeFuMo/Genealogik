@@ -1,3 +1,4 @@
+import { useLineageComparison } from '../web/src/composables/useLineageComparison.js'
 import { useWorkspaces } from '../web/src/composables/useWorkspaces.js'
 import { usePersonMedia } from '../web/src/composables/usePersonMedia.js'
 import { useGraphActions } from '../web/src/composables/useGraphActions.js'
@@ -18,10 +19,10 @@ const api = {
   putGraph: async (slug, graph) => graphs.set(slug, structuredClone(graph)),
   deleteMedia: async () => { deletedFiles++ },
 }
-const createStore = new Function('ref', 'watch', 'nextTick', 'defineStore', 'api', 'UNION_KINDS', 'DESCENT_KINDS', 'GENDERS', 'parseFecha', 't', 'computed', 'useGraphHistory', 'useGraphAutosave', 'useGraphActions', 'usePersonMedia', 'useWorkspaces', source + '\nreturn useGenealogy')
+const createStore = new Function('ref', 'watch', 'nextTick', 'defineStore', 'api', 'UNION_KINDS', 'DESCENT_KINDS', 'GENDERS', 'parseFecha', 't', 'computed', 'useGraphHistory', 'useGraphAutosave', 'useGraphActions', 'usePersonMedia', 'useWorkspaces', 'useLineageComparison', source + '\nreturn useGenealogy')
 setActivePinia(createPinia())
 const store = createStore(ref, watch, nextTick, defineStore, api,
-  { marriage: { color: 'blue' }, other: { color: 'grey' } }, { bio: { color: 'black' } }, {}, x => x ?? '', x => x, computed, useGraphHistory, useGraphAutosave, useGraphActions, usePersonMedia, useWorkspaces)()
+  { marriage: { color: 'blue' }, other: { color: 'grey' } }, { bio: { color: 'black' } }, {}, x => x ?? '', x => x, computed, useGraphHistory, useGraphAutosave, useGraphActions, usePersonMedia, useWorkspaces, useLineageComparison)()
 store.workspaces = [{ slug: 'a', name: 'a' }, { slug: 'b', name: 'b' }]
 await store.load('a')
 assert.equal(store.canUndo, false)

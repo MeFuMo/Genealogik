@@ -48,6 +48,14 @@ async function exportData() {
     <div class="presets">
       <button v-for="(palette, key) in palettes" :key="key" :data-palette="key" @click="applyPalette(key)">{{ t(palette.label) }}</button>
     </div>
+    <h3>{{ t('Colores de las comparaciones activas') }}</h3>
+    <p v-if="!store.comparisons.length">{{ t('Activa ascendientes o descendientes en una tarjeta para comparar ramas.') }}</p>
+    <div class="color-fields">
+      <label v-for="entry in store.comparisons" :key="entry.personId">
+        <span><span v-if="colorBlindMode">{{ entry.code }} · </span>{{ store.personById(entry.personId)?.data.name || t('Sin nombre') }}</span>
+        <input type="color" :value="entry.color" :name="'comparison-' + entry.code" @input="store.setComparisonColor(entry.personId, $event.target.value)" />
+      </label>
+    </div>
     <p>{{ t('Para distinguir los vínculos también se conservan los tipos de línea. La persona seleccionada tiene un contorno doble.') }}</p>
     <div class="color-fields">
       <label v-for="(label, key) in colorFields" :key="key">

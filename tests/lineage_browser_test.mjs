@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
-import { readFileSync, mkdtempSync, rmSync, mkdirSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve, join, relative, isAbsolute } from 'node:path'
 import { createServer as createViteServer } from '../web/node_modules/vite/dist/node/index.js'
@@ -144,44 +144,53 @@ try {
     const point = await evaluate(`(() => {const r=document.querySelector('.vue-flow__node[data-id="${id}"] .head').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+12}})()`)
     await send('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 })
     await send('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 })
-    await until(() => evaluate(`document.querySelector('.lineage-root')?.dataset.id === '${id}' || document.querySelector('.lineage-hint')?.textContent === '${id}'`))
+    await until(() => evaluate(`document.querySelector('.vue-flow__node[data-id="${id}"]').classList.contains('selected')`))
   }
   const highlighted = () => evaluate(`[...document.querySelectorAll('.vue-flow__node.lineage-relative')].map(n=>n.dataset.id).sort()`)
-  const toggle = async index => { await evaluate(`document.querySelectorAll('.lineage-toolbar button')[${index}].click()`); await sleep(50) }
-  assert.equal(await evaluate(`document.querySelectorAll('.lineage-toolbar button').length`), 2)
-  await select('root')
-  await toggle(0)
+  const toggle = async (id, direction) => {
+    await evaluate(`document.querySelector('.vue-flow__node[data-id="${id}"] button[data-direction="${direction}"]').click()`)
+    await sleep(50)
+  }
+  assert.equal(await evaluate(`document.querySelectorAll('.lineage-toggles button').length`), 10)
+  await toggle('root', 'ancestors')
   assert.deepEqual(await highlighted(), ['father', 'mother', 'parents', 'root'])
-  await toggle(1)
+  await toggle('root', 'descendants')
   assert.deepEqual(await highlighted(), ['child', 'family', 'father', 'mother', 'parents', 'root'])
-  assert.deepEqual(await evaluate(`[...document.querySelectorAll('.lineage-toolbar button')].map(b=>b.getAttribute('aria-pressed'))`), ['true', 'true'])
-  await toggle(0)
-  assert.deepEqual(await highlighted(), ['child', 'family', 'root'])
   await select('child')
-  assert.deepEqual(await highlighted(), ['child'])
-  await toggle(0)
-  assert.deepEqual(await highlighted(), ['child', 'family', 'father', 'mother', 'parents', 'root'])
-  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__node[data-id="sibling"]')).opacity`), '0.18')
+  assert.deepEqual(await highlighted(), ['child', 'family', 'father', 'mother', 'parents', 'root'], 'Selection does not replace comparisons')
+  await toggle('root', 'descendants')
+  await toggle('sibling', 'ancestors')
+  assert.deepEqual(await highlighted(), ['father', 'mother', 'parents', 'root', 'sibling'])
+  assert.equal(await evaluate(`document.querySelectorAll('.vue-flow__node[data-id="father"] .comparison-stripe span').length`), 2)
+  assert.equal(await evaluate(`document.querySelectorAll('.comparison-badges').length`), 0, 'Badges are hidden outside color-blind mode')
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__node[data-id="child"]')).opacity`), '0.18')
+  assert.ok(await evaluate(`document.querySelector('.vue-flow__edge[data-id="parents-father"] .vue-flow__edge-path')?.style.getPropertyValue('--comparison-stroke') || document.querySelector('.vue-flow__edge[data-id="father-parents"] .vue-flow__edge-path')?.style.getPropertyValue('--comparison-stroke')`))
   await evaluate(`document.querySelector('.appearance-open').click()`)
   assert.equal(await evaluate(`document.querySelector('.appearance-dialog').open`), true)
+  await evaluate(`document.querySelector('input[name="colorBlindMode"]').click()`)
+  assert.equal(await evaluate(`localStorage.getItem('genealogik.colorBlindMode')`), 'true')
+  assert.equal(await evaluate(`document.querySelector('.vue-flow__node[data-id="father"] .comparison-badges').textContent`), 'A · B')
   if (vite) {
-    await evaluate(`document.querySelector('input[name="colorBlindMode"]').click()`)
-    assert.equal(await evaluate(`localStorage.getItem('genealogik.colorBlindMode')`), 'true')
     await evaluate(`document.querySelector('.export-data').click()`)
     await until(() => readdirSync(downloads).includes('genealogik-data.zip'))
     assert.equal(readFileSync(join(downloads, 'genealogik-data.zip')).subarray(0, 2).toString(), 'PK')
   }
-  await evaluate(`document.querySelector('[data-palette="blueOrange"]').click()`)
-  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.lineage-path .vue-flow__edge-path')).stroke`), 'rgb(0, 90, 156)')
+  await evaluate(`(() => {const input=document.querySelector('input[name="comparison-A"]');input.value='#8b0000';input.dispatchEvent(new Event('input',{bubbles:true}))})()`)
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.vue-flow__node[data-id="father"] .comparison-stripe span')).backgroundColor`), 'rgb(139, 0, 0)')
   assert.equal(await evaluate(`getComputedStyle(document.querySelector('.lineage-root .pcard')).outlineStyle`), 'double')
-  await evaluate(`(() => { const input=document.querySelector('input[name="highlight"]');input.value='#8b0000';input.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('.appearance-dialog .done').click() })()`)
-  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.lineage-path .vue-flow__edge-path')).stroke`), 'rgb(139, 0, 0)')
+  await evaluate(`(() => {const input=document.querySelector('input[name="highlight"]');input.value='#8b0000';input.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('.appearance-dialog .done').click()})()`)
   assert.equal(await evaluate(`JSON.parse(localStorage.getItem('genealogik.colors')).highlight`), '#8b0000')
-  await toggle(0)
-  await toggle(1)
+  if (process.argv.includes('--screenshot')) {
+    await evaluate(`document.querySelector('.drawer .close')?.click()`)
+    await sleep(300)
+    const screenshot = await send('Page.captureScreenshot', { format: 'png' })
+    const output = fileURLToPath(new URL('../server/build/comparison-preview.png', import.meta.url))
+    writeFileSync(output, Buffer.from(screenshot.result.data, 'base64'))
+  }
+  await evaluate(`document.querySelector('.comparison-legend > button').click()`)
   assert.deepEqual(await highlighted(), [])
   await sleep(900)
-  assert.equal(writes, initialWrites, 'Selection/highlighting must not save the fixture')
+  assert.equal(writes, initialWrites, 'Comparison settings must not save the tree')
   await send('Page.reload')
   await until(() => evaluate(`document.querySelectorAll('.vue-flow__node').length === 7`))
   assert.equal(await evaluate(`getComputedStyle(document.documentElement).getPropertyValue('--color-highlight').trim()`), '#8b0000')
@@ -234,7 +243,7 @@ try {
     await until(() => evaluate(`!document.querySelector('.union-toolbar select')`))
   }
   assert.deepEqual(await evaluate('window.__errors'), [])
-  console.log('Chrome: two independent buttons, all toggle combinations, person changes, dimming, no writes and no JS errors: OK')
+  console.log('Chrome: per-card comparisons, shared color stripes, optional badges, preferences and no graph writes: OK')
   console.log('Chrome: left-button background pan, grabbing cursor and Shift-drag selection: OK')
 } finally {
   ws?.close()

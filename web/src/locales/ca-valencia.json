@@ -157,5 +157,10 @@
   "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Exporta tota la carpeta data: arbres, fotos, documents i paperera.",
   "Preparando ZIP…": "Preparant ZIP…",
   "Exportar data en ZIP": "Exportar data en ZIP",
-  "No se pudo exportar la copia.": "No s’ha pogut exportar la còpia."
+  "No se pudo exportar la copia.": "No s’ha pogut exportar la còpia.",
+  "Comparación de ramas": "Comparació de branques",
+  "Quitar comparaciones": "Llevar comparacions",
+  "Quitar comparación de {name}": "Llevar comparació de {name}",
+  "Colores de las comparaciones activas": "Colors de les comparacions actives",
+  "Activa ascendientes o descendientes en una tarjeta para comparar ramas.": "Activa ascendents o descendents en una targeta per a comparar branques."
 }

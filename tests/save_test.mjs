@@ -1,3 +1,4 @@
+import { useLineageComparison } from '../web/src/composables/useLineageComparison.js'
 import { useWorkspaces } from '../web/src/composables/useWorkspaces.js'
 import { usePersonMedia } from '../web/src/composables/usePersonMedia.js'
 import { useGraphActions } from '../web/src/composables/useGraphActions.js'
@@ -21,9 +22,9 @@ const api = {
     if (release) await new Promise(resolve => { release = resolve })
   },
 }
-const makeStore = new Function('ref', 'watch', 'nextTick', 'defineStore', 'api', 'UNION_KINDS', 'DESCENT_KINDS', 'GENDERS', 'parseFecha', 't', 'computed', 'useGraphHistory', 'useGraphAutosave', 'useGraphActions', 'usePersonMedia', 'useWorkspaces', source + '\nreturn useGenealogy')
+const makeStore = new Function('ref', 'watch', 'nextTick', 'defineStore', 'api', 'UNION_KINDS', 'DESCENT_KINDS', 'GENDERS', 'parseFecha', 't', 'computed', 'useGraphHistory', 'useGraphAutosave', 'useGraphActions', 'usePersonMedia', 'useWorkspaces', 'useLineageComparison', source + '\nreturn useGenealogy')
 setActivePinia(createPinia())
-const store = makeStore(ref, watch, nextTick, defineStore, api, {}, {}, {}, x => x, x => x, computed, useGraphHistory, useGraphAutosave, useGraphActions, usePersonMedia, useWorkspaces)()
+const store = makeStore(ref, watch, nextTick, defineStore, api, {}, {}, {}, x => x, x => x, computed, useGraphHistory, useGraphAutosave, useGraphActions, usePersonMedia, useWorkspaces, useLineageComparison)()
 store.workspaces = [{ slug: 'a', name: 'A' }, { slug: 'b', name: 'B' }]
 await store.load('a')
 store.nodes.push({ id: 'p', type: 'person', position: { x: 0, y: 0 }, data: { name: 'Ana' } })

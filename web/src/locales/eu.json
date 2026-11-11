@@ -157,5 +157,10 @@
   "Exporta toda la carpeta data: árboles, fotos, documentos y papelera.": "Esportatu data karpeta osoa: zuhaitzak, argazkiak, dokumentuak eta zakarrontzia.",
   "Preparando ZIP…": "ZIP prestatzen…",
   "Exportar data en ZIP": "Esportatu data ZIP gisa",
-  "No se pudo exportar la copia.": "Ezin izan da babeskopia esportatu."
+  "No se pudo exportar la copia.": "Ezin izan da babeskopia esportatu.",
+  "Comparación de ramas": "Adarren konparazioa",
+  "Quitar comparaciones": "Kendu konparazioak",
+  "Quitar comparación de {name}": "Kendu {name} pertsonaren konparazioa",
+  "Colores de las comparaciones activas": "Konparazio aktiboen koloreak",
+  "Activa ascendientes o descendientes en una tarjeta para comparar ramas.": "Aktibatu arbasoak edo ondorengoak txartel batean adarrak konparatzeko."
 }

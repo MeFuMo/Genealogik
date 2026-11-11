@@ -1,4 +1,5 @@
 import { useWorkspaces } from '../composables/useWorkspaces'
+import { useLineageComparison } from '../composables/useLineageComparison'
 import { usePersonMedia } from '../composables/usePersonMedia'
 import { useGraphActions } from '../composables/useGraphActions'
 import { useGraphAutosave } from '../composables/useGraphAutosave'
@@ -43,6 +44,7 @@ export const useGenealogy = defineStore('genealogy', () => {
 
   const drawerPersonId = ref(null)
   const lightbox = ref(null)
+  const comparison = useLineageComparison({ nodes, edges, current })
 
   // ---------- helpers de grafo ----------
   const nodeById = (id) => nodes.value.find((n) => n.id === id)
@@ -160,6 +162,7 @@ export const useGenealogy = defineStore('genealogy', () => {
   })
 
   return {
+    ...comparison,
     workspaces,
     current,
     nodes,
