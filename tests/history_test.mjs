@@ -1,3 +1,4 @@
+import { useGraphHistory } from '../web/src/composables/useGraphHistory.js'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { computed, ref, watch, nextTick } from '../web/node_modules/vue/index.mjs'
@@ -13,10 +14,10 @@ const api = {
   putGraph: async (slug, graph) => graphs.set(slug, structuredClone(graph)),
   deleteMedia: async () => { deletedFiles++ },
 }
-const createStore = new Function('ref', 'watch', 'nextTick', 'defineStore', 'api', 'UNION_KINDS', 'DESCENT_KINDS', 'GENDERS', 'parseFecha', 't', 'computed', source + '\nreturn useGenealogy')
+const createStore = new Function('ref', 'watch', 'nextTick', 'defineStore', 'api', 'UNION_KINDS', 'DESCENT_KINDS', 'GENDERS', 'parseFecha', 't', 'computed', 'useGraphHistory', source + '\nreturn useGenealogy')
 setActivePinia(createPinia())
 const store = createStore(ref, watch, nextTick, defineStore, api,
-  { marriage: { color: 'blue' }, other: { color: 'grey' } }, { bio: { color: 'black' } }, {}, x => x ?? '', x => x, computed)()
+  { marriage: { color: 'blue' }, other: { color: 'grey' } }, { bio: { color: 'black' } }, {}, x => x ?? '', x => x, computed, useGraphHistory)()
 store.workspaces = [{ slug: 'a', name: 'a' }, { slug: 'b', name: 'b' }]
 await store.load('a')
 assert.equal(store.canUndo, false)

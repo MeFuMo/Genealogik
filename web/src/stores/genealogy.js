@@ -1,3 +1,4 @@
+import { useGraphHistory } from '../composables/useGraphHistory'
 import { t } from '../i18n'
 import { computed, nextTick, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
@@ -110,57 +111,25 @@ export const useGenealogy = defineStore('genealogy', () => {
 
   const wsName = () => workspaces.value.find((w) => w.slug === current.value)?.name || ''
 
-  // Historial del contenido persistente: selección, zoom y estilos no crean pasos.
-  const past = ref([])
-  const future = ref([])
-  const pendingHistory = ref(false)
-  const restoringHistory = ref(false)
-  const historyDepth = ref(0)
-  let historyCurrent = ''
-  let historyTimer = null
-  const canUndo = computed(() => !switching.value && !restoringHistory.value && !historyDepth.value &&
-    (past.value.length > 0 || pendingHistory.value))
-  const canRedo = computed(() => !switching.value && !restoringHistory.value && !historyDepth.value &&
-    !pendingHistory.value && future.value.length > 0)
+  let timer = null
+  let revision = 0
+  let loading = false
+  let inFlight = null
 
-  function resetHistory() {
-    clearTimeout(historyTimer)
-    past.value = []
-    future.value = []
-    pendingHistory.value = false
-    historyCurrent = JSON.stringify(snapshot())
-  }
-
-  function commitHistory() {
-    clearTimeout(historyTimer)
-    if (!current.value || loading || restoringHistory.value || historyDepth.value) return
-    const state = JSON.stringify(snapshot())
-    if (historyCurrent && state !== historyCurrent) {
-      past.value.push(historyCurrent)
-      if (past.value.length > 100) past.value.shift()
-      future.value = []
-    }
-    historyCurrent = state
-    pendingHistory.value = false
-  }
-
-  function beginHistoryChange() {
-    if (!historyDepth.value) commitHistory()
-    historyDepth.value++
-  }
-
-  function endHistoryChange() {
-    historyDepth.value = Math.max(0, historyDepth.value - 1)
-    if (!historyDepth.value) commitHistory()
-  }
-
-  async function restoreHistory(state) {
-    restoringHistory.value = true
-    clearTimeout(timer)
-    revision++
-    dirty.value = true
-    try {
-      const graph = JSON.parse(state)
+  const {
+    canUndo, canRedo, restoring: restoringHistory, depth: historyDepth,
+    reset: resetHistory, commit: commitHistory,
+    beginChange: beginHistoryChange, endChange: endHistoryChange, undo, redo,
+  } = useGraphHistory({
+    snapshot, current, switching,
+    isLoading: () => loading,
+    beforeRestore() {
+      clearTimeout(timer)
+      revision++
+      dirty.value = true
+    },
+    afterRestore: markDirty,
+    async applyGraph(graph) {
       // Vue Flow debe medir los nodos restaurados antes de reponer sus cables.
       edges.value = []
       nodes.value = graph.nodes
@@ -170,34 +139,8 @@ export const useGenealogy = defineStore('genealogy', () => {
       refreshAllStyles()
       if (!personById(drawerPersonId.value)) drawerPersonId.value = null
       lightbox.value = null
-      historyCurrent = state
-      pendingHistory.value = false
-    } finally {
-      restoringHistory.value = false
-      markDirty()
-    }
-  }
-
-  async function undo() {
-    if (!canUndo.value) return
-    commitHistory()
-    const state = past.value.pop()
-    if (!state) return
-    future.value.push(historyCurrent)
-    await restoreHistory(state)
-  }
-
-  async function redo() {
-    if (!canRedo.value) return
-    const state = future.value.pop()
-    past.value.push(historyCurrent)
-    await restoreHistory(state)
-  }
-
-  let timer = null
-  let revision = 0
-  let loading = false
-  let inFlight = null
+    },
+  })
 
   function markDirty() {
     revision++
@@ -205,14 +148,6 @@ export const useGenealogy = defineStore('genealogy', () => {
     clearTimeout(timer)
     timer = setTimeout(() => save().catch(() => {}), 700)
   }
-
-  watch(() => JSON.stringify(snapshot()), (state) => {
-    if (!current.value || loading || restoringHistory.value || historyDepth.value) return
-    pendingHistory.value = state !== historyCurrent
-    if (pendingHistory.value) future.value = []
-    clearTimeout(historyTimer)
-    historyTimer = setTimeout(commitHistory, 500)
-  }, { flush: 'sync' })
 
   async function save() {
     clearTimeout(timer)
