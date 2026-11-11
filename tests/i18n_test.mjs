@@ -24,6 +24,12 @@ try {
   const bar = (await server.ssrLoadModule('/src/components/WorkspaceBar.vue')).default
   const drawer = (await server.ssrLoadModule('/src/components/EditorDrawer.vue')).default
   const help = (await server.ssrLoadModule('/src/components/HelpMenu.vue')).default
+  const helpSource = readFileSync(new URL('../web/src/components/HelpMenu.vue', import.meta.url), 'utf8')
+  const helpKeys = [...helpSource.matchAll(/\['([^']+)', '([^']+)'\]/g)].flatMap(match => [match[1], match[2]])
+  helpKeys.push(...[...helpSource.matchAll(/title: '([^']+)'/g)].map(match => match[1]))
+  for (const [code, catalogue] of Object.entries(messages)) {
+    for (const key of helpKeys) assert.ok(Object.hasOwn(catalogue, key), `${code}: missing help message ${key}`)
+  }
   const languageSwitcher = (await server.ssrLoadModule('/src/components/LanguageSwitcher.vue')).default
   const { useGenealogy } = await server.ssrLoadModule('/src/stores/genealogy.js')
   const pinia = createPinia()
@@ -41,7 +47,7 @@ try {
   assert.match(spanishSwitcher, /lang="es" aria-current="true"/)
   assert.match(spanishSwitcher, /data-blue-stripe="true"/)
   const spanishHelp = await render(help)
-  assert.equal((spanishHelp.match(/<strong\b/g) || []).length, 15)
+  assert.equal((spanishHelp.match(/<strong\b/g) || []).length, 25)
   assert.match(spanishHelp, /aria-label="Ayuda"/)
   assert.match(spanishHelp, /Pulsa Supr \(Del en inglés\)/)
   setLocale('en')
@@ -52,7 +58,7 @@ try {
   assert.match(await render(bar), /Language/)
   assert.match(await render(languageSwitcher), /lang="en" aria-current="true"/)
   const englishHelp = await render(help)
-  assert.equal((englishHelp.match(/<strong\b/g) || []).length, 15)
+  assert.equal((englishHelp.match(/<strong\b/g) || []).length, 25)
   assert.match(englishHelp, /Double-click the canvas/)
   assert.match(englishHelp, /Hold Shift/)
   assert.match(englishHelp, /View mode/)
@@ -81,7 +87,12 @@ try {
     setLocale(language.code)
     assert.equal(document.documentElement.lang, language.code)
     assert.equal(storage.get('genealogik.language'), language.code)
-    assert.equal((await render(help)).match(/<strong\b/g).length, 15)
+    const translatedHelp = await render(help)
+    assert.equal(translatedHelp.match(/<strong\b/g).length, 25)
+    assert.equal(translatedHelp.match(/<h3\b/g).length, 6)
+    for (const title of ['Buscar personas', 'Comparación de ramas', 'Preferencias', 'Copia de seguridad']) {
+      assert.ok(translatedHelp.includes(messages[language.code][title]), `${language.code}: ${title}`)
+    }
     assert.equal(t('Matrimonio'), messages[language.code].Matrimonio)
   }
   assert.equal(resolveLocale('ca-ES-valencia'), 'ca-valencia')

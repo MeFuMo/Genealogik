@@ -121,6 +121,11 @@ try {
       await until(() => evaluate(`document.documentElement.lang === '${code}'`))
       assert.equal(await evaluate(`document.querySelector('.appearance-open').textContent`), label)
       assert.equal(await evaluate(`document.querySelector('.language-switcher').open`), false)
+      await evaluate(`document.querySelector('.help-menu summary').click()`)
+      assert.equal(await evaluate(`document.querySelector('.help-menu').open`), true)
+      assert.equal(await evaluate(`document.querySelectorAll('.help-panel h3').length`), 6)
+      assert.equal(await evaluate(`document.querySelectorAll('.help-panel li').length`), 23)
+      await evaluate(`document.querySelector('.help-menu summary').click()`)
     }
     assert.equal(await evaluate(`!!document.querySelector('[data-blue-stripe="true"]')`), true)
     await evaluate(`document.querySelector('.language-switcher button[lang="es"]').click()`)

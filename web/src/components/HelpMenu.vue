@@ -15,10 +15,30 @@ const editingSteps = [
   ['Mantén pulsado Mayúsculas', 'y haz clic y arrastra el ratón para selección múltiple.'],
   ['Mantén pulsado Control (Ctrl) y haz clic', 'para seleccionar varias tarjetas y elementos.'],
   ['Pulsa Supr (Del en inglés)', 'para eliminar lo que tengas seleccionado.'],
+  ['Usa Deshacer y Rehacer', 'o Ctrl+Z y Ctrl+Y para recuperar o repetir cambios durante la sesión.'],
 ]
 const consultationSteps = [
   ['Haz clic y arrastra en el lienzo o en el minimapa inferior', 'para desplazarte por él.'],
   ['Botón ▾ en una tarjeta', 'expande miniaturas, documentos y notas.'],
+  ['Usa +, − y Ajustar vista', 'para cambiar el zoom y ver todo el árbol. El marco del minimapa indica el área visible.'],
+]
+const commonSections = [
+  { title: 'Buscar personas', steps: [
+    ['Pulsa Buscar personas', 'para buscar por nombre, apodo u oficio solo en el árbol abierto, sin distinguir mayúsculas ni tildes.'],
+    ['Pulsa una coincidencia', 'para centrar su tarjeta. La lista permanece abierta para revisar otros resultados; ciérrala cuando encuentres a la persona.'],
+  ] },
+  { title: 'Comparación de ramas', steps: [
+    ['Activa ↑ o ↓ en cada tarjeta', 'para mostrar sus ascendientes o descendientes. Puedes activar ambos y comparar varias personas, cada una con su color.'],
+    ['Consulta las franjas de colores', 'para distinguir las ramas compartidas: los antepasados comunes y sus ascendientes conservan los colores de todas las ramas que pasan por ellos.'],
+    ['Pulsa Quitar comparaciones', 'para apagar todos los recorridos, o desactiva los botones de cada tarjeta por separado. La comparación no cambia al seleccionar otra persona.'],
+  ] },
+  { title: 'Preferencias', steps: [
+    ['Abre Preferencias', 'para elegir una paleta y ajustar los colores. Los distintivos A, B… solo aparecen al activar el modo daltónico.'],
+    ['Cambia los colores de las comparaciones activas', 'para asignar un color a cada persona comparada. Estos ajustes no modifican los datos del árbol.'],
+  ] },
+  { title: 'Copia de seguridad', steps: [
+    ['Pulsa Exportar data en ZIP en Preferencias', 'para guardar los cambios pendientes y descargar toda la carpeta data, incluidos árboles, fotos, documentos, copias anteriores y papelera.'],
+  ] },
 ]
 
 function close() {
@@ -41,6 +61,11 @@ function close() {
       <ul>
         <li v-for="[action, description] in consultationSteps" :key="action"><strong>{{ t(action) }}</strong> {{ t(description) }}</li>
       </ul>
+      <p>{{ t('Las siguientes herramientas están disponibles en ambos modos.') }}</p>
+      <template v-for="section in commonSections" :key="section.title">
+        <h3>{{ t(section.title) }}</h3>
+        <ul><li v-for="[action, description] in section.steps" :key="action"><strong>{{ t(action) }}</strong> {{ t(description) }}</li></ul>
+      </template>
     </section>
   </details>
 </template>
