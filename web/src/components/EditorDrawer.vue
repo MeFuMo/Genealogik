@@ -31,7 +31,7 @@ const knownFolders = computed(() => {
 
 <template>
   <transition name="drawer">
-    <aside v-if="person" class="drawer">
+    <aside v-if="person && store.editing" class="drawer" :inert="!store.editing || undefined">
       <header>
         <h2>{{ t("Editar persona") }}</h2>
         <button class="close" @click="store.drawerPersonId = null">✕</button>

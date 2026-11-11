@@ -127,5 +127,18 @@
   "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Egin klik emaitza batean hura aurkitzeko. Itxi panel hau pertsona aurkitzen duzunean.",
   "Bloquear movimiento, conexiones y selección": "Blokeatu mugimendua, konexioak eta hautaketa",
   "Desbloquear movimiento, conexiones y selección": "Desblokeatu mugimendua, konexioak eta hautaketa",
-  "Minimapa: el marco indica el área visible": "Minimapa: markoak ikusgai dagoen eremua adierazten du"
+  "Minimapa: el marco indica el área visible": "Minimapa: markoak ikusgai dagoen eremua adierazten du",
+  "Modo edición": "Edizio-modua",
+  "Modo consulta": "Kontsulta-modua",
+  "Cambiar a modo consulta": "Aldatu kontsulta-modura",
+  "Cambiar a modo edición": "Aldatu edizio-modura",
+  "Cambia de modo con el candado o el indicador inferior.": "Aldatu modua giltzarrapoarekin edo beheko adierazlearekin.",
+  "Haz clic en la relación de descendencia": "Egin klik ondorengotza-loturan",
+  "Mantén pulsado Mayúsculas": "Eduki Maius sakatuta",
+  "y haz clic y arrastra el ratón para selección múltiple.": "eta egin klik eta arrastatu sagua hainbat elementu hautatzeko.",
+  "Mantén pulsado Control (Ctrl) y haz clic": "Eduki Kontrol (Ctrl) sakatuta eta egin klik",
+  "para seleccionar varias tarjetas y elementos.": "hainbat txartel eta elementu hautatzeko.",
+  "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Egin klik eta arrastatu oihalean edo beheko minimapan",
+  "Botón ▾ en una tarjeta": "Txartel bateko ▾ botoiak",
+  "expande miniaturas, documentos y notas.": "koadro txikiak, dokumentuak eta oharrak zabaltzen ditu."
 }

@@ -19,6 +19,7 @@ const divorceDate = computed(() => union.value?.data.kind === 'marriage'
   ? formatFecha(union.value?.data.divorceDate || '') : '')
 
 function onDblClick() {
+  if (!store.editing) return
   const keys = Object.keys(UNION_KINDS)
   const next = keys[(keys.indexOf(union.value.data.kind) + 1) % keys.length]
   store.updateUnionKind(props.id, next)
@@ -31,7 +32,7 @@ function onDblClick() {
     v-if="union"
     class="unode"
     :style="{ borderColor: kind.color, color: kind.color }"
-    :title="`${kind.label}${date ? ' · ' + date : ''}${divorceDate ? ' · ' + t('Divorcio') + ': ' + divorceDate : ''} — ${t('doble clic para cambiar')}`"
+    :title="`${kind.label}${date ? ' · ' + date : ''}${divorceDate ? ' · ' + t('Divorcio') + ': ' + divorceDate : ''}${store.editing ? ' — ' + t('doble clic para cambiar') : ''}`"
     @dblclick.stop="onDblClick"
   >
     <Handle id="sl" type="target" :position="Position.Left" class="h" />

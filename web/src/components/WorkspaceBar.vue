@@ -62,10 +62,10 @@ async function remove() {
       <select :value="store.current" :disabled="store.switching" @change="changeWorkspace">
         <option v-for="w in store.workspaces" :key="w.slug" :value="w.slug">{{ w.name }}</option>
       </select>
-      <button class="ghost" :title="t('Nuevo espacio')" @click="creating = !creating">＋</button>
-      <button class="ghost danger" :title="t('Mover este espacio a la papelera')" @click="remove">🗑</button>
+      <button class="ghost" :disabled="!store.editing" :title="t('Nuevo espacio')" @click="creating = !creating">＋</button>
+      <button class="ghost danger" :disabled="!store.editing" :title="t('Mover este espacio a la papelera')" @click="remove">🗑</button>
 
-      <form v-if="creating" class="new-ws" @submit.prevent="create">
+      <form v-if="creating && store.editing" class="new-ws" @submit.prevent="create">
         <input v-model="newName" :placeholder="t('Apellido × Apellido')" autofocus />
         <button type="submit">{{ t("Crear") }}</button>
       </form>

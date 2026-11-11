@@ -1,5 +1,5 @@
 /** Carga y gestión de árboles, coordinadas con guardado e historial. */
-export function useWorkspaces({ state, history, persistence, api, freshPerson, parseFecha, refreshAllStyles, t }) {
+export function useWorkspaces({ state, history, persistence, api, freshPerson, parseFecha, refreshAllStyles, t, canEdit = () => true }) {
   const { workspaces, current, nodes, edges, switching, loading, drawerPersonId, lightbox } = state
   const { restoring: restoringHistory, depth: historyDepth, reset: resetHistory } = history
   const { flush, markSaved } = persistence
@@ -63,6 +63,7 @@ export function useWorkspaces({ state, history, persistence, api, freshPerson, p
   }
 
   async function createWorkspace(name) {
+    if (!canEdit()) return
     await flush()
     const ws = await api.createWorkspace(name)
     workspaces.value.push(ws)
@@ -70,6 +71,7 @@ export function useWorkspaces({ state, history, persistence, api, freshPerson, p
   }
 
   async function deleteWorkspace(slug) {
+    if (!canEdit()) return
     await flush()
     await api.deleteWorkspace(slug)
     const wasCurrent = current.value === slug

@@ -11,7 +11,7 @@ const dist = fileURLToPath(new URL('../web/dist/', import.meta.url))
 const tempRoot = fileURLToPath(new URL('./', import.meta.url))
 const profile = mkdtempSync(join(tempRoot, '.lineage-chrome-'))
 const person = (id, x, y) => ({ id, type: 'person', position: { x, y }, data: {
-  name: id, subtitle: '', oficio: ['root', 'sibling'].includes(id) ? 'Labrador' : '', gender: 'x', notes: '', images: [], docs: [],
+  name: id, subtitle: '', oficio: ['root', 'sibling'].includes(id) ? 'Labrador' : '', gender: 'x', notes: id === 'root' ? 'Fixture note' : '', images: [], docs: [],
   birth: { date: '', doubtful: false }, death: { date: '', doubtful: false },
 } })
 const union = (id, x, y) => ({ id, type: 'union', position: { x, y }, data: { kind: 'marriage', date: '', divorceDate: '' } })
@@ -84,12 +84,27 @@ try {
   await sleep(1000)
   const initialWrites = writes
   if (vite) {
-    assert.equal(await evaluate(`document.querySelector('.vue-flow__controls-interactive').title`), 'Bloquear movimiento, conexiones y selección')
+    assert.equal(await evaluate(`document.querySelector('.workspace-mode strong').textContent`), 'Modo edición')
+    assert.equal(await evaluate(`document.querySelector('.vue-flow__controls-interactive').title`), 'Cambiar a modo consulta')
+    await select('root')
+    assert.equal(await evaluate(`!!document.querySelector('.drawer')`), true, 'Clicking a person opens its editor in edit mode')
     await evaluate(`document.querySelector('.vue-flow__controls-interactive').click()`)
     await until(() => evaluate(`document.querySelector('.vue-flow__controls-interactive').getAttribute('aria-pressed') === 'true'`))
     assert.equal(await evaluate(`document.querySelector('.vue-flow__node[data-id="root"]').classList.contains('draggable')`), false)
-    assert.equal(await evaluate(`document.querySelector('.vue-flow__controls-interactive').title`), 'Desbloquear movimiento, conexiones y selección')
-    await evaluate(`document.querySelector('.vue-flow__controls-interactive').click()`)
+    assert.equal(await evaluate(`document.querySelector('.vue-flow__controls-interactive').title`), 'Cambiar a modo edición')
+    assert.equal(await evaluate(`document.querySelector('.workspace-mode strong').textContent`), 'Modo consulta')
+    await until(() => evaluate(`!document.querySelector('.drawer')`))
+    await evaluate(`document.querySelector('.vue-flow__pane').dispatchEvent(new MouseEvent('dblclick',{bubbles:true,clientX:300,clientY:300}))`)
+    await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Delete', code: 'Delete', windowsVirtualKeyCode: 46 })
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Delete', code: 'Delete', windowsVirtualKeyCode: 46 })
+    assert.equal(await evaluate(`document.querySelectorAll('.vue-flow__node').length`), 7, 'View mode prevents creation and deletion')
+    const relationBefore = await evaluate(`document.querySelector('.unode').title`)
+    await evaluate(`document.querySelector('.unode').dispatchEvent(new MouseEvent('dblclick',{bubbles:true}))`)
+    assert.equal(await evaluate(`document.querySelector('.unode').title`), relationBefore, 'View mode prevents cycling relationship types')
+    await evaluate(`document.querySelector('.vue-flow__node[data-id="root"] .expand').click()`)
+    assert.equal(await evaluate(`document.querySelector('.vue-flow__node[data-id="root"] .notes').textContent`), 'Fixture note')
+    assert.equal(await evaluate(`!!document.querySelector('.vue-flow__node[data-id="root"] .edit')`), false)
+    await evaluate(`document.querySelector('.workspace-mode button').click()`)
     await until(() => evaluate(`document.querySelector('.vue-flow__node[data-id="root"]').classList.contains('draggable')`))
     assert.equal(await evaluate(`document.querySelectorAll('.language-switcher li').length`), 8)
     const colorsLabels = { es: 'Colores', en: 'Colors', 'ca-valencia': 'Colors', gl: 'Cores', eu: 'Koloreak', fr: 'Couleurs', it: 'Colori', de: 'Farben' }

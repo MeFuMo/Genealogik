@@ -1,7 +1,8 @@
 /** Adjuntos y apertura de medios de una persona; conserva archivos para deshacer. */
-export function usePersonMedia({ current, personById, lightbox, commitHistory, uploadFile, t }) {
+export function usePersonMedia({ current, personById, lightbox, commitHistory, uploadFile, t, canEdit = () => true }) {
   // ---------- medios ----------
   async function uploadMedia(personId, files, slot, folder = '') {
+    if (!canEdit()) return
     const slug = current.value
     const person = personById(personId)
     if (!person) return
@@ -14,7 +15,7 @@ export function usePersonMedia({ current, personById, lightbox, commitHistory, u
           return
         }
         const activePerson = personById(personId)
-        if (activePerson) {
+        if (activePerson && canEdit()) {
           commitHistory()
           activePerson.data[slot].push(path)
         }
@@ -25,6 +26,7 @@ export function usePersonMedia({ current, personById, lightbox, commitHistory, u
   }
 
   async function removeMedia(personId, path, slot) {
+    if (!canEdit()) return
     const person = personById(personId)
     if (!person) return
     commitHistory()

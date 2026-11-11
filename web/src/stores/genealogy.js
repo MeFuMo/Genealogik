@@ -39,6 +39,7 @@ export const useGenealogy = defineStore('genealogy', () => {
   const nodes = ref([])
   const edges = ref([])
   const switching = ref(false)
+  const editing = ref(true)
 
   const drawerPersonId = ref(null)
   const lightbox = ref(null)
@@ -120,6 +121,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     beginChange: beginHistoryChange, endChange: endHistoryChange, undo, redo,
   } = useGraphHistory({
     snapshot, current, switching,
+    canEdit: () => editing.value,
     isLoading: () => loading.value,
     beforeRestore,
     afterRestore: markDirty,
@@ -141,6 +143,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     history: { restoring: restoringHistory, depth: historyDepth, reset: resetHistory },
     persistence: { flush, markSaved },
     api, freshPerson, parseFecha, refreshAllStyles, t,
+    canEdit: () => editing.value,
   })
 
   const { addPerson, connectSpouses, createSoloUnion, attachSpouse, addChild,
@@ -148,10 +151,12 @@ export const useGenealogy = defineStore('genealogy', () => {
     nodes, edges, drawerPersonId, freshPerson, frames, cardWidth: CARD_W,
     history: { commit: commitHistory, begin: beginHistoryChange, end: endHistoryChange },
     styles: { spouse: styleSpouseEdge, descent: refreshEdgeStyle, refresh: refreshAllStyles },
+    canEdit: () => editing.value,
   })
 
   const { uploadMedia, removeMedia, openImages, openDoc } = usePersonMedia({
     current, personById, lightbox, commitHistory, uploadFile: api.uploadMedia, t,
+    canEdit: () => editing.value,
   })
 
   return {
@@ -164,9 +169,11 @@ export const useGenealogy = defineStore('genealogy', () => {
     saveError,
     dirty,
     switching,
+    editing,
     canUndo,
     canRedo,
     restoringHistory,
+    graphBusy: historyDepth,
     undo,
     redo,
     beginHistoryChange,

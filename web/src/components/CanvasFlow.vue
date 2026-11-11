@@ -1,6 +1,6 @@
 <script setup>
 import { t } from "../i18n"
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useLineageHighlight } from '../composables/useLineageHighlight'
 import LineageToolbar from './LineageToolbar.vue'
 import PersonSearch from './PersonSearch.vue'
@@ -17,7 +17,11 @@ import UnionNode from './UnionNode.vue'
 import FechaParcial from './FechaParcial.vue'
 
 const store = useGenealogy()
-const { screenToFlowCoordinate, getSelectedNodes, getSelectedEdges, fitView, findNode, setCenter } = useVueFlow()
+const { screenToFlowCoordinate, getSelectedNodes, getSelectedEdges, fitView, findNode, setCenter, setInteractive } = useVueFlow()
+watch(() => store.editing, editing => {
+  setInteractive(editing)
+  if (!editing) store.drawerPersonId = null
+}, { immediate: true, flush: 'sync' })
 
 const newName = ref('')
 const { showAncestors, showDescendants, selectedPerson } = useLineageHighlight(store, getSelectedNodes)
@@ -48,6 +52,10 @@ const selectedUnion = computed(() => {
   return sel.length === 1 ? sel[0] : null
 })
 
+function onNodeClick({ node }) {
+  if (store.editing && node.type === 'person') store.drawerPersonId = node.id
+}
+
 function linkAllowed({ source, target, sourceHandle, targetHandle }) {
   if (source === target) return false
   const st = store.nodeById(source)?.type
@@ -64,6 +72,7 @@ function linkAllowed({ source, target, sourceHandle, targetHandle }) {
 }
 
 function onConnect(params) {
+  if (!store.editing) return
   connectedThisDrag = true
   if (!linkAllowed(params)) return
   const st = store.nodeById(params.source)?.type
@@ -81,13 +90,13 @@ function onConnectStart({ nodeId, handleId }) {
   connectedThisDrag = false
   const n = store.nodeById(nodeId)
   pendingSideDrop =
-    n?.type === 'person' && ['l', 'r'].includes(handleId) ? { nodeId, handleId } : null
+    store.editing && n?.type === 'person' && ['l', 'r'].includes(handleId) ? { nodeId, handleId } : null
 }
 
 async function onConnectEnd(ev) {
   const pending = pendingSideDrop
   pendingSideDrop = null
-  if (!pending || connectedThisDrag || !(ev.target instanceof Element)) return
+  if (!store.editing || !pending || connectedThisDrag || !(ev.target instanceof Element)) return
   // solo sobre el pane desnudo: ni nodos, ni aristas, ni handles
   if (!ev.target.closest('.vue-flow__pane')) return
   if (ev.target.closest('.vue-flow__node, .vue-flow__edge')) return
@@ -97,6 +106,7 @@ async function onConnectEnd(ev) {
 
 /** Doble clic sobre el lienzo vacío = nueva persona (Vue Flow no emite paneDoubleClick). */
 function onCanvasDblClick(ev) {
+  if (!store.editing) return
   if (!(ev.target instanceof Element)) return
   if (!ev.target.closest('.vue-flow__pane')) return
   if (ev.target.closest('.vue-flow__node, .vue-flow__edge')) return
@@ -105,6 +115,7 @@ function onCanvasDblClick(ev) {
 }
 
 function onDeleteKey(e) {
+  if (!store.editing) return
   const el = document.activeElement
   if (el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable)) return
   if ((e.ctrlKey || e.metaKey) && !e.altKey) {
@@ -158,6 +169,7 @@ function minimapColor(n) {
       @connect="onConnect"
       @connect-start="onConnectStart"
       @connect-end="onConnectEnd"
+      @node-click="onNodeClick"
       @node-drag-start="store.beginHistoryChange"
       @node-drag-stop="store.endHistoryChange"
       @selection-drag-start="store.beginHistoryChange"
@@ -177,7 +189,7 @@ function minimapColor(n) {
     </VueFlow>
 
     <!-- Barra flotante cuando hay una unión seleccionada -->
-    <div v-if="selectedUnion" class="union-toolbar">
+    <div v-if="store.editing && selectedUnion" class="union-toolbar">
       <span class="ut-label">{{ t("Vínculo:") }}</span>
       <button
         v-for="(k, key) in UNION_KINDS"

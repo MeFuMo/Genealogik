@@ -1,7 +1,7 @@
 import { computed, ref, watch } from 'vue'
 
 /** Historial de instantáneas; el almacén se encarga de aplicar el grafo restaurado. */
-export function useGraphHistory({ snapshot, current, switching, isLoading, applyGraph, beforeRestore, afterRestore }) {
+export function useGraphHistory({ snapshot, current, switching, isLoading, applyGraph, beforeRestore, afterRestore, canEdit = () => true }) {
   const past = ref([])
   const future = ref([])
   const pending = ref(false)
@@ -9,9 +9,9 @@ export function useGraphHistory({ snapshot, current, switching, isLoading, apply
   const depth = ref(0)
   let currentState = ''
   let timer = null
-  const canUndo = computed(() => !switching.value && !restoring.value && !depth.value &&
+  const canUndo = computed(() => canEdit() && !switching.value && !restoring.value && !depth.value &&
     (past.value.length > 0 || pending.value))
-  const canRedo = computed(() => !switching.value && !restoring.value && !depth.value &&
+  const canRedo = computed(() => canEdit() && !switching.value && !restoring.value && !depth.value &&
     !pending.value && future.value.length > 0)
 
   function reset() {

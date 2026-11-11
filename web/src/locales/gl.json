@@ -127,5 +127,18 @@
   "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Preme un resultado para localizalo. Pecha este panel cando atopes a persoa.",
   "Bloquear movimiento, conexiones y selección": "Bloquear movemento, conexións e selección",
   "Desbloquear movimiento, conexiones y selección": "Desbloquear movemento, conexións e selección",
-  "Minimapa: el marco indica el área visible": "Minimapa: o marco indica a área visible"
+  "Minimapa: el marco indica el área visible": "Minimapa: o marco indica a área visible",
+  "Modo edición": "Modo edición",
+  "Modo consulta": "Modo consulta",
+  "Cambiar a modo consulta": "Cambiar a modo consulta",
+  "Cambiar a modo edición": "Cambiar a modo edición",
+  "Cambia de modo con el candado o el indicador inferior.": "Cambia de modo co cadeado ou co indicador inferior.",
+  "Haz clic en la relación de descendencia": "Fai clic na relación de descendencia",
+  "Mantén pulsado Mayúsculas": "Mantén premida Maiúsculas",
+  "y haz clic y arrastra el ratón para selección múltiple.": "e fai clic e arrastra o rato para selección múltiple.",
+  "Mantén pulsado Control (Ctrl) y haz clic": "Mantén premido Control (Ctrl) e fai clic",
+  "para seleccionar varias tarjetas y elementos.": "para seleccionar varias tarxetas e elementos.",
+  "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Fai clic e arrastra no lenzo ou no minimapa inferior",
+  "Botón ▾ en una tarjeta": "O botón ▾ nunha tarxeta",
+  "expande miniaturas, documentos y notas.": "expande miniaturas, documentos e notas."
 }

@@ -127,5 +127,18 @@
   "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Click a result to locate it. Close this panel when you find the person.",
   "Bloquear movimiento, conexiones y selección": "Lock movement, connections and selection",
   "Desbloquear movimiento, conexiones y selección": "Unlock movement, connections and selection",
-  "Minimapa: el marco indica el área visible": "Minimap: the frame shows the visible area"
+  "Minimapa: el marco indica el área visible": "Minimap: the frame shows the visible area",
+  "Modo edición": "Edit mode",
+  "Modo consulta": "View mode",
+  "Cambiar a modo consulta": "Switch to view mode",
+  "Cambiar a modo edición": "Switch to edit mode",
+  "Cambia de modo con el candado o el indicador inferior.": "Switch modes using the padlock or the indicator at the bottom.",
+  "Haz clic en la relación de descendencia": "Click the parent-child relationship",
+  "Mantén pulsado Mayúsculas": "Hold Shift",
+  "y haz clic y arrastra el ratón para selección múltiple.": "and click and drag to select multiple items.",
+  "Mantén pulsado Control (Ctrl) y haz clic": "Hold Control (Ctrl) and click",
+  "para seleccionar varias tarjetas y elementos.": "to select multiple cards and items.",
+  "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Click and drag the canvas or the minimap below",
+  "Botón ▾ en una tarjeta": "The ▾ button on a card",
+  "expande miniaturas, documentos y notas.": "expands thumbnails, documents and notes."
 }

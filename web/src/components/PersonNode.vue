@@ -67,7 +67,7 @@ function short(n) {
           </button>
         </span>
         <span v-if="person.data.docs.length > 3" class="more">+{{ person.data.docs.length - 3 }} docs</span>
-        <button class="edit" @click.stop="store.drawerPersonId = person.id">✏ {{ t("Editar") }}</button>
+        <button v-if="store.editing" class="edit" @click.stop="store.drawerPersonId = person.id">✏ {{ t("Editar") }}</button>
       </div>
       <p v-if="person.data.notes.trim()" class="notes">{{ person.data.notes.slice(0, 120) }}{{ person.data.notes.length > 120 ? '…' : '' }}</p>
     </div>

@@ -127,5 +127,18 @@
   "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Klicke auf einen Treffer, um ihn zu finden. Schließe dieses Fenster, wenn du die Person gefunden hast.",
   "Bloquear movimiento, conexiones y selección": "Bewegung, Verbindungen und Auswahl sperren",
   "Desbloquear movimiento, conexiones y selección": "Bewegung, Verbindungen und Auswahl entsperren",
-  "Minimapa: el marco indica el área visible": "Minikarte: Der Rahmen zeigt den sichtbaren Bereich"
+  "Minimapa: el marco indica el área visible": "Minikarte: Der Rahmen zeigt den sichtbaren Bereich",
+  "Modo edición": "Bearbeitungsmodus",
+  "Modo consulta": "Ansichtsmodus",
+  "Cambiar a modo consulta": "Zum Ansichtsmodus wechseln",
+  "Cambiar a modo edición": "Zum Bearbeitungsmodus wechseln",
+  "Cambia de modo con el candado o el indicador inferior.": "Wechsle den Modus mit dem Schloss oder der Anzeige unten.",
+  "Haz clic en la relación de descendencia": "Klicke auf die Abstammungsverbindung",
+  "Mantén pulsado Mayúsculas": "Halte Umschalt gedrückt",
+  "y haz clic y arrastra el ratón para selección múltiple.": "und klicke und ziehe, um mehrere Elemente auszuwählen.",
+  "Mantén pulsado Control (Ctrl) y haz clic": "Halte Steuerung (Strg) gedrückt und klicke",
+  "para seleccionar varias tarjetas y elementos.": "um mehrere Karten und Elemente auszuwählen.",
+  "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Klicke und ziehe auf der Arbeitsfläche oder der Minikarte unten",
+  "Botón ▾ en una tarjeta": "Die Schaltfläche ▾ auf einer Karte",
+  "expande miniaturas, documentos y notas.": "blendet Vorschaubilder, Dokumente und Notizen ein."
 }

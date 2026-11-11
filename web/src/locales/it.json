@@ -127,5 +127,18 @@
   "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Fai clic su un risultato per trovarlo. Chiudi questo pannello quando trovi la persona.",
   "Bloquear movimiento, conexiones y selección": "Blocca movimento, connessioni e selezione",
   "Desbloquear movimiento, conexiones y selección": "Sblocca movimento, connessioni e selezione",
-  "Minimapa: el marco indica el área visible": "Minimappa: il riquadro indica l’area visibile"
+  "Minimapa: el marco indica el área visible": "Minimappa: il riquadro indica l’area visibile",
+  "Modo edición": "Modalità modifica",
+  "Modo consulta": "Modalità consultazione",
+  "Cambiar a modo consulta": "Passa alla modalità consultazione",
+  "Cambiar a modo edición": "Passa alla modalità modifica",
+  "Cambia de modo con el candado o el indicador inferior.": "Cambia modalità con il lucchetto o l’indicatore in basso.",
+  "Haz clic en la relación de descendencia": "Fai clic sul legame di discendenza",
+  "Mantén pulsado Mayúsculas": "Tieni premuto Maiusc",
+  "y haz clic y arrastra el ratón para selección múltiple.": "e fai clic e trascina il mouse per selezionare più elementi.",
+  "Mantén pulsado Control (Ctrl) y haz clic": "Tieni premuto Control (Ctrl) e fai clic",
+  "para seleccionar varias tarjetas y elementos.": "per selezionare più schede ed elementi.",
+  "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Fai clic e trascina lo spazio di lavoro o la minimappa in basso",
+  "Botón ▾ en una tarjeta": "Il pulsante ▾ su una scheda",
+  "expande miniaturas, documentos y notas.": "espande miniature, documenti e note."
 }

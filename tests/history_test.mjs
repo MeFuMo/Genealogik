@@ -78,12 +78,29 @@ await store.undo()
 assert.equal(store.nodes.length, 0, 'Selection and measurement do not consume undo steps')
 await store.save()
 // Exercise the actual keyboard handler, including native text-field undo.
+const protectedPerson = store.addPerson({ x: 0, y: 0 })
+store.personById(protectedPerson).data.images.push('/keep.jpg')
+await store.save()
+store.editing = false
+const protectedGraph = JSON.stringify({ nodes: store.nodes, edges: store.edges })
+assert.equal(store.addPerson({ x: 1, y: 1 }), undefined)
+store.removeItems([protectedPerson], [])
+store.setUnionDate(protectedPerson, '2000')
+await store.removeMedia(protectedPerson, '/keep.jpg', 'images')
+await store.createWorkspace('Blocked')
+await store.deleteWorkspace('b')
+await store.undo()
+assert.equal(store.canUndo, false)
+assert.equal(store.canRedo, false)
+assert.equal(JSON.stringify({ nodes: store.nodes, edges: store.edges }), protectedGraph, 'View mode rejects graph, media and workspace edits')
+store.editing = true
+await store.save()
 const canvas = readFileSync(new URL('../web/src/components/CanvasFlow.vue', import.meta.url), 'utf8')
 const handlerSource = canvas.slice(canvas.indexOf('function onDeleteKey(e)'), canvas.indexOf('onMounted(() => window.addEventListener'))
 const calls = []
 const doc = { activeElement: null }
 const keyboard = new Function('document', 'store', 'getSelectedNodes', 'getSelectedEdges', handlerSource + '\nreturn onDeleteKey')(
-  doc, { undo: () => calls.push('undo'), redo: () => calls.push('redo') }, { value: [] }, { value: [] })
+  doc, { editing: true, undo: () => calls.push('undo'), redo: () => calls.push('redo') }, { value: [] }, { value: [] })
 const press = (key, extra = {}) => {
   let prevented = false
   keyboard({ key, ctrlKey: true, preventDefault: () => { prevented = true }, ...extra })

@@ -5,11 +5,12 @@ const CARD_H = 96
 const UNION_SIZE = 28
 
 /** Operaciones del árbol con los mismos límites de historial que usa el editor. */
-export function useGraphActions({ nodes, edges, drawerPersonId, history, styles, freshPerson, frames, cardWidth }) {
+export function useGraphActions({ nodes, edges, drawerPersonId, history, styles, freshPerson, frames, cardWidth, canEdit = () => true }) {
   const nodeById = id => nodes.value.find(node => node.id === id)
 
   // ---------- mutaciones de grafo ----------
   function addPerson(pos) {
+    if (!canEdit()) return
     history.commit()
     const n = {
       id: 'p_' + uid(),
@@ -23,6 +24,7 @@ export function useGraphActions({ nodes, edges, drawerPersonId, history, styles,
   }
 
   async function connectSpouses(aId, bId) {
+    if (!canEdit()) return
     const a = nodeById(aId)
     const b = nodeById(bId)
     if (!a || !b) return
@@ -49,6 +51,7 @@ export function useGraphActions({ nodes, edges, drawerPersonId, history, styles,
 
   /** Unión monoparental: se crea donde se suelta el cable lateral sobre el vacío. */
   async function createSoloUnion(personId, pos, side = 'r') {
+    if (!canEdit()) return
     const p = nodeById(personId)
     if (!p || p.type !== 'person') return
     history.begin()
@@ -77,6 +80,7 @@ export function useGraphActions({ nodes, edges, drawerPersonId, history, styles,
 
   /** Cuelga una persona extra de una unión existente (drag directo sobre el ⭕). */
   function attachSpouse(personId, unionId, unionHandle) {
+    if (!canEdit()) return
     history.commit()
     if (!['sl', 's2'].includes(unionHandle)) return
     const dup = edges.value.some((e) => e.source === personId && e.target === unionId && e.targetHandle === unionHandle)
@@ -85,11 +89,13 @@ export function useGraphActions({ nodes, edges, drawerPersonId, history, styles,
   }
 
   function addChild(uId, pId) {
+    if (!canEdit()) return
     history.commit()
     edges.value.push(styles.descent({ ...spouseEdge(uId, pId, 'kids', 't'), data: { kind: 'bio' } }))
   }
 
   function updateUnionKind(uId, kind) {
+    if (!canEdit()) return
     history.commit()
     const u = nodeById(uId)
     if (!u) return
@@ -99,16 +105,19 @@ export function useGraphActions({ nodes, edges, drawerPersonId, history, styles,
 
   /** Fecha libre de la unión: año, mes-año o fecha completa (texto sin validar). */
   function setUnionDate(uId, date) {
+    if (!canEdit()) return
     const u = nodeById(uId)
     if (u) u.data.date = String(date).trim()
   }
 
   function setDivorceDate(uId, date) {
+    if (!canEdit()) return
     const u = nodeById(uId)
     if (u?.type === 'union') u.data.divorceDate = String(date).trim()
   }
 
   function removeItems(nodeIds, edgeIds) {
+    if (!canEdit()) return
     history.commit()
     const killNodes = new Set(nodeIds)
     const killEdges = new Set(edgeIds)

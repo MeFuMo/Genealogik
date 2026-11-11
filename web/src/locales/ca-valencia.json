@@ -127,5 +127,18 @@
   "Pulsa un resultado para localizarlo. Cierra este panel cuando encuentres a la persona.": "Polsa un resultat per a localitzar-lo. Tanca este panell quan trobes la persona.",
   "Bloquear movimiento, conexiones y selección": "Bloquejar moviment, connexions i selecció",
   "Desbloquear movimiento, conexiones y selección": "Desbloquejar moviment, connexions i selecció",
-  "Minimapa: el marco indica el área visible": "Minimapa: el marc indica l’àrea visible"
+  "Minimapa: el marco indica el área visible": "Minimapa: el marc indica l’àrea visible",
+  "Modo edición": "Mode edició",
+  "Modo consulta": "Mode consulta",
+  "Cambiar a modo consulta": "Canviar a mode consulta",
+  "Cambiar a modo edición": "Canviar a mode edició",
+  "Cambia de modo con el candado o el indicador inferior.": "Canvia de mode amb el cadenat o l’indicador inferior.",
+  "Haz clic en la relación de descendencia": "Fes clic en la relació de descendència",
+  "Mantén pulsado Mayúsculas": "Mantín premuda Majúscules",
+  "y haz clic y arrastra el ratón para selección múltiple.": "i fes clic i arrossega el ratolí per a selecció múltiple.",
+  "Mantén pulsado Control (Ctrl) y haz clic": "Mantín premut Control (Ctrl) i fes clic",
+  "para seleccionar varias tarjetas y elementos.": "per a seleccionar diverses targetes i elements.",
+  "Haz clic y arrastra en el lienzo o en el minimapa inferior": "Fes clic i arrossega en el llenç o en el minimapa inferior",
+  "Botón ▾ en una tarjeta": "El botó ▾ en una targeta",
+  "expande miniaturas, documentos y notas.": "desplega miniatures, documents i notes."
 }
