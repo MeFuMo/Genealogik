@@ -48,7 +48,7 @@ const showDescendants = defineModel('descendants', { type: Boolean, default: fal
   padding: 5px 8px;
   cursor: pointer;
 }
-.lineage-toolbar button[aria-pressed='true'] { background: #57534e; color: white; }
+.lineage-toolbar button[aria-pressed='true'] { background: #292524; color: white; outline: 2px solid var(--color-highlight, #005fcc); }
 .lineage-toolbar button:disabled { opacity: .5; cursor: default; }
 .lineage-hint { color: #78716c; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

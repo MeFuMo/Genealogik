@@ -36,7 +36,7 @@ function short(n) {
     <Handle id="l" type="target" :position="Position.Left" class="h-side" />
     <Handle id="r" type="source" :position="Position.Right" class="h-side" />
 
-    <div class="bar" :style="{ background: genderColor }" />
+    <div class="bar" :title="GENDERS[person.data.gender]?.label || GENDERS.x.label" :style="{ background: genderColor }" />
     <div class="head" @dblclick="expanded = !expanded">
       <div class="name" :title="person.data.name">{{ person.data.name || t('Sin nombre') }}</div>
       <div v-if="person.data.subtitle" class="subtitle">{{ person.data.subtitle }}</div>

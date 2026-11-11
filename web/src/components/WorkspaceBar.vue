@@ -2,6 +2,7 @@
 import { t, locale, setLocale } from "../i18n"
 import { ref } from 'vue'
 import { useGenealogy } from '../stores/genealogy'
+import AppearanceSettings from './AppearanceSettings.vue'
 
 const store = useGenealogy()
 const creating = ref(false)
@@ -53,6 +54,7 @@ async function remove() {
       <option value="es">Castellano</option>
       <option value="en">English</option>
     </select>
+    <AppearanceSettings />
 
     <template v-if="store.current">
       <button class="ghost" :disabled="!store.canUndo" :title="t('Deshacer') + ' (Ctrl+Z)'" @click="store.undo">↶ {{ t('Deshacer') }}</button>

@@ -1,20 +1,20 @@
 import { t } from './i18n'
 export const UNION_KINDS = {
-  marriage: { get label() { return t("Matrimonio") }, color: '#2563eb', dash: null },
-  lovers: { get label() { return t("Amantes") }, color: '#9333ea', dash: '7 5' },
-  other: { get label() { return t("Otro vínculo") }, color: '#6b7280', dash: null },
+  marriage: { get label() { return t("Matrimonio") }, color: 'var(--color-marriage, #2563eb)', dash: null },
+  lovers: { get label() { return t("Amantes") }, color: 'var(--color-lovers, #9333ea)', dash: '7 5' },
+  other: { get label() { return t("Otro vínculo") }, color: 'var(--color-other, #6b7280)', dash: null },
 }
 
 export const DESCENT_KINDS = {
-  bio: { get label() { return t("Biológico") }, color: '#44403c', dash: null },
-  adopt: { get label() { return t("Adoptivo") }, color: '#b45309', dash: '7 5' },
-  uncertain: { get label() { return t("Incierto") }, color: '#78716c', dash: '2 5' },
+  bio: { get label() { return t("Biológico") }, color: 'var(--color-bio, #44403c)', dash: null },
+  adopt: { get label() { return t("Adoptivo") }, color: 'var(--color-adopt, #b45309)', dash: '7 5' },
+  uncertain: { get label() { return t("Incierto") }, color: 'var(--color-uncertain, #78716c)', dash: '2 5' },
 }
 
 export const GENDERS = {
-  m: { get label() { return t("Hombre") }, color: '#3b82f6' },
-  f: { get label() { return t("Mujer") }, color: '#ec4899' },
-  x: { get label() { return t("Sin especificar") }, color: '#a8a29e' },
+  m: { get label() { return t("Hombre") }, color: 'var(--color-m, #3b82f6)' },
+  f: { get label() { return t("Mujer") }, color: 'var(--color-f, #ec4899)' },
+  x: { get label() { return t("Sin especificar") }, color: 'var(--color-x, #a8a29e)' },
 }
 
 const EXT_ICONS = {

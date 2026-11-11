@@ -84,5 +84,18 @@
   "Ascendientes": "Ancestors",
   "Descendientes": "Descendants",
   "Resaltar parentesco": "Highlight relatives",
-  "Selecciona una persona": "Select one person"
+  "Selecciona una persona": "Select one person",
+  "Colores": "Colors",
+  "Colores y accesibilidad": "Colors and accessibility",
+  "Cerrar": "Close",
+  "Elige una paleta o ajusta cada color. Los cambios se aplican al instante.": "Choose a palette or customize each color. Changes apply immediately.",
+  "Para distinguir los vínculos también se conservan los tipos de línea. La persona seleccionada tiene un contorno doble.": "Line patterns also distinguish relationships. The selected person has a double outline.",
+  "Preferencias de este navegador; no cambian los datos del árbol.": "Preferences for this browser; tree data is unchanged.",
+  "Listo": "Done",
+  "Resaltado de parentesco": "Relationship highlight",
+  "Persona seleccionada": "Selected person",
+  "Original con resaltado intenso": "Original with strong highlighting",
+  "Azul y naranja": "Blue and orange",
+  "Morado y verde azulado": "Purple and teal",
+  "Monocromo de alto contraste": "High-contrast monochrome"
 }
