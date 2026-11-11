@@ -1,9 +1,10 @@
 <script setup>
-import { t, locale, setLocale } from "../i18n"
+import { t } from "../i18n"
 import { ref } from 'vue'
 import { useGenealogy } from '../stores/genealogy'
 import AppearanceSettings from './AppearanceSettings.vue'
 import HelpMenu from './HelpMenu.vue'
+import LanguageSwitcher from './LanguageSwitcher.vue'
 
 const store = useGenealogy()
 const creating = ref(false)
@@ -52,10 +53,7 @@ async function remove() {
   <nav class="bar" :inert="store.restoringHistory || undefined">
     <span class="logo">🌳 Genealogik</span>
     <HelpMenu />
-    <select :value="locale" :aria-label="t('Idioma')" @change="setLocale($event.target.value)">
-      <option value="es">Castellano</option>
-      <option value="en">English</option>
-    </select>
+    <LanguageSwitcher />
     <AppearanceSettings />
 
     <template v-if="store.current">
