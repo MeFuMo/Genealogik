@@ -1,6 +1,7 @@
+import { useGraphAutosave } from '../composables/useGraphAutosave'
 import { useGraphHistory } from '../composables/useGraphHistory'
 import { t } from '../i18n'
-import { computed, nextTick, ref, watch } from 'vue'
+import { nextTick, ref } from 'vue'
 import { defineStore } from 'pinia'
 import * as api from '../api'
 import { UNION_KINDS, DESCENT_KINDS, GENDERS, parseFecha } from '../constants'
@@ -37,12 +38,6 @@ export const useGenealogy = defineStore('genealogy', () => {
   const current = ref(null)
   const nodes = ref([])
   const edges = ref([])
-  const saving = ref(false)
-  const savedAt = ref(null)
-  const lastSaveError = ref(null)
-  const saveError = computed(() => lastSaveError.value
-    ? t('No se pudo guardar. Tus cambios siguen pendientes. ') + lastSaveError.value.message : '')
-  const dirty = ref(false)
   const switching = ref(false)
 
   const drawerPersonId = ref(null)
@@ -111,10 +106,13 @@ export const useGenealogy = defineStore('genealogy', () => {
 
   const wsName = () => workspaces.value.find((w) => w.slug === current.value)?.name || ''
 
-  let timer = null
-  let revision = 0
   let loading = false
-  let inFlight = null
+  const { saving, savedAt, saveError, dirty, save, flush, markDirty, beforeRestore, markSaved } = useGraphAutosave({
+    snapshot, current, t,
+    isLoading: () => loading,
+    isRestoring: () => restoringHistory.value,
+    writeGraph: api.putGraph,
+  })
 
   const {
     canUndo, canRedo, restoring: restoringHistory, depth: historyDepth,
@@ -123,11 +121,7 @@ export const useGenealogy = defineStore('genealogy', () => {
   } = useGraphHistory({
     snapshot, current, switching,
     isLoading: () => loading,
-    beforeRestore() {
-      clearTimeout(timer)
-      revision++
-      dirty.value = true
-    },
+    beforeRestore,
     afterRestore: markDirty,
     async applyGraph(graph) {
       // Vue Flow debe medir los nodos restaurados antes de reponer sus cables.
@@ -141,60 +135,6 @@ export const useGenealogy = defineStore('genealogy', () => {
       lightbox.value = null
     },
   })
-
-  function markDirty() {
-    revision++
-    dirty.value = true
-    clearTimeout(timer)
-    timer = setTimeout(() => save().catch(() => {}), 700)
-  }
-
-  async function save() {
-    clearTimeout(timer)
-    if (inFlight) {
-      await inFlight
-      return save()
-    }
-    if (!current.value || !dirty.value) return
-    const slug = current.value
-    const version = revision
-    saving.value = true
-    lastSaveError.value = null
-    try {
-      const graph = snapshot()
-      inFlight = api.putGraph(slug, graph)
-      await inFlight
-      if (current.value === slug && revision === version) dirty.value = false
-      savedAt.value = Date.now()
-    } catch (err) {
-      lastSaveError.value = err
-      throw err
-    } finally {
-      inFlight = null
-      saving.value = false
-    }
-  }
-
-  async function flush() {
-    do { await save() } while (dirty.value)
-  }
-
-  watch(
-    () => JSON.stringify(snapshot()),
-    () => {
-      if (!current.value || loading || restoringHistory.value) return
-      markDirty()
-    },
-    { deep: true, flush: 'sync' },
-  )
-
-  if (typeof window !== 'undefined') {
-    window.addEventListener('beforeunload', (event) => {
-      if (!dirty.value && !saving.value) return
-      event.preventDefault()
-      event.returnValue = ''
-    })
-  }
 
   // ---------- workspaces ----------
   async function init() {
@@ -224,9 +164,7 @@ export const useGenealogy = defineStore('genealogy', () => {
     edges.value = g.edges.map((e) => ({ ...e }))
     normalizaLegado()
     refreshAllStyles()
-    savedAt.value = Date.now()
-    dirty.value = false
-    lastSaveError.value = null
+    markSaved()
     resetHistory()
     } finally {
       loading = false

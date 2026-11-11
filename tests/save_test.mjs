@@ -1,3 +1,4 @@
+import { useGraphAutosave } from '../web/src/composables/useGraphAutosave.js'
 import { useGraphHistory } from '../web/src/composables/useGraphHistory.js'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -17,9 +18,9 @@ const api = {
     if (release) await new Promise(resolve => { release = resolve })
   },
 }
-const makeStore = new Function('ref', 'watch', 'nextTick', 'defineStore', 'api', 'UNION_KINDS', 'DESCENT_KINDS', 'GENDERS', 'parseFecha', 't', 'computed', 'useGraphHistory', source + '\nreturn useGenealogy')
+const makeStore = new Function('ref', 'watch', 'nextTick', 'defineStore', 'api', 'UNION_KINDS', 'DESCENT_KINDS', 'GENDERS', 'parseFecha', 't', 'computed', 'useGraphHistory', 'useGraphAutosave', source + '\nreturn useGenealogy')
 setActivePinia(createPinia())
-const store = makeStore(ref, watch, nextTick, defineStore, api, {}, {}, {}, x => x, x => x, computed, useGraphHistory)()
+const store = makeStore(ref, watch, nextTick, defineStore, api, {}, {}, {}, x => x, x => x, computed, useGraphHistory, useGraphAutosave)()
 store.workspaces = [{ slug: 'a', name: 'A' }, { slug: 'b', name: 'B' }]
 await store.load('a')
 store.nodes.push({ id: 'p', type: 'person', position: { x: 0, y: 0 }, data: { name: 'Ana' } })
