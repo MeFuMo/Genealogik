@@ -10,6 +10,8 @@ This app was sweetly vibe coded using a bunch of AI code assistants.
 
 ## Portable use
 
+Download for Windows from the Releases section https://github.com/MeFuMo/Genealogik/releases/tag/v1.0.0
+
 ```
 Genealogik.exe   ← double-click: starts the server and opens the browser
 data\            ← your trees, photos and documents live here

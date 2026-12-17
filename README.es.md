@@ -10,6 +10,8 @@ Esta app está vibe coded, y he usado varios asistentes de código para ello.
 
 ## Uso portable
 
+Descargar para Windows en Releases https://github.com/MeFuMo/Genealogik/releases/tag/v1.0.0
+
 ```
 Genealogik.exe   ← doble click: arranca el servidor y abre el navegador
 data\            ← Se crea al iniciar por primera vez. Tus espacios de trabajo, árboles, fotos y documentos viven aquí 
