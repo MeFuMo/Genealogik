@@ -4,13 +4,15 @@
 
 Este proyecto es para uso personal, y por lo tanto su estructura y funciones se adaptan a un caso concreto. Sed libres de adaptarlo a vuestro gusto o mandarme una pull request. 
 
-Editor visual para árboles genealógicos mediante "tarjetas" y nodos de unión. 
+Editor visual para árboles genealógicos mediante "tarjetas" y nodos de unión. inspirado en ComfyUI. Permite guardar datos y documentación para cada tarjeta, resaltar líneas de ascendencia y descendencia, ocho idiomas, crear uniones de varios tipos, exportar e importar en formatos compatibles con MyHeritage y otras cosas.
+
+Esta app está vibe coded, y he usado varios asistentes de código para ello.
 
 ## Uso portable
 
 ```
 Genealogik.exe   ← doble click: arranca el servidor y abre el navegador
-data\            ← tus árboles, fotos y documentos viven aquí 
+data\            ← Se crea al iniciar por primera vez. Tus espacios de trabajo, árboles, fotos y documentos viven aquí 
 data\_trash\     ← los espacios borrados recuperables
 ```
 

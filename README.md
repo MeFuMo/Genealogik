@@ -2,9 +2,11 @@
 
 **English** · [Castellano](README.es.md)
 
-This project is for personal use, so its structure and features are tailored to a specific use case. Feel free to adapt it to your liking or send me a pull request.
+This project is for personal use, so its structure and features are tailored to one specific case. Feel free to adapt it to your own taste or send me a pull request.
 
-Visual editor for family trees using "cards" and union nodes.
+A visual editor for family trees built around "cards" and union nodes, inspired by ComfyUI. It lets you store data and documentation for each card, eight languges, highlight ancestry and descendant lines, create unions of several types, and export and import in formats compatible with MyHeritage and other stuff.
+
+This app was sweetly vibe coded using a bunch of AI code assistants.
 
 ## Portable use
 
